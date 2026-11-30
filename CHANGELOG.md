@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.21.0] – 2026-11-30
+
+### Hinzugefügt
+- **Fracht → Logbuch erkennt die Ware aus dem Log nach dem Preis.** Der Bau gibt dem Bereich Fracht die Preise je Ort aus dem Handels-Planer mit. So schlägt das Logbuch bei „Aus dem Log erkannt“ die Ware vor, wenn der Preis an diesem Ort zu genau einer passt, wie im Handels-Planer 1.41.0. Gemerkte Kennnummern und die feste Tabelle `waren_kennnummern.json` kommen mit dem Handels-Planer.
+
 ## [0.20.0] – 2026-11-30
 
 ### Geändert

@@ -793,9 +793,18 @@ def fracht_js(use_cache: bool) -> str:
     """
     handel_dir()
     seite = importlib.import_module("logbuch_seite")
-    data = logbuch_data(use_cache)
+    data = dict(logbuch_data(use_cache))  # a copy: the cached master data stays as it is
+    # Prices per place (Handels-Planer 1.41.0+): the ledger guesses a log trade's commodity from its price.
+    lb = importlib.import_module("logbuch_daten")
+    if hasattr(lb, "price_index"):
+        try:
+            data["px"] = lb.price_index(data["places"], handel_data(use_cache))
+        except (OSError, ValueError, KeyError) as e:
+            print(f"  Hinweis: Preise je Ort fürs Logbuch fehlen ({e}); Waren aus dem Log ohne Preisvorschlag.")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    print(f"  Fracht: {len(data['places'])} Orte, {len(data['wares'])} Waren, {len(data['ships'])} Schiffe mit Laderaum.")
+    px = data.get("px", {}).get("p", {})
+    print(f"  Fracht: {len(data['places'])} Orte, {len(data['wares'])} Waren, {len(data['ships'])} Schiffe mit Laderaum,"
+          f" Preise für {len(px)} Orte.")
     return cb.fracht_script(seite.LB_HTML, seite.LB_CSS, seite.LB_JS.replace("/*__LB__*/null", payload))
 
 
