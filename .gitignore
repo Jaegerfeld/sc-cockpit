@@ -21,3 +21,8 @@ _handel/
 
 # Wiki-Orte für Bauten mit --cache
 karte_cache.json
+
+# Kontoverlauf des Rekorders (Kontostand_aufzeichnen.bat im Handels-Planer).
+# Sein Standardordner ~/SC-Cockpit ist unter Windows derselbe wie dieser Klon.
+# Privat, nie committen.
+kontostand.jsonl
