@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.20.0] – 2026-11-30
+
+### Geändert
+- **Sicherung: sichtbar, welche Datei es war.** Im Vergleich steht über der Spalte „In der Datei „SC_Cockpit_Sicherung_….json“ (Datum)“. Nach dem Übernehmen zeigt das Fenster **Sicherung** „✓ Zuletzt eingelesen: „…“ (gesichert …) am …“, bis die nächste Sicherung eingelesen wird. Einen vollständigen Pfad zeigt kein Browser an, sichtbar ist der Dateiname.
+- Die eingebauten Werkzeuge zeigen nach dem Laden ebenfalls, was geladen wurde (Handels-Planer 1.40.0, Bauplan-Planer 1.10.0, Wikelo-Planer 1.8.0); das Cockpit übernimmt das mit dem nächsten Bau.
+
 ## [0.19.0] – 2026-11-30
 
 ### Hinzugefügt

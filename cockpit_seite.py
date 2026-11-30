@@ -422,7 +422,9 @@ const day=s=>{const d=new Date(s); return isNaN(d)?'–':d.toLocaleString(lang()
 function bkDownload(name,text){const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name;
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);}
 const bkStamp=()=>new Date().toISOString().slice(0,16).replace('T','_').replace(':','');
-function bkDraw(msg){const here=SCBackup.describe(SCBackup.collect()), prev=SCBackup.previous();
+const BKLAST='sc_cockpit_lastbackup';
+const bkLast=()=>{try{return JSON.parse(localStorage.getItem(BKLAST)||'null');}catch(e){return null;}};
+function bkDraw(msg){const here=SCBackup.describe(SCBackup.collect()), prev=SCBackup.previous(), last=bkLast();
   const cell=f=>f?`<td>${esc(T(...f))}</td>`:`<td class="none">${T('nichts','nothing')}</td>`;
   $('ck-bkh').textContent=T('Sicherung','Backup');
   let h=`<p>${T('Eine Datei mit allem, was du im Cockpit angelegt hast. Damit nimmst du deine Daten mit: ins Offline-Paket, auf einen zweiten Rechner oder in einen anderen Browser.','One file with everything you created in the cockpit. It carries your data along: into the offline package, to a second computer or into another browser.')}</p>`;
@@ -431,13 +433,14 @@ function bkDraw(msg){const here=SCBackup.describe(SCBackup.collect()), prev=SCBa
       <table class="ck-bkt"><tbody>${here.map(g=>`<tr><th scope="row">${esc(T(g.de,g.en))}</th>${cell(g.fact)}</tr>`).join('')}</tbody></table>
       <div class="ck-bkacts"><button type="button" class="btn pri" id="ck-bksave">⬇ ${T('Sicherung speichern','Save backup')}</button>
         <button type="button" class="btn" id="ck-bkpick">⬆ ${T('Sicherung einlesen …','Load backup …')}</button></div>
+      ${last&&last.f?`<p class="ck-bklast">✓ ${T(`Zuletzt eingelesen: „${esc(last.f)}“ (gesichert ${esc(day(last.saved))}) am ${esc(day(last.t))}`,`Last loaded: “${esc(last.f)}” (saved ${esc(day(last.saved))}) on ${esc(day(last.t))}`)}</p>`:''}
       <p style="margin-top:12px">${T('Nicht enthalten: Preisdaten und gelesene Sitzungen (lassen sich neu laden), Sprache und Hell/Dunkel (gehören zum Gerät).','Not included: price data and sessions read (can be loaded again), language and light/dark (belong to the device).')}</p>
       ${prev?`<div class="ck-bkwarn"><p>${T(`Vom letzten Einlesen liegt noch der Stand davor im Browser (${esc(day(prev.saved))}).`,`The state before the last import is still in the browser (${esc(day(prev.saved))}).`)}</p>
         <button type="button" class="btn" id="ck-bkundo">↶ ${T('Stand vor dem Einlesen wiederherstellen','Restore the state before the import')}</button></div>`:''}`;
   } else {
     const there=SCBackup.describe(bkFile.data);
     h+=`<h3>${T('Vergleich','Comparison')}</h3>
-      <table class="ck-bkt"><thead><tr><th></th><th>${T('Jetzt im Browser','Now in the browser')}</th><th>${T('In der Datei','In the file')} (${esc(day(bkFile.saved))})</th></tr></thead>
+      <table class="ck-bkt"><thead><tr><th></th><th>${T('Jetzt im Browser','Now in the browser')}</th><th>${T('In der Datei','In the file')} „${esc(bkFile.name)}“ (${esc(day(bkFile.saved))})</th></tr></thead>
       <tbody>${here.map((g,i)=>{const a=g.fact?T(...g.fact):'', b=there[i].fact?T(...there[i].fact):'';
         return `<tr class="${a!==b?'diff':''}"><th scope="row">${esc(T(g.de,g.en))}</th>${cell(g.fact)}${cell(there[i].fact)}</tr>`;}).join('')}</tbody></table>
       <div class="ck-bkwarn"><p>${T(`Übernehmen ersetzt den Stand in diesem Browser durch die Datei „${esc(bkFile.name)}“, in allen Bereichen. Was die Datei nicht enthält, ist danach leer. Der jetzige Stand bleibt für einen Rückweg erhalten. Schließ vorher andere Tabs mit dem Cockpit oder den Planern.`,`Taking over replaces the state in this browser with the file “${esc(bkFile.name)}”, in all areas. What the file does not contain is empty afterwards. The current state is kept for one way back. Close other tabs with the cockpit or the planners first.`)}</p>
@@ -455,6 +458,7 @@ $('ck-bkbody').addEventListener('click',e=>{const id=e.target.closest('button')?
   else if(id==='ck-bkcancel'){bkFile=null; bkDraw(); $('ck-bkpick').focus();}
   else if(id==='ck-bkapply'){let kept; try{kept=SCBackup.apply(bkFile.data);}catch(x){bkDraw(T('Der Browser-Speicher hat das nicht angenommen. Es wurde nichts oder nur ein Teil übernommen; lies die Datei bitte erneut ein.','The browser storage did not accept this. Nothing or only a part was taken over; please load the file again.')); return;}
     // No room in the browser for the way back: hand the previous state out as a file instead.
+    try{localStorage.setItem(BKLAST,JSON.stringify({f:bkFile.name,saved:bkFile.saved,t:new Date().toISOString()}));}catch(x){}
     if(kept!=='slot') bkDownload(`SC_Cockpit_Stand_vor_Einlesen_${bkStamp()}.json`,JSON.stringify({app:SCBackup.APP,v:1,...JSON.parse(kept)},null,1));
     location.reload();}
   else if(id==='ck-bkundo'){if(SCBackup.restore()) location.reload(); else bkDraw(T('Der Stand davor ließ sich nicht wiederherstellen.','The state before could not be restored.'));}});
@@ -462,7 +466,7 @@ $('ck-bkfile').addEventListener('change',e=>{const f=e.target.files[0]; e.target
   const r=new FileReader();
   r.onload=()=>{try{const o=JSON.parse(r.result); bkFile={name:f.name,saved:o.saved,data:SCBackup.check(o)}; bkDraw(); $('ck-bkcancel').focus();}
     catch(x){bkFile=null; bkDraw(T(`„${f.name}“ ist keine Sicherungsdatei des Cockpits. Es wurde nichts geändert. Eine Sicherung heißt SC_Cockpit_Sicherung_….json.`,`“${f.name}” is not a backup file of the cockpit. Nothing was changed. A backup is called SC_Cockpit_Sicherung_….json.`));}};
-  r.onerror=()=>bkDraw(T('Die Datei ließ sich nicht lesen.','The file could not be read.'));
+  r.onerror=()=>bkDraw(T(`„${f.name}“ ließ sich nicht lesen.`,`“${f.name}” could not be read.`));
   r.readAsText(f);});
 
 /* ---------- redraw on changes ---------- */
