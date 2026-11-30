@@ -53,6 +53,7 @@ import sys
 import urllib.error
 import urllib.request
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 import cockpit_bereiche as cb
@@ -121,12 +122,14 @@ def stamps(scripts: dict[str, str]) -> dict[str, str]:
     return {k: hashlib.sha256(js.encode("utf-8")).hexdigest()[:10] for k, js in sorted(scripts.items())}
 
 
-def page(stamp: dict[str, str] | None = None) -> str:
+def page(stamp: dict[str, str] | None = None, versions: dict[str, str] | None = None, day: str = "") -> str:
     """Assemble the start page from the template, the shared kits and the cockpit modules.
 
     Args:
         stamp: Cache keys of the scripts under ``bereiche/`` (see :func:`stamps`); without them
             the page falls back to the cockpit version as the key.
+        versions: Versions of the tools built in (see ``SEEN``), shown in "What's new?".
+        day: Build date (DD.MM.YYYY); today (UTC) if empty.
 
     Returns:
         The complete HTML of the start file.
@@ -139,12 +142,16 @@ def page(stamp: dict[str, str] | None = None) -> str:
           .replace("/*CK_STAMP*/{}", json.dumps(stamp or {})))
     # Screen-reader-only text and the bilingual spans of this page use the header kit's classes.
     css = sd.CSS + kz.CSS + cs.CSS + hy_css + "\n.ck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n"
+    line, tip, para = built_parts(versions or {}, day or datetime.now(timezone.utc).strftime("%d.%m.%Y"))
+    body = '<div class="fh-dbody" id="fhClBody">'
     dialog = (kz.dialog_html("cockpit", VERSION).replace("https://github.com/Jaegerfeld/blob/", REPO + "/blob/")
+              .replace(body, para + body, 1)
               + "\n" + kz.changelog_script(HERE / "CHANGELOG.md") + hy_html)
     settings = kz.lang_seg() + kz.theme_btn() + kz.manual_btn() + kz.news_btn()
     html = cs.TEMPLATE
     for mark, value in [
         ("<!--SD_FONTS-->", sd.FONTS), ("/*CK_CSS*/", css), ("<!--CK_VERSION-->", VERSION),
+        ("<!--CK_VTITLE-->", tip.replace('"', "&quot;")), ("<!--CK_BUILT-->", line),
         ("<!--CK_NAV-->", nav_html()), ("<!--CK_SETTINGS-->", settings),
         ("<!--CK_OFFLINE-->", kz.bi("Offline-Paket", "Offline package")),
         ("<!--CK_BACKUP-->", kz.bi("Sicherung …", "Backup …")),
@@ -157,6 +164,57 @@ def page(stamp: dict[str, str] | None = None) -> str:
             raise ValueError(f"Platzhalter {mark} fehlt oder ist doppelt")
         html = html.replace(mark, value)
     return html
+
+
+#: Tools built into the cockpit, in the order "What's new?" lists them: key -> (German, English name).
+TOOL_NAMES = {
+    "handel": ("Handels-Planer", "Trade Planner"),
+    "schiffskauf": ("Schiffskauf-Planer", "Ship Purchase Planner"),
+    "bauplan": ("Bauplan-Planer", "Blueprint Planner"),
+    "wikelo": ("Wikelo-Planer", "Wikelo Planner"),
+    "auswerter": ("Screenshot-Auswerter", "Screenshot Reader"),
+}
+#: Versions of the tools this build took in (key -> version), filled while the areas are built.
+SEEN: dict[str, str] = {}
+
+
+def repo_version(src: Path) -> str | None:
+    """Read VERSION from a tool's version.py without importing it (every repo has its own)."""
+    m = re.search(r'^VERSION\s*=\s*"([^"]+)"', (src / "version.py").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else None
+
+
+def page_version(html: str) -> str | None:
+    """Read the version from a built tool page (the badge in its shared header)."""
+    m = re.search(r'class="fh-ver" title="Version">v([0-9][^<\s]*)<', html)
+    return m.group(1) if m else None
+
+
+def note(key: str, version: str | None) -> None:
+    """Remember the version of a tool this build took in."""
+    if version:
+        SEEN[key] = version
+
+
+def built_parts(versions: dict[str, str], day: str) -> tuple[str, str, str]:
+    """Texts that say what this build contains.
+
+    Args:
+        versions: Tool key -> version (see ``SEEN``).
+        day: Build date as DD.MM.YYYY.
+
+    Returns:
+        (line under the cockpit name, tooltip of the version badge, paragraph for "What's new?").
+    """
+    known = [(TOOL_NAMES[k], versions[k]) for k in TOOL_NAMES if k in versions]
+    day_en = day.replace(".", "/")
+    line = kz.bi(f"Bau {day}", f"Build {day_en}")
+    tip = f"Version {VERSION} · " + " · ".join(f"{de} {v}" for (de, _en), v in known) if known else "Version"
+    if not known:
+        return line, tip, ""
+    lst = " · ".join(f"{kz.bi(de, en)} <b>{v}</b>" for (de, en), v in known)
+    para = (f'<p class="fh-ennote ck-incl">{kz.bi(f"Dieser Bau vom {day} enthält:", f"This build of {day_en} contains:")} {lst}</p>')
+    return line, tip, para
 
 
 def source_dir(env: str, folder: str, repo: str, probe: str) -> Path | None:
@@ -179,7 +237,10 @@ def source_dir(env: str, folder: str, repo: str, probe: str) -> Path | None:
 
 def schiffskauf_dir() -> Path | None:
     """Find the StarCitizen-Schiffskauf-Planer sources (see the header for the search order)."""
-    return source_dir("SC_SCHIFFSKAUF", "_schiffskauf", "StarCitizen-Schiffskauf-Planer", "komponenten_seite.py")
+    src = source_dir("SC_SCHIFFSKAUF", "_schiffskauf", "StarCitizen-Schiffskauf-Planer", "komponenten_seite.py")
+    if src:
+        note("schiffskauf", repo_version(src))
+    return src
 
 
 def handel_dir() -> Path:
@@ -191,6 +252,7 @@ def handel_dir() -> Path:
     src = source_dir("SC_HANDEL", "_handel", "StarCitizen-Handels-Planer", "logbuch_seite.py")
     if not src:
         raise ImportError("Quelle StarCitizen-Handels-Planer nicht gefunden")
+    note("handel", repo_version(src))
     if str(src) not in sys.path:
         sys.path.append(str(src))
     return src
@@ -492,6 +554,7 @@ def tool_page(key: str, use_cache: bool) -> str:
                     continue
                 if len(html) < MIN_PAGE:
                     raise OSError(f"{address} ist keine Werkzeugseite ({len(html)} Zeichen; Weiterleitung?)")
+                note(key, page_version(html))
                 return html
         except OSError as e:
             if not src:
@@ -499,7 +562,9 @@ def tool_page(key: str, use_cache: bool) -> str:
             print(f"  Hinweis: {url} nicht erreichbar ({e}); nehme die Datei aus {src.name}.")
     if not src:
         raise OSError(f"Seite von {repo} nicht gefunden")
-    return (src / name).read_text(encoding="utf-8")
+    html = (src / name).read_text(encoding="utf-8")
+    note(key, page_version(html))
+    return html
 
 
 def shadow_css(css: str) -> str:
@@ -817,7 +882,7 @@ def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
         if old.stem not in scripts:
             old.unlink()
     written = [OUT / START]
-    (OUT / START).write_text(page(stamps(scripts)), encoding="utf-8", newline="\n")
+    (OUT / START).write_text(page(stamps(scripts), SEEN), encoding="utf-8", newline="\n")
     for key, js in scripts.items():
         f = OUT / "bereiche" / f"{key}.js"
         f.write_text(js, encoding="utf-8", newline="\n")
@@ -847,6 +912,7 @@ def main(argv: list[str]) -> int:
         return 1
     size = (OUT / START).stat().st_size // 1024
     print(f"Geschrieben: cockpit/{START} ({size} KB), {len(cb.scripts())} Bereiche, Version {VERSION}.")
+    print("  Enthalten: " + (", ".join(f"{TOOL_NAMES[k][0]} {SEEN[k]}" for k in TOOL_NAMES if k in SEEN) or "keine Werkzeug-Versionen"))
     for f in files[1:]:
         print(f"  {f.relative_to(HERE)}")
     return 0

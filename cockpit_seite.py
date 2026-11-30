@@ -67,7 +67,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <div class="hazard"></div>
 <div class="ck">
   <aside class="ck-side">
-    <div class="ck-brand"><b>SC Cockpit</b> <span class="ck-ver" title="Version">v<!--CK_VERSION--></span></div>
+    <div class="ck-brand"><b>SC Cockpit</b> <span class="ck-ver" title="<!--CK_VTITLE-->">v<!--CK_VERSION--></span><span class="ck-built"><!--CK_BUILT--></span></div>
     <nav class="ck-nav" id="ck-nav" aria-label="Bereiche / Areas"><!--CK_NAV--></nav>
     <details class="ck-setd" id="ck-setd" open><summary><!--CK_SETSUM--></summary>
     <div class="fh ck-set">
@@ -115,6 +115,8 @@ CSS = r"""
 .ck-side{position:sticky;top:0;height:calc(100vh - 5px);display:flex;flex-direction:column;gap:14px;padding:16px 12px;border-right:1px solid var(--line);background:var(--panel);overflow:auto}
 .ck-brand{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:.02em;padding:0 8px}
 .ck-ver{font-family:var(--body);font-weight:600;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.ck-built{display:block;font-family:var(--body);font-weight:500;font-size:12px;letter-spacing:0;color:var(--muted);margin-top:2px}
+.ck-incl{line-height:1.7}.ck-incl b{color:var(--ink);font-weight:600}
 .ck-nav{display:flex;flex-direction:column;gap:4px}
 .ck-nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid transparent;border-left:4px solid transparent;color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:600;font-size:17px;letter-spacing:.02em}
 .ck-nav a:hover{background:var(--hover)}
