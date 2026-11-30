@@ -2,6 +2,14 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.19.0] – 2026-11-30
+
+### Hinzugefügt
+- **Was steckt in diesem Bau?** Das Cockpit baut die Werkzeuge (Handels-Planer, Schiffskauf-, Bauplan-, Wikelo-Planer, Screenshot-Auswerter) bei jedem Lauf frisch ein, auch ohne neue Cockpit-Version. Damit man sieht, ob eine Korrektur schon drin ist:
+  - Unter „SC Cockpit“ steht das **Baudatum**.
+  - **„Was ist neu?“** nennt oben die Versionen der eingebauten Werkzeuge, z. B. „Handels-Planer 1.38.1“. Dieselbe Liste zeigt der Tooltip der Versionsnummer.
+  - Die Versionen liest der Bau aus den Quellen (`version.py`) bzw. aus dem Kopf der veröffentlichten Seiten; fehlt eine, entfällt sie still.
+
 ## [0.18.0] – 2026-11-27
 
 ### Geändert
