@@ -256,6 +256,10 @@ body.ck-norail #ck-railbody{display:none}
 .ck-srcrow small{color:var(--muted);font-size:12.5px} .ck-srcrow.perm b,.ck-srcrow.missing b{color:var(--accent2)}
 .ck-srcacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .ck-app{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ck-srcbody>.ck-apph{margin-top:12px} .ck-srcbody>.ck-apph:first-child{margin-top:0}
+#ck-rec p{margin:0 0 8px;font-size:14px} #ck-rec ol{margin:0 0 8px;padding-left:22px;font-size:14px} #ck-rec li{margin:3px 0}
+#ck-rec a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.ck-recq{color:var(--accent2);font-weight:700}
 .ck-apph{font-family:var(--disp);font-size:15px;letter-spacing:.06em;margin:0 0 6px} .ck-apph:focus{outline:none} .ck-apph:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 .ck-app p{margin:0 0 8px;font-size:14px} .ck-app ol{margin:0 0 8px;padding-left:22px;font-size:14px} .ck-app li{margin:3px 0}
 .ck-livebtn{min-height:44px} .btn.pri.ck-livebtn{font-weight:700}
