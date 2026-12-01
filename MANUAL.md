@@ -27,6 +27,7 @@ The overview is a board like the mobiGlas start page:
 - **Session & trip** gives place, shard, duration, end, ships lost and the profit of the last trip.
 - Everything about the session appears once you read your logs under **Pilot → Sessions**, or in the trade planner in the same browser.
 - **More** opens fleet, items, map and workshop.
+- **Live:** If the balance recorder runs (trade planner 1.46.0 or later), click **📡 Connect live data …** at the top and pick `zustand.json` next to `kontostand.jsonl`. The overview then shows the ship you sit in with fuel, weapons and decoys, your **vitals** and the balance live. This works in Chrome and Edge. After a reload the browser asks for permission once (**🔓 Live data: allow access**). If the file lies elsewhere, pick it again with **Other file …**.
 
 1. **To do** groups the open reminders by place and gives the purchase total per place. That shows what you can get done at one station.
 2. Tick it directly in the overview when something is done.
