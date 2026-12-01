@@ -7,7 +7,7 @@ The cockpit brings the Star Citizen tools together in one app. It is under const
 - **Sidebar on the left:** switches between **Overview**, **Fleet**, **Cargo**, **Workshop**, **Guides** and **Pilot**. On narrow screens it is a row at the top.
 - **Overview:** your board. At the top are balance and profit, below them to do, balance changes, the ship last used, session and cargo.
 - **Fleet:** your ships and the component planner. Here you swap parts and take the shopping list over as reminders.
-- **Cargo:** the cargo ledger with notes and the reminders at their place, and next to it **Items**: where medals, scrip and resources are, with the same place selection. A place can be set as your **home base**; it then leads all place lists.
+- **Cargo:** the cargo ledger with notes and the reminders at their place, and next to it the **Inventory**: where your items are (weapons, armour, food, tools, ship components, paints, resources with a quality band, medals), with suggestions from the game's catalogue and the same place selection. A place can be set as your **home base**; it then leads all place lists.
 - **Pilot:** your reputation per organisation and your play sessions.
 - **Workshop:** the blueprint planner and the Wikelo planner.
 - **Guides:** all field handbooks and flyers; a guide opens right inside the cockpit.

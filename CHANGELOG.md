@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.28.0] – 2026-12-01
+
+### Geändert
+- **Fracht → Inventar** (bisher „Gegenstände“), mit dem Katalog aus dem Spiel (Handels-Planer 1.48.0): Vorschläge aus 7.839 Gegenständen, Qualitätsband bei Ressourcen, Gruppenfilter. Der Bau legt den Katalog als eigene Datei `bereiche/katalog.js` ab (rund 700 KB, mit Versionsstempel). Das Inventar lädt sie erst beim ersten Öffnen, auch in der Offline-Kopie. `Cockpit.asset()` gibt dafür die Adresse mit Versionsstempel.
+
 ## [0.27.0] – 2026-12-01
 
 ### Hinzugefügt
