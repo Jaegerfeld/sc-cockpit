@@ -2,6 +2,14 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.22.0] – 2026-12-01
+
+### Hinzugefügt
+- **Fracht → Logbuch: Warennamen führen nach Routen & Waren.** Ein Klick auf den Namen einer Ware (z. B. „Beryl“) öffnet den Reiter **Routen & Waren** auf **Alle Waren**, sucht nach dieser Ware und klappt ihre Zeile mit allen Kauf- und Verkaufsorten auf (mit Handels-Planer 1.43.0).
+
+### Behoben
+- „alle Verkaufsorte ↗“ im Logbuch tat im Cockpit nichts (der Sprung suchte die Warenliste auf der eigenen Seite). Er öffnet jetzt ebenfalls **Routen & Waren**.
+
 ## [0.21.0] – 2026-11-30
 
 ### Hinzugefügt

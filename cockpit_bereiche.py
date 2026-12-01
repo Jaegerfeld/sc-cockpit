@@ -496,6 +496,11 @@ function recv(code){const bad=()=>Cockpit.toast(Cockpit.T('Der Link ist unvollst
 // What the ledger expects from its page.
 function toast(m){Cockpit.toast(m);}
 function showView(){}
+// A commodity's name in the ledger: open "Routes & commodities" on "All commodities" with this commodity
+// (the ledger finds the row; Handels-Planer 1.43.0+). Older ledgers without waresJump only switch the tab.
+async function openWares(name){pane='handel'; show(pane); const host=node.querySelector('[data-pane="handel"]');
+  try{await Cockpit.tool(host,'handel',PANES.handel);}catch(e){return;}
+  if(host.shadowRoot&&LBX&&LBX.waresJump) LBX.waresJump(host.shadowRoot,name);}
 function boot(){
 /*LB_JS*/
 return LB;
