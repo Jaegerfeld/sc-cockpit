@@ -10,9 +10,12 @@
 #   Die Bereiche des Cockpits. Jeder Eintrag wird beim Bauen eine eigene Datei
 #   bereiche/<schlüssel>.js, die die Hülle erst beim ersten Öffnen lädt.
 #
-#   Die Übersicht ist seit 0.4.0 das Lagebild: „Zu erledigen“ (offene Merker
-#   nach Ort gruppiert, zum Abhaken, mit Sprung zum Ort im Logbuch), Flotte,
-#   Fracht und die letzte gelesene Sitzung. Sie liest nur den Browser-Speicher
+#   Die Übersicht ist seit 0.23.0 eine Bordanzeige (Konzept „Bordanzeige“,
+#   01.12.2026): Leiste mit Kontostand, drei Spalten (Zu erledigen,
+#   Kontobewegungen, Rechtsgebiet & Ruf | genutztes Schiff, Sitzung & Fahrt |
+#   Fracht, Guide) und darunter einklappbar Flotte, Gegenstände, Karte und
+#   Werkstatt. Die Sitzung kommt aus sc_bord_v1, das der Reiter Sitzungen
+#   schreibt. Sie liest nur den Browser-Speicher
 #   der Bereiche und lädt deren große Dateien nicht. Namen von Waren und der
 #   Lagerwert stehen deshalb nur im Logbuch selbst.
 #
@@ -228,20 +231,107 @@ function fleetShip(raw){const fleet=window.SCFleet?SCFleet.read().ships:[], want
     const e=have.size-want.length; if(e<extra){best=f; extra=e; tie=false;} else if(e===extra&&f.uex!==best.uex) tie=true;}
   return tie?null:best;}
 
-// Last session the sessions tab of the trade planner has read (its cache holds archived logs, not the running one).
-// The place is a jump point if the pilot area has matched it to a ledger place (sc_cockpit_sitzung, for this
-// very session); the ship is one if it is a ship of the fleet.
-function sitzung(){const c=read('scha_sessions_cache_v2'), all=c&&typeof c==='object'?Object.values(c).filter(s=>s&&s.start):[];
-  if(!all.length) return `<p class="ck-pempty">${T('Noch keine Sitzung gelesen. Unter „Pilot“ liest der Reiter „Sitzungen“ deine Spiel-Logs, nur auf deinem Rechner.','No session read yet. Under “Pilot” the “Sessions” tab reads your game logs, on your computer only.')}</p>`;
-  const s=all.sort((a,b)=>String(b.start).localeCompare(String(a.start)))[0], j=Array.isArray(s.joins)&&s.joins.length?s.joins[s.joins.length-1]:null;
-  const end={crash:['⚠ Absturz','⚠ crash'],ok:['normal beendet','ended normally'],open:['offen','open']}[s.ended]||['',''];
-  const mm=read('sc_cockpit_sitzung'), m=mm&&mm.start===s.start?mm:null, fs=s.ship?fleetShip(s.ship.raw):null;
-  return `<ul class="ck-plist"><li><b>${esc(when(s.start)||'–')}</b><span>${esc(T(...end))}</span></li>
-    ${s.loc?`<li><b>📍 ${m&&m.loc?C.jump('loc',m.loc,m.locName||pretty(s.loc.raw)):esc(pretty(s.loc.raw))}</b><span>${T('letzter Ort','last place')}</span></li>`:''}
-    ${s.ship?`<li><b>🚀 ${fs?C.jump('ship',fs.id,fs.name||fs.model):esc(pretty(s.ship.raw))}</b><span>${T('letztes Schiff','last ship')}</span></li>`:''}
-    ${j&&j.shard?`<li><b>${esc(j.shard)}</b><span>Shard</span></li>`:''}</ul>
-    <p class="ck-pmore">${T('Stand der zuletzt gelesenen, abgeschlossenen Sitzung.','State of the last finished session that was read.')}</p>`;}
+/* ---------- board: summary of the newest session (sc_bord_v1, written by the sessions tab) ---------- */
+// {s:{start,end,ended,shard,sname,reg:[de,en],loc:{n,id,t},ship:{raw,n,t},jur:{n,t},lost:[]}, k:{bal,t,today,sess,rows}|null, tr:[]}
+const bord=()=>{const b=read('sc_bord_v1'); return b&&b.s?b:null;};
+const tOnly=s=>{const d=new Date(s); return isNaN(d)?'':d.toLocaleTimeString(C.lang()==='en'?'en-GB':'de-DE',{hour:'2-digit',minute:'2-digit'});};
+// Signed amount: the sign is always written, colour only adds to it.
+const sgn=d=>`<span class="${d>0?'ck-pos':d<0?'ck-neg':''}">${d>0?'+':d<0?'−':'±'}${nf(Math.abs(d))}</span>`;
+const dur=(a,b)=>{const m=Math.max(0,Math.round((new Date(b)-new Date(a))/60000)); return isNaN(m)?'–':m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`;};
+const comName=n=>String(n||'').replace(/([a-z])([A-Z])/g,'$1 $2');
+const toSessions=`<a class="ck-plink ck-tosess" href="#/pilot">${T('Zu den Sitzungen','To the sessions')} <span aria-hidden="true">→</span></a>`;
+const noSession=()=>`<p class="ck-pempty">${T('Noch keine Sitzung gelesen. Unter „Pilot → Sitzungen“ liest das Cockpit deine Spiel-Logs, nur auf deinem Rechner.','No session read yet. Under “Pilot → Sessions” the cockpit reads your game logs, only on your computer.')}</p>${toSessions}`;
 
+// Strip at the top: balance, today, this session, shard.
+function strip(){const b=bord(), k=b&&b.k;
+  const cell=(v,l)=>`<div class="ck-bcell"><b>${v}</b><small>${l}</small></div>`;
+  if(!k) return `<div class="ck-bstrip">${cell('–',T('Kontostand','Balance'))}<p class="ck-pempty">${T('Kontostand und Gewinn zeigt die Kontostand-Aufzeichnung: unter „Pilot → Sitzungen“ den Kontostand-Rekorder einrichten und die Datei laden.','Balance and profit come from the balance recording: set up the balance recorder under “Pilot → Sessions” and load its file.')}</p>${toSessions}</div>`;
+  const asof=new Date(k.t).toDateString()===new Date().toDateString()?tOnly(k.t):when(k.t);
+  return `<div class="ck-bstrip">${cell(`${nf(k.bal)} <small>aUEC</small>`,T(`Kontostand · Stand ${asof}`,`Balance · as of ${asof}`))}
+    ${cell(sgn(k.today),T('heute','today'))}${k.sess?cell(sgn(k.sess.d),T('diese Sitzung','this session')):''}
+    ${b.s.shard?cell(esc(b.s.sname||b.s.shard),'Shard'+(b.s.reg?' · '+esc(T(b.s.reg[0],b.s.reg[1])):'')):''}</div>`;}
+
+// Trips of the session from its trades: per commodity, buys then sells; a buy after sells starts the next trip.
+function trips(tr){const open={}, done=[];
+  for(const x of tr){const key=x.n||'?', o=open[key];
+    if(x.buy){if(o&&o.ss){done.push(o); delete open[key];}
+      const t=open[key]||(open[key]={n:x.n,bv:0,bs:0,sv:0,ss:0,from:new Set(),to:new Set(),t:x.t,pre:false});
+      t.bv+=x.v; t.bs+=x.scu; if(x.w) t.from.add(x.w); t.t=x.t;}
+    else{const t=o||(open[key]={n:x.n,bv:0,bs:0,sv:0,ss:0,from:new Set(),to:new Set(),t:x.t,pre:true});
+      t.sv+=x.v; t.ss+=x.scu; if(x.w) t.to.add(x.w); t.t=x.t;
+      if(t.bs&&t.ss>=t.bs){done.push(t); delete open[key];}}}
+  return done.concat(Object.values(open)).sort((a,b)=>String(b.t).localeCompare(String(a.t)));}
+// Profit of a trip: sold value minus the bought value of the sold part; null while nothing (or nothing bought) is sold.
+const tripGain=t=>t.ss&&t.bs?Math.round(t.sv-t.bv*Math.min(1,t.ss/t.bs)):null;
+
+const VIEW='sc_bord_ansicht';
+const view=()=>{try{return localStorage.getItem(VIEW)==='fahrten'?'fahrten':'buchungen';}catch(e){return 'buchungen';}};
+// Balance changes (needs the balance file) or trips (from the log alone), switchable; the choice is remembered.
+function konto(){const b=bord(); if(!b) return noSession(); const v=view(), k=b.k;
+  const sw=`<div class="ck-bseg" role="group" aria-label="${T('Ansicht','View')}"><button type="button" data-bview="buchungen" aria-pressed="${v==='buchungen'}">${T('Buchungen','Entries')}</button><button type="button" data-bview="fahrten" aria-pressed="${v==='fahrten'}">${T('Fahrten','Trips')}</button></div>`;
+  let body='';
+  if(v==='buchungen'){
+    if(!k) body=`<p class="ck-pempty">${T('Buchungen brauchen die Kontostand-Datei. Fahrten gehen auch ohne: sie kommen aus dem Log.','Entries need the balance file. Trips work without it: they come from the log.')}</p>`;
+    else{const rows=(k.rows||[]).slice(-6).reverse(), sm=k.sess&&k.sess.small;
+      body=rows.length||sm&&sm.n?`<ul class="ck-plist ck-bmoney">${rows.map(r=>{const l=r.lab;
+        const what=l?`${l.buy?'🛒 '+T('Kauf','Buy'):'📦 '+T('Verkauf','Sale')} ${l.scu?nf(l.scu)+' SCU ':''}${esc(comName(l.n)||T('Ware','commodity'))}`:T('ohne Zuordnung','not assigned');
+        return `<li><b>${what}</b><small>${tOnly(r.t)}${l&&l.w?' · '+esc(l.w):''}</small><span>${sgn(r.d)}</span></li>`;}).join('')}
+        ${sm&&sm.n?`<li><b>${T(`${sm.n} kleine Änderungen unter 1.000`,`${sm.n} small changes below 1,000`)}</b><span>${sgn(sm.sum)}</span></li>`:''}</ul>`
+        :`<p class="ck-pempty">${T('In dieser Sitzung hat sich der Kontostand nicht geändert.','The balance did not change in this session.')}</p>`;}}
+  else{const t=trips(b.tr||[]).slice(0,6);
+    body=t.length?`<ul class="ck-plist ck-bmoney">${t.map(x=>{const g=tripGain(x), route=[[...x.from].join(', ')||(x.pre?T('Einkauf vor dieser Sitzung','bought before this session'):''),[...x.to].join(', ')].filter(Boolean).join(' → ');
+      const rest=x.bs>x.ss?(x.ss?T(`noch ${nf(x.bs-x.ss)} SCU`,`${nf(x.bs-x.ss)} SCU left`):T(`${nf(x.bs)} SCU gekauft, noch nicht verkauft`,`${nf(x.bs)} SCU bought, not sold yet`)):'';
+      return `<li><b>${esc(comName(x.n)||T('Ware unbekannt','unknown commodity'))} ${nf(Math.max(x.bs,x.ss))} SCU</b><small>${esc(route)}${rest?' · '+rest:''}</small><span>${g!=null?sgn(g):x.pre?sgn(x.sv):'–'}</span></li>`;}).join('')}</ul>`
+      :`<p class="ck-pempty">${T('In dieser Sitzung gab es keinen Warenhandel.','No commodity trade in this session.')}</p>`;}
+  const sum=v==='buchungen'?(k&&k.sess?`<p class="ck-bsum">${T('Gewinn dieser Sitzung','Profit this session')} <b>${sgn(k.sess.d)} aUEC</b></p>`:'')
+    :(()=>{const g=trips(b.tr||[]).map(tripGain).filter(x=>x!=null); return g.length?`<p class="ck-bsum">${T('Gewinn der Fahrten','Profit of the trips')} <b>${sgn(g.reduce((a,c)=>a+c,0))} aUEC</b></p>`:'';})();
+  return sw+body+sum+`<p class="ck-pmore">${T(`Sitzung vom ${when(b.s.start)}`,`Session of ${when(b.s.start)}`)}</p>`;}
+
+// Ship in use: the last ship of the newest session, matched to the fleet; with the component planner's top view.
+// The top view whose name (without the maker) lies wholly in the ship's name; the longest such name wins
+// ("Argo MOLE" for "ARGO_MOLE_Teach", "Anvil F7C Hornet Mk II" for "Hornet F7C Mk2").
+const silOf=name=>{const want=new Set(shipWords(name)); if(!want.size||!UE.sil) return null; let best=null, n=0;
+  for(const s of UE.sil){const w=shipWords(s.n).slice(1); if(w.length>n&&w.every(x=>want.has(x))){best=s; n=w.length;}}
+  return best;};
+function schiff(){const b=bord(); if(!b) return {title:T('Schiff','Ship'),body:noSession()};
+  const sh=b.s.ship; if(!sh) return {title:T('Schiff','Ship'),body:`<p class="ck-pempty">${T('In der letzten Sitzung saß du in keinem Schiff.','You were not in a ship in the last session.')}</p>`};
+  const f=fleetShip(sh.raw), model=f?f.model:sh.n, sil=silOf(f?f.model:String(sh.raw).split('_').slice(1).join(' '));
+  const led=read('scha_ledger_v1'), kp=read('scsk_kp');
+  const rows=[`<li><b>${T('zuletzt genutzt','last used')}</b><span>${tOnly(sh.t)}${b.s.ended==='open'?'':' · '+T('Sitzung beendet','session ended')}</span></li>`];
+  if(f){const at=led&&led.at&&led.at[f.id]&&typeof led.at[f.id].l==='string'?led.at[f.id].l:null;
+    const scu=(led&&Array.isArray(led.stock)?led.stock:[]).filter(p=>p&&p.l==='s:'+f.id).reduce((a,p)=>a+(+p.z||0)*(+p.n||0),0);
+    const ff=kp&&kp.fit&&kp.fit[f.id]||{}, hv=kp&&kp.have&&kp.have[f.id]||{}, buy=Object.keys(ff).filter(x=>hv[x]!==ff[x]).length, mk=SCData.open().filter(m=>m.ship===f.id).length;
+    rows.push(`<li><b>${T('In der Flotte','In the fleet')}</b><span>${C.jump('ship',f.id,f.name||f.model)}</span></li>`);
+    rows.push(`<li><b>${T('Standort laut Logbuch','Place per the ledger')}</b><span>${at?C.jump('loc',at,at.slice(2).split('|').pop()):'–'}</span></li>`);
+    rows.push(`<li><b>${T('Fracht laut Logbuch','Cargo per the ledger')}</b><span>${scu?C.jump('loc','s:'+f.id,nf(scu)+' SCU'):T('leer','empty')}</span></li>`);
+    rows.push(`<li><b>${T('Bestückung','Loadout')}</b><span>${Object.keys(ff).length?(buy?T(`${buy} ${buy===1?'Teil':'Teile'} zu kaufen`,`${buy} ${buy===1?'part':'parts'} to buy`):T('alles vorhanden','all in place')):T('Standard','stock')}</span></li>`);
+    if(mk) rows.push(`<li><b>${T('Offene Merker','Open reminders')}</b><span>${nf(mk)}</span></li>`);}
+  else rows.push(`<li><b>${T('Nicht in deiner Flotte','Not in your fleet')}</b><span><a class="ck-jump" href="#/flotte">${T('Flotte','Fleet')}</a></span></li>`);
+  const pic=sil?`<svg class="ck-bsil" viewBox="${esc(sil.vb)}" role="img" aria-label="${esc(T('Draufsicht','Top view')+' '+sil.n)}"><path d="${esc(sil.o)}"/></svg>`
+    :`<div class="ck-bsil ck-bnosil" aria-hidden="true">🚀</div>`;
+  return {title:'🚀 '+(f&&f.name?f.name:model),
+    body:`${f&&f.name?`<p class="ck-pmore">${esc(f.model)}</p>`:''}<div class="ck-bship">${pic}<ul class="ck-plist">${rows.join('')}</ul></div>
+      <p class="ck-pmore">${T('Gerade genutztes Schiff = letztes Schiff im Game.log. Live-Werte aus der Telemetrie folgen.','Ship in use = last ship in the game log. Live values from the telemetry will follow.')}</p>
+      <a class="ck-plink" href="#/flotte">${T('Zur Flotte','To the fleet')} <span aria-hidden="true">→</span></a>`};}
+
+// Session and trip: shard, duration, end, losses, last trip.
+function sitzung(){const b=bord(); if(!b) return noSession(); const s=b.s;
+  const end={crash:['⚠ '+T('abgestürzt','crashed'),'ck-neg'],ok:['✓ '+T('beendet','closed'),''],open:['… '+T('läuft oder offen','running or open'),'']}[s.ended]||['–',''];
+  const t=trips(b.tr||[]).find(x=>tripGain(x)!=null), lost=s.lost||[];
+  const tile=(v,l,cls)=>`<div class="ck-btile${cls?' '+cls:''}"><b>${v}</b><small>${l}</small></div>`;
+  return `<div class="ck-btiles">
+    ${tile(s.loc?(s.loc.id?C.jump('loc',s.loc.id,s.loc.n):esc(s.loc.n)):'–',T('letzter Ort','last place'))}
+    ${tile(esc(s.sname||s.shard||'–'),'Shard')}
+    ${tile(s.end?dur(s.start,s.end):'–',T('Dauer','Duration'))}
+    ${tile(`<span class="${end[1]}">${end[0]}</span>`,T('Ende','End'))}
+    ${tile(lost.length?`<span class="ck-neg">💥 ${nf(lost.length)}</span>`:'0',T(lost.length===1?'Schiff verloren':'Schiffe verloren',lost.length===1?'ship lost':'ships lost'),lost.length?'warn':'')}
+    ${tile(t?sgn(tripGain(t)):'–',t?T(`letzte Fahrt · ${esc(comName(t.n))}`,`last trip · ${esc(comName(t.n))}`):T('letzte Fahrt','last trip'))}</div>
+    ${lost.length?`<ul class="ck-plist">${lost.map(l=>`<li><b>💥 ${esc(l.n)}</b><span>${l.lv>=2?T('zerstört','destroyed'):T('außer Gefecht','disabled')} · ${tOnly(l.t)}</span></li>`).join('')}</ul>`:''}
+    <p class="ck-pmore">${T(`Sitzung vom ${when(s.start)}`,`Session of ${when(s.start)}`)}${s.reg?' · '+esc(T(s.reg[0],s.reg[1])):''}</p>${toSessions}`;}
+
+// Jurisdiction of the last session and reputation.
+function recht(){const b=bord(), j=b&&b.s.jur;
+  return `<ul class="ck-plist"><li><b>${T('Rechtsgebiet','Jurisdiction')}</b><span>${j?esc(j.n):'–'}</span></li></ul>`+ruf();}
 // Reputation as the pilot area last saw it: favourites first, then whoever is closest to the next rank.
 function ruf(){const d=read('sc_cockpit_ruf'), rows=d&&Array.isArray(d.o)?d.o:[];
   if(!rows.length) return `<p class="ck-pempty">${T('Noch kein Ruf abgeglichen. Unter „Pilot“ gleichst du einmal Rang und Balken aus dem mobiGlas ab.','No reputation aligned yet. Under “Pilot” you align rank and bar from the mobiGlas once.')}</p>`;
@@ -297,39 +387,65 @@ function werkstatt(){const sel=read('scbp_sel')||{}, stock=read('scbp_stock')||{
 
 // Guide to a place: the guides whose places match the home base, the favourites, places with cargo, items or ships,
 // and the last session's place. The table comes from the build (hand-made).
-function guides(){const g=UE.guides||[], led=read('scha_ledger_v1')||{}, c=read('scha_sessions_cache_v2'), sess=c&&typeof c==='object'?Object.values(c).filter(s=>s&&s.start).sort((a,b)=>String(b.start).localeCompare(String(a.start)))[0]:null;
+function guides(){const g=UE.guides||[], led=read('scha_ledger_v1')||{}, bd=bord(), sess=bd?bd.s:null;
   const nm=l=>String(l||'').slice(2).split('|').pop(), src=[];
   if(led.home) src.push([nm(led.home),T('Homebase','home base')]);
   for(const f of led.fav||[]) src.push([nm(f),T('Favorit','favourite')]);
   for(const p of (led.stock||[]).filter(p=>p&&p.l&&p.l[0]==='p'&&p.n>0)) src.push([nm(p.l),T('Fracht','cargo')]);
   for(const x of led.items||[]) if(x.l&&x.l[0]==='p') src.push([nm(x.l),T('Gegenstände','items')]);
   for(const k in led.at||{}) src.push([nm(led.at[k].l),T('Schiff','ship')]);
-  if(sess&&sess.loc) src.push([pretty(sess.loc.raw),T('letzte Sitzung','last session')]);
+  if(sess&&sess.loc) src.push([sess.loc.n,T('letzte Sitzung','last session')]);
   const hits=[]; for(const x of g){const m=src.find(([n])=>x.k.some(k=>n.toLowerCase().includes(k.toLowerCase()))); if(m) hits.push({...x,place:m[0],why:m[1]});}
   if(!hits.length) return `<p class="ck-pempty">${T('Kein Guide passt zu deinen Orten. Alle Guides findest du unter „Guides“.','No guide matches your places. All guides are under “Guides”.')}</p>`;
   return `<ul class="ck-plist">${hits.slice(0,4).map(h=>`<li><b><a class="ck-jump" href="#/guides" data-guide="${esc(h.f)}" data-title="${esc(h.n)}">${esc(h.n)}</a></b><small>${esc(h.place)} · ${esc(h.why)}</small></li>`).join('')}</ul>`;}
 
-function render(el){const first=!SCData.items().length&&!(window.SCFleet&&SCFleet.read().ships.length)&&!read('scha_ledger_v1');
+// The board ("Bordanzeige", since 0.23.0): balance strip, then three columns like the in-game mobiGlas start page;
+// fleet, items, map, workshop and guides in a fold below.
+let EL=null, MORE=false;
+function render(el){EL=el; const first=!SCData.items().length&&!(window.SCFleet&&SCFleet.read().ships.length)&&!read('scha_ledger_v1')&&!bord();
+  const sh=schiff(), open=SCData.open().length;
   el.innerHTML=`<h1>${T('Übersicht','Overview')}</h1>
-    <p class="ck-lede">${T('Dein Lagebild: was zu erledigen ist, wie es um Flotte und Fracht steht, und wo du zuletzt warst.','Your status board: what there is to do, how fleet and cargo stand, and where you last were.')}</p>
-    ${first?`<p class="ck-note">${T('Hier steht noch nichts von dir. Wähl unter „Flotte“ deine Schiffe oder leg rechts einen ersten Merker an. Online teilt das Cockpit die Daten mit den bisherigen Tools.','Nothing of yours is here yet. Pick your ships under “Fleet” or add a first reminder on the right. Online the cockpit shares its data with the existing tools.')}</p><br>`:''}
-    <div class="ck-board">
-      ${panel('ck-ptodo',T('Zu erledigen','To do')+(SCData.open().length?` (${SCData.open().length})`:''),todo())}
-      ${panel('',T('Flotte','Fleet'),flotte(),'flotte',T('Zur Flotte','To the fleet'))}
-      ${panel('',T('Fracht','Cargo'),fracht()+route(),'fracht',T('Zum Logbuch','To the ledger'))}
-      ${panel('',T('Karte','Map'),karte(),'karte',T('Zur Karte','To the map'))}
-      ${panel('',T('Gegenstände','Items'),dinge(),'fracht/items',T('Zu den Gegenständen','To the items'))}
-      ${panel('ck-psess',T('Letzte Sitzung','Last session'),sitzung(),'pilot',T('Zu den Sitzungen','To the sessions'))}
-      ${panel('',T('Ruf','Reputation'),ruf(),'pilot',T('Zum Ruf','To the reputation'))}
-      ${panel('',T('Werkstatt','Workshop'),werkstatt(),'werkstatt',T('Zur Werkstatt','To the workshop'))}
-      ${panel('',T('Guide zum Ort','Guide to the place'),guides(),'guides',T('Alle Guides','All guides'))}
+    ${first?`<p class="ck-note">${T('Hier steht noch nichts von dir. Wähl unter „Flotte“ deine Schiffe, lies unter „Pilot → Sitzungen“ deine Spiel-Logs oder leg rechts einen ersten Merker an.','Nothing of yours is here yet. Pick your ships under “Fleet”, read your game logs under “Pilot → Sessions” or add a first reminder on the right.')}</p>`:''}
+    <div class="ck-bord">
+      ${strip()}
+      <div class="ck-bgrid">
+        <div class="ck-bcol ck-bleft">
+          ${panel('ck-ptodo',T('Zu erledigen','To do')+(open?` (${open})`:''),todo())}
+          ${panel('ck-pkonto',T('Kontobewegungen','Balance changes'),konto())}
+          ${panel('',T('Rechtsgebiet & Ruf','Jurisdiction & reputation'),recht(),'pilot',T('Zum Ruf','To the reputation'))}
+        </div>
+        <div class="ck-bcol ck-bmid">
+          ${panel('ck-pship',sh.title,sh.body)}
+          ${panel('ck-psess',T('Sitzung & Fahrt','Session & trip'),sitzung())}
+        </div>
+        <div class="ck-bcol ck-bright">
+          ${panel('',T('Fracht','Cargo'),fracht()+route(),'fracht',T('Zum Logbuch','To the ledger'))}
+          ${panel('',T('Guide zum Ort','Guide to the place'),guides(),'guides',T('Alle Guides','All guides'))}
+        </div>
+      </div>
+      <details class="ck-bmore"${MORE?' open':''}><summary>${T('Mehr: Flotte, Gegenstände, Karte, Werkstatt','More: fleet, items, map, workshop')}</summary>
+        <div class="ck-board">
+          ${panel('',T('Flotte','Fleet'),flotte(),'flotte',T('Zur Flotte','To the fleet'))}
+          ${panel('',T('Gegenstände','Items'),dinge(),'fracht/items',T('Zu den Gegenständen','To the items'))}
+          ${panel('',T('Karte','Map'),karte(),'karte',T('Zur Karte','To the map'))}
+          ${panel('',T('Werkstatt','Workshop'),werkstatt(),'werkstatt',T('Zur Werkstatt','To the workshop'))}
+        </div></details>
     </div>`;
+  const root=el.querySelector('.ck-bord');
+  root.querySelector('.ck-bmore').addEventListener('toggle',e=>{MORE=e.target.open;});
   // Tick a reminder; the board is drawn again by the change, so focus goes to the next open one.
-  el.querySelector('.ck-board').addEventListener('change',e=>{const c=e.target.closest('input[data-id]'); if(!c) return;
+  root.addEventListener('change',e=>{const c=e.target.closest('input[data-id]'); if(!c) return;
     SCData.toggle(c.dataset.id,true); (document.querySelector('#ck-main .ck-ptodo input[data-id]')||document.querySelector('#ck-main h1'))?.focus({preventScroll:true});});
-  // The session panel's link opens the sessions tab of the pilot. Names are jump points (Cockpit.jump).
-  el.querySelector('.ck-board').addEventListener('click',e=>{if(e.target.closest('.ck-psess .ck-plink')) C.intent={tab:'sessions'};
+  root.addEventListener('click',e=>{
+    const v=e.target.closest('[data-bview]'); if(v){try{localStorage.setItem(VIEW,v.dataset.bview);}catch(x){} render(el); el.querySelector(`[data-bview="${v.dataset.bview}"]`)?.focus(); return;}
+    // Links to the sessions open the sessions tab of the pilot. Names are jump points (Cockpit.jump).
+    if(e.target.closest('.ck-tosess')) C.intent={tab:'sessions'};
     const g=e.target.closest('a[data-guide]'); if(g) C.intent={guide:{url:'https://jaegerfeld.github.io/sc-guides/'+g.dataset.guide,title:g.dataset.title}};});}
+// A new summary from the sessions tab (this page or another tab of the same site) redraws the board, but only while
+// it is shown: all areas draw into the same main element, so a connected element alone is not enough.
+const again=()=>{if(EL&&EL.isConnected&&EL.querySelector('.ck-bord')) render(EL);};
+document.addEventListener('sc:bord',again);
+window.addEventListener('storage',e=>{if(e.key==='sc_bord_v1'||e.key===VIEW) again();});
 Cockpit.register('uebersicht',{render});
 })();
 """,
