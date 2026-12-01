@@ -27,7 +27,10 @@ The overview is a board like the mobiGlas start page:
 - **Session & trip** gives place, shard, duration, end, ships lost and the profit of the last trip.
 - Everything about the session appears once you read your logs under **Pilot → Sessions**, or in the trade planner in the same browser.
 - **More** opens fleet, items, map and workshop.
-- **Live:** If the balance recorder runs (trade planner 1.46.0 or later), click **📡 Connect live data …** at the top and pick `zustand.json` next to `kontostand.jsonl`. The overview then shows the ship you sit in with fuel, weapons and decoys, your **vitals** and the balance live. This works in Chrome and Edge. After a reload the browser asks for permission once (**🔓 Live data: allow access**). If the file lies elsewhere, pick it again with **Other file …**.
+- **📡 Data sources** (in the strip at the top) connects everything the overview needs from the game. Click **📁 Choose folder …** and pick the `StarCitizen` folder (it holds `LIVE` and `SC-Cockpit`). The cockpit then reads the logs (every 30 s), the recorder's balance (every 15 s) and the live state (every 2.5 s) by itself, also when Pilot is not open. The overview then shows the ship you sit in with fuel, weapons and decoys, your **vitals** and the balance live.
+  - After a browser start the box asks once with **🔓 Allow all**. If you choose **Allow on every visit** in the prompt, that goes away too. If you install the cockpit as an app (Chrome/Edge: menu ⋮ → **Install**), it keeps the permission by itself.
+  - If the recorder writes elsewhere, connect balance or live state with **Pick file on its own …**. **Use the folder** switches back. After the game moved, choose **Other folder …**.
+  - If Star Citizen is under `C:\Program Files`, Chrome blocks the folder. Then only the single files work, and the logs via Pilot → Sessions → **Load log folder …**.
 
 1. **To do** groups the open reminders by place and gives the purchase total per place. That shows what you can get done at one station.
 2. Tick it directly in the overview when something is done.
