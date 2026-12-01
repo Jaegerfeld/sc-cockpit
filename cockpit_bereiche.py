@@ -322,11 +322,25 @@ function liveCtl(){
   const live=(LIVE.h&&LIVE.perm)||LIVE.fh?`<small class="ck-livest">📡 ${liveTxt()}</small>`:'';
   const I=C.install||{}, app=I.standalone&&I.standalone()?`<small class="ck-livest">✓ ${T('als App','as an app')}</small>`
     :location.protocol!=='file:'?`<button type="button" class="ck-quiet" data-src="app">📲 ${T('Als App installieren …','Install as an app …')}</button>`:'';
-  return `<button type="button" class="ck-srcsum${st.perm||st.dir==='none'?' todo':''}" data-src="toggle" aria-expanded="${open}" aria-controls="ck-srcbody">📡 ${T('Datenquellen','Data sources')} · ${T(`${st.n} von 3 verbunden`,`${st.n} of 3 connected`)} <span aria-hidden="true">${open?'▴':'▾'}</span></button>${live}${app}`;}
+  const rec=st.k==='ok'||st.live==='ok'?'':`<button type="button" class="ck-quiet ck-recq" data-src="rec">⬇ ${T('Rekorder einrichten …','Set up the recorder …')}</button>`;
+  return `<button type="button" class="ck-srcsum${st.perm||st.dir==='none'?' todo':''}" data-src="toggle" aria-expanded="${open}" aria-controls="ck-srcbody">📡 ${T('Datenquellen','Data sources')} · ${T(`${st.n} von 3 verbunden`,`${st.n} of 3 connected`)} <span aria-hidden="true">${open?'▴':'▾'}</span></button>${live}${rec}${app}`;}
+// Step 1 of the panel: the balance recorder (download, set-up steps, links). Shrinks to one line once it delivers data.
+const REC_ZIP='https://jaegerfeld.github.io/StarCitizen-Handels-Planer/SC_Kontostand_Rekorder.zip';
+function recBox(ok){
+  const guide=`<a href="https://jaegerfeld.github.io/sc-guides/SC_Telemetrie_Fracht_Logbuch_Guide.html${C.lang()==='en'?'?lang=en':''}#s03" target="_blank" rel="noopener">${T('Kurzanleitung','Quick guide')}</a> · <a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/${T('TELEMETRIE.md','TELEMETRY.md')}" target="_blank" rel="noopener">${T('ausführliche Anleitung','full guide')}</a>`;
+  if(ok) return `<p id="ck-rec">✓ ${T('Der Rekorder liefert Daten.','The recorder delivers data.')} <small class="ck-livest">${T('Neue Fassung:','New version:')} <a href="${REC_ZIP}" download>⬇ ZIP</a> · ${guide}</small></p>`;
+  const steps=[T('<b>Herunterladen</b> und den Ordner <code>SC-Kontostand-Rekorder</code> an einen festen Platz entpacken, zum Beispiel unter Dokumente.','<b>Download</b> and unzip the folder <code>SC-Kontostand-Rekorder</code> to a fixed place, for example under Documents.'),
+    T('<b>Einmal einrichten:</b> <code>Telemetrie_einrichten.bat</code> doppelklicken. Braucht Python 3.10 oder neuer (<code>py --version</code>).','<b>Set up once:</b> double-click <code>Telemetrie_einrichten.bat</code>. Needs Python 3.10 or newer (<code>py --version</code>).'),
+    T('<b>RSI Launcher neu starten</b> über das Symbol im Infobereich der Taskleiste (Rechtsklick → Quit), dann neu öffnen. Nur das Spiel neu zu starten reicht nicht.','<b>Restart the RSI Launcher</b> from its icon in the taskbar notification area (right-click → Quit), then open it again. Restarting only the game is not enough.'),
+    T('<b>Aufzeichnen:</b> <code>Kontostand_aufzeichnen.bat</code> starten. Beim ersten Start mit <kbd>j</kbd> den Autostart einschalten, dann läuft er künftig mit Windows. Er schreibt nach <code>StarCitizen\\SC-Cockpit</code>, das deckt Schritt ② ab.','<b>Record:</b> start <code>Kontostand_aufzeichnen.bat</code>. At the first start answer <kbd>j</kbd> to turn on the autostart; from then on it runs with Windows. It writes to <code>StarCitizen\\SC-Cockpit</code>, which step ② covers.')];
+  return `<div id="ck-rec"><p>${T('Er liest Kontostand, Schiff und Vitalwerte aus dem Spiel und legt sie neben den LIVE-Ordner. Ohne ihn zeigt die Übersicht nur, was in den Logs steht.','It reads balance, ship and vitals from the game and puts them next to the LIVE folder. Without it the overview only shows what is in the logs.')}</p>
+    <p><a class="btn pri ck-livebtn" href="${REC_ZIP}" download>⬇ ${T('Rekorder herunterladen (ZIP, Windows)','Download the recorder (ZIP, Windows)')}</a></p>
+    <ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <p class="ck-pmore">${guide} · ${T('Liegt Star Citizen unter C:\\Programme, schreibt er nach %LOCALAPPDATA%\\SC-Cockpit. Dann Kontostand und Live-Zustand unten einzeln wählen.','If Star Citizen is under C:\\Program Files, it writes to %LOCALAPPDATA%\\SC-Cockpit; then pick balance and live state below on their own.')}</p></div>`;}
 // Install as an app: why, and how. One button where the browser offers its prompt to the page (Chrome/Edge with
 // the service worker online), else the steps for this browser. Installed apps keep their file permissions.
 function appBox(){const I=C.install||{}, edge=/Edg\//.test(navigator.userAgent);
-  const h=`<h3 class="ck-apph" tabindex="-1">📲 ${T('Als App installieren','Install as an app')}</h3>`;
+  const h=`<h3 class="ck-apph" tabindex="-1">③ 📲 ${T('Als App installieren (optional)','Install as an app (optional)')}</h3>`;
   if(I.standalone&&I.standalone()) return `<div class="ck-app" id="ck-app">${h}<p>✓ ${T('Das Cockpit läuft als App. Installierte Apps behalten laut Chrome die Erlaubnis für den Ordner, das Cockpit liest also nach jedem Start von selbst.','The cockpit runs as an app. According to Chrome, installed apps keep the permission for the folder, so the cockpit reads by itself after every start.')}</p></div>`;
   if(location.protocol==='file:') return `<div class="ck-app" id="ck-app">${h}<p>${T('Die Offline-Kopie lässt sich nicht installieren. Dafür die Online-Fassung öffnen:','The offline copy cannot be installed. Open the online version for that:')} <a href="https://jaegerfeld.github.io/sc-cockpit/" target="_blank" rel="noopener">jaegerfeld.github.io/sc-cockpit</a></p></div>`;
   const why=`<p>${T('<b>Warum?</b> Eine installierte App behält die Erlaubnis für den Star-Citizen-Ordner. Das Cockpit liest dann nach jedem Start sofort, ohne „Alles erlauben“. Es öffnet in einem eigenen Fenster mit eigenem Symbol im Startmenü und in der Taskleiste. Deine Daten bleiben dieselben.','<b>Why?</b> An installed app keeps the permission for the Star Citizen folder. The cockpit then reads at once after every start, without “Allow all”. It opens in a window of its own with its own icon in the Start menu and the taskbar. Your data stay the same.')}</p>`;
@@ -356,6 +370,9 @@ function srcBody(){if(!LOK) return '';
     none:T('Kommt mit dem Ordner, oder einzeln wählen.','Comes with the folder, or pick it on its own.')}[st.live];
   const q=(k,t)=>`<button type="button" class="ck-quiet" data-src="${k}">${t}</button>`;
   return `<div class="ck-srcbody" id="ck-srcbody">
+    <h3 class="ck-apph" tabindex="-1" id="ck-rech">① ${T('Kontostand-Rekorder (Windows)','Balance recorder (Windows)')}</h3>
+    ${recBox(st.k==='ok'||st.live==='ok')}
+    <h3 class="ck-apph">② ${T('Star-Citizen-Ordner verbinden','Connect the Star Citizen folder')}</h3>
     ${st.perm?`<p><button type="button" class="btn pri ck-livebtn" data-src="allow">🔓 ${T('Alles erlauben','Allow all')}</button> <small class="ck-livest">${T('Wähl in der Abfrage „Bei jedem Besuch zulassen“, dann bleibt es nach dem nächsten Browserstart.','Choose “Allow on every visit” in the prompt; then it stays after the next browser start.')}</small></p>`:''}
     <ul class="ck-srclist">
       ${row(st.dir,T('Star-Citizen-Ordner (Logs)','Star Citizen folder (logs)'),dirWhat,st.dir==='none'?`<button type="button" class="btn ck-livebtn${st.perm?'':' pri'}" data-src="dir">📁 ${T('Ordner wählen …','Choose folder …')}</button>`:q('dir',T('Anderer Ordner …','Other folder …')))}
@@ -367,6 +384,8 @@ function srcBody(){if(!LOK) return '';
 // Actions of the panel; each starts from a click (pickers and permission prompts need one).
 async function srcAct(k){const say=t=>{const s=document.getElementById('ck-live-say'); if(s) s.textContent=t;};
   if(k==='toggle'){const st=srcState(); SRCOPEN=!(SRCOPEN==null?(st.dir!=='ok'||st.perm):SRCOPEN); liveDraw(); return;}
+  // "Set up the recorder …" in the strip: open the panel at step 1.
+  if(k==='rec'){SRCOPEN=true; liveDraw(); const h=document.getElementById('ck-rech'); if(h){h.scrollIntoView({block:'start',behavior:'smooth'}); h.focus({preventScroll:true});} return;}
   // "Install as an app …" in the strip: open the panel at its install part.
   if(k==='app'){SRCOPEN=true; liveDraw(); const a=document.getElementById('ck-app'); if(a){a.scrollIntoView({block:'nearest',behavior:'smooth'}); (a.querySelector('button')||a.querySelector('h3'))?.focus?.();} return;}
   if(k==='install'){const r=C.install?await C.install.prompt():'na';

@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.27.0] – 2026-12-01
+
+### Hinzugefügt
+- **Kontostand-Rekorder direkt in der Übersicht.** Das Feld **📡 Datenquellen** führt jetzt in drei nummerierten Schritten durch alles, was es braucht:
+  - **① Kontostand-Rekorder (Windows):** Download-Knopf für das ZIP, die vier Einrichtungsschritte (entpacken, `Telemetrie_einrichten.bat`, Launcher über das Infobereich-Symbol neu starten, `Kontostand_aufzeichnen.bat` mit Autostart-Frage), Kurz- und ausführliche Anleitung und der Hinweis für Installationen unter C:\Programme.
+  - **② Star-Citizen-Ordner verbinden.**
+  - **③ Als App installieren (optional).**
+  - Solange keine Rekorder-Daten ankommen, steht in der Leiste **⬇ Rekorder einrichten …** und springt zu Schritt ①. Liefert der Rekorder Daten, schrumpft der Schritt auf eine Zeile mit Link für eine neue Fassung.
+  - Bisher gab es den Download nur unter Pilot → Sitzungen. Dort bleibt er auch.
+
 ## [0.26.0] – 2026-12-01
 
 ### Hinzugefügt
