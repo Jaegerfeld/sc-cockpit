@@ -248,9 +248,10 @@ const noSession=()=>`<p class="ck-pempty">${T('Noch keine Sitzung gelesen. Unter
 /* ---------- live: zustand.json of the balance recorder (Handels-Planer 1.46.0+) ---------- */
 // The recorder replaces zustand.json about every 2 s with the last telemetry snapshot as a tree by field number.
 // The meaning of the numbers lives here (field map of the 29.11.2026 probe, worked out, not documented):
-// a patch that moves a field only needs a change in LM.
+// a patch that moves a field only needs a change in LM. 01.12.2026: pulse is 6.1.7 and gravity 6.1.8 (checked against the
+// game's mobiGlas: 60 bpm / 1.00 G); 6.1.6 is missing while 0 (the game leaves out zero fields), its meaning is open.
 const LM={ship:[3,2,2],fuel:[3,2,8,3,2],weap:[4,4],decoy:[4,5],health:[6,1,1],o2:[6,1,2],hunger:[6,1,3],thirst:[6,1,4],
-  body:[6,1,5],pulse:[6,1,6],grav:[6,1,7],pose:[6,2,1],bal:[6,2,4],out:[6,3,1],air:[6,3,3]};
+  body:[6,1,5],pulse:[6,1,7],grav:[6,1,8],pose:[6,2,1],bal:[6,2,4],out:[6,3,1],air:[6,3,3]};
 const LIVE={h:null,perm:false,fh:null,d:null,err:'',timer:null,started:false,shipShown:null};
 // The session reader of the pilot area (Handels-Planer's sessions tab), loaded in the background: it holds the
 // remembered Star Citizen folder and the balance file, and finds zustand.json in SC-Cockpit\ of that folder.
