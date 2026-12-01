@@ -255,6 +255,9 @@ body.ck-norail #ck-railbody{display:none}
 .ck-srcrow:first-child{border-top:0} .ck-srcrow>div:first-child{display:flex;flex-direction:column;min-width:0;flex:1 1 260px}
 .ck-srcrow small{color:var(--muted);font-size:12.5px} .ck-srcrow.perm b,.ck-srcrow.missing b{color:var(--accent2)}
 .ck-srcacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.ck-app{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ck-apph{font-family:var(--disp);font-size:15px;letter-spacing:.06em;margin:0 0 6px} .ck-apph:focus{outline:none} .ck-apph:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.ck-app p{margin:0 0 8px;font-size:14px} .ck-app ol{margin:0 0 8px;padding-left:22px;font-size:14px} .ck-app li{margin:3px 0}
 .ck-livebtn{min-height:44px} .btn.pri.ck-livebtn{font-weight:700}
 .ck-quiet{background:none;border:0;color:var(--accent2);font:600 13px var(--body);cursor:pointer;min-height:32px;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
 .ck-livest{color:var(--muted);font-size:12.5px}
@@ -612,14 +615,23 @@ function sources(){return load('pilot').then(()=>REG.pilot&&REG.pilot.bg?REG.pil
 function remembered(){return new Promise(ok=>{try{const r=indexedDB.open('scha_sessions',1); r.onupgradeneeded=()=>r.result.createObjectStore('h');
   r.onsuccess=()=>{try{const q=r.result.transaction('h').objectStore('h').getAll(); q.onsuccess=()=>ok((q.result||[]).some(Boolean)); q.onerror=()=>ok(false);}catch(e){ok(false);}};
   r.onerror=()=>ok(false);}catch(e){ok(false);}});}
-// Installable app (online only; a file:// page cannot load a manifest).
-if(location.protocol!=='file:'){const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l);}
+// Installable app (online only; a file:// page cannot load a manifest). A minimal service worker (passes every
+// request on to the network, caches nothing) lets the browser hand its install prompt to the page, so the
+// overview can offer it as a button (install below).
+let BIP=null;
+if(location.protocol!=='file:'){const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l);
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault(); BIP=e; document.dispatchEvent(new CustomEvent('ck:install'));});
+addEventListener('appinstalled',()=>{BIP=null; document.dispatchEvent(new CustomEvent('ck:install'));});
+const install={can:()=>!!BIP, standalone:()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,
+  async prompt(){if(!BIP) return 'na'; const e=BIP; BIP=null; let r='dismissed'; try{await e.prompt(); r=(await e.userChoice).outcome;}catch(x){}
+    document.dispatchEvent(new CustomEvent('ck:install')); return r;}};
 
 /* ---------- start ---------- */
 takeHandy(); redraw(); show(keyFromHash(),false);
 setTimeout(()=>remembered().then(y=>{if(y) sources();}),600);
 // intent: a jump one area hands to another ({loc, shop} for the cargo ledger); the target clears it.
 // tool/TOOLS: whole tools as sub-tabs of an area (see above).
-return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,fact,toast,tool,TOOLS,sources,intent:null};
+return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,fact,toast,tool,TOOLS,sources,install,intent:null};
 })();
 """
