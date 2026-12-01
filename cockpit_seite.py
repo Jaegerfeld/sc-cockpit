@@ -636,6 +636,8 @@ takeHandy(); redraw(); show(keyFromHash(),false);
 setTimeout(()=>remembered().then(y=>{if(y) sources();}),600);
 // intent: a jump one area hands to another ({loc, shop} for the cargo ledger); the target clears it.
 // tool/TOOLS: whole tools as sub-tabs of an area (see above).
-return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,fact,toast,tool,TOOLS,sources,install,intent:null};
+// asset: address of another file in bereiche/ with its cache key (the inventory's catalogue).
+const asset=k=>`bereiche/${k}.js?v=${vq(k)}`;
+return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,fact,toast,tool,TOOLS,sources,install,asset,intent:null};
 })();
 """

@@ -543,7 +543,7 @@ function ruf(){const d=read('sc_cockpit_ruf'), rows=d&&Array.isArray(d.o)?d.o:[]
 
 // Important items of the ledger's items view: how many, and the five with the most pieces.
 function dinge(){const led=read('scha_ledger_v1'), it=(led&&Array.isArray(led.items)?led.items:[]).filter(x=>x&&x.n&&x.c>0);
-  if(!it.length) return `<p class="ck-pempty">${T('Noch kein Gegenstand eingetragen. Unter „Fracht → Gegenstände“ hältst du fest, wo Medaillen, Scrips und Ressourcen liegen.','No item entered yet. Under “Cargo → Items” you note where medals, scrip and resources are.')}</p>`;
+  if(!it.length) return `<p class="ck-pempty">${T('Noch kein Gegenstand eingetragen. Unter „Fracht → Inventar“ hältst du fest, wo deine Gegenstände liegen, mit Vorschlägen aus dem Katalog des Spiels.','No item entered yet. Under “Cargo → Inventory” you note where your items are, with suggestions from the catalogue of the game.')}</p>`;
   const by={}; for(const x of it){const k=String(x.n).toLowerCase(), g=by[k]||(by[k]={n:x.n,c:0,l:new Set()}); g.c+=+x.c||0; g.l.add(x.l);}
   const all=Object.values(by), places=new Set(it.map(x=>x.l)).size, top=all.sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n)).slice(0,5);
   return `<p class="ck-big">${nf(all.length)} <small>${T(all.length===1?'Gegenstand':'Gegenstände',all.length===1?'item':'items')} ${T('an','at')} ${nf(places)} ${T(places===1?'Ort':'Orten',places===1?'place':'places')}</small></p>
@@ -626,10 +626,10 @@ function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_
           ${panel('',T('Guide zum Ort','Guide to the place'),guides(),'guides',T('Alle Guides','All guides'))}
         </div>
       </div>
-      <details class="ck-bmore"${MORE?' open':''}><summary>${T('Mehr: Flotte, Gegenstände, Karte, Werkstatt','More: fleet, items, map, workshop')}</summary>
+      <details class="ck-bmore"${MORE?' open':''}><summary>${T('Mehr: Flotte, Inventar, Karte, Werkstatt','More: fleet, inventory, map, workshop')}</summary>
         <div class="ck-board">
           ${panel('',T('Flotte','Fleet'),flotte(),'flotte',T('Zur Flotte','To the fleet'))}
-          ${panel('',T('Gegenstände','Items'),dinge(),'fracht/items',T('Zu den Gegenständen','To the items'))}
+          ${panel('',T('Inventar','Inventory'),dinge(),'fracht/items',T('Zum Inventar','To the inventory'))}
           ${panel('',T('Karte','Map'),karte(),'karte',T('Zur Karte','To the map'))}
           ${panel('',T('Werkstatt','Workshop'),werkstatt(),'werkstatt',T('Zur Werkstatt','To the workshop'))}
         </div></details>
@@ -798,11 +798,11 @@ FRACHT_JS = r"""
 // The ledger binds its handlers to its own elements once, so its node is built once and re-attached.
 let node=null, LBX=null;
 const HEAD=`<h1><span class="de">Fracht</span><span class="en">Cargo</span></h1>
-  <p class="ck-lede"><span class="de">Dein Fracht-Logbuch: was wo liegt, Notizen je Ort und Schiff, und was dort zu erledigen ist. Unter „Gegenstände“ hältst du fest, wo Medaillen, Scrips und Ressourcen liegen. Kaufmerker aus der Flotte erscheinen am Ort ihres Händlers. Daneben: Routen und Waren, und der Auswerter für Konsolen-Screenshots.</span><span class="en">Your cargo ledger: what is where, notes per place and ship, and what there is to do. Under “Items” you note where medals, scrip and resources are. Purchase reminders from the fleet appear at the place of their shop.</span></p>`;
+  <p class="ck-lede"><span class="de">Dein Fracht-Logbuch: was wo liegt, Notizen je Ort und Schiff, und was dort zu erledigen ist. Im „Inventar“ hältst du fest, wo deine Gegenstände liegen: Waffen, Rüstung, Essen, Werkzeuge, Schiffskomponenten, Paints, Ressourcen mit Qualität, Medaillen und Scrips, mit Vorschlägen aus dem Spielkatalog. Kaufmerker aus der Flotte erscheinen am Ort ihres Händlers. Daneben: Routen und Waren, und der Auswerter für Konsolen-Screenshots.</span><span class="en">Your cargo ledger: what is where, notes per place and ship, and what there is to do. In the “Inventory” you note where your items are: weapons, armour, food, tools, ship components, paints, resources with a quality, medals and scrip, with suggestions from the game's catalogue. Purchase reminders from the fleet appear at the place of their shop.</span></p>`;
 // Sub-tabs: the ledger itself; routes and commodities and the screenshot reader as whole tools (loaded on first use).
 const TABS=`<div class="ck-subtabs" role="tablist" aria-label="Fracht / Cargo">
   <button type="button" role="tab" data-t="lb"><span class="de">Logbuch</span><span class="en">Ledger</span></button>
-  <button type="button" role="tab" data-t="items"><span class="de">Gegenstände</span><span class="en">Items</span></button>
+  <button type="button" role="tab" data-t="items"><span class="de">Inventar</span><span class="en">Inventory</span></button>
   <button type="button" role="tab" data-t="handel"><span class="de">Routen &amp; Waren</span><span class="en">Routes &amp; commodities</span></button>
   <button type="button" role="tab" data-t="auswerter"><span class="de">Auswerter</span><span class="en">Screenshot reader</span></button></div>`;
 const PANES={lb:null,items:null,handel:{de:'Routen & Waren',en:'Routes & commodities',url:'__handel__'},
@@ -827,6 +827,8 @@ function showView(){}
 async function openWares(name){pane='handel'; show(pane); const host=node.querySelector('[data-pane="handel"]');
   try{await Cockpit.tool(host,'handel',PANES.handel);}catch(e){return;}
   if(host.shadowRoot&&LBX&&LBX.waresJump) LBX.waresJump(host.shadowRoot,name);}
+// Item catalogue of the inventory (Handels-Planer 1.48.0+): its own file, loaded on the first visit of the inventory.
+const LB_KATALOG_URL=Cockpit.asset?Cockpit.asset('katalog'):'bereiche/katalog.js';
 function boot(){
 /*LB_JS*/
 return LB;

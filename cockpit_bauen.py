@@ -913,6 +913,20 @@ def icon_png(size: int) -> bytes:
             + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
 
 
+def katalog_script() -> str | None:
+    """Item catalogue of the inventory as a script (window.SC_KATALOG), from the Handels-Planer's
+    gegenstaende_katalog.json; None (with a warning) if it is not there."""
+    try:
+        kat = handel_dir() / "gegenstaende_katalog.json"
+    except ImportError as e:
+        print(f"  WARNUNG: Katalog nicht gebaut ({e}).", file=sys.stderr)
+        return None
+    if not kat.exists():
+        print("  WARNUNG: gegenstaende_katalog.json fehlt; das Inventar arbeitet ohne Katalog.", file=sys.stderr)
+        return None
+    return "window.SC_KATALOG=" + kat.read_text(encoding="utf-8").strip() + ";\n"
+
+
 def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
     """Write the start page and the area scripts; optionally the offline zip.
 
@@ -953,6 +967,9 @@ def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
             scripts[f"tool_{key}"] = cb.tool_script(key, make(use_cache))
         except (OSError, ValueError, KeyError, ImportError, AttributeError) as e:
             print(f"  WARNUNG: {what} nicht gebaut ({e}); der Unterreiter verweist auf das bisherige Tool.", file=sys.stderr)
+    kat = katalog_script()
+    if kat:
+        scripts["katalog"] = kat
     (OUT / "bereiche").mkdir(parents=True, exist_ok=True)
     for old in (OUT / "bereiche").glob("*.js"):
         if old.stem not in scripts:
