@@ -866,6 +866,16 @@ MANIFEST = {
 }
 
 
+#: Minimal service worker: passes every GET on to the network and caches nothing (no stale copies). Chrome only
+#: hands its install prompt to the page (beforeinstallprompt) when a fetch handler is present.
+SERVICE_WORKER = """// SC Cockpit: minimal service worker. It only passes requests on to the network (no cache, no offline copy);
+// with it the browser lets the page offer its own "Install" button.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method==='GET') e.respondWith(fetch(e.request));});
+"""
+
+
 def icon_png(size: int) -> bytes:
     """Own app icon without any library: dark square, an accent ring and an orbiting dot (a stylised radar).
 
@@ -951,6 +961,8 @@ def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
     (OUT / START).write_text(page(stamps(scripts), SEEN), encoding="utf-8", newline="\n")
     (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     written.append(OUT / "manifest.webmanifest")
+    (OUT / "sw.js").write_text(SERVICE_WORKER, encoding="utf-8", newline="\n")
+    written.append(OUT / "sw.js")
     for n in (192, 512):
         (OUT / f"icon-{n}.png").write_bytes(icon_png(n))
         written.append(OUT / f"icon-{n}.png")

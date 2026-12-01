@@ -28,7 +28,13 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas:
 - Alles zur Sitzung entsteht, wenn du unter **Pilot → Sitzungen** deine Logs liest, oder im Handels-Planer im selben Browser.
 - **Mehr** klappt Flotte, Gegenstände, Karte und Werkstatt auf.
 - **📡 Datenquellen** (oben in der Leiste) verbindet alles, was die Übersicht aus dem Spiel braucht. Klick **📁 Ordner wählen …** und wähl den Ordner `StarCitizen` (darin `LIVE` und `SC-Cockpit`). Dann liest das Cockpit von selbst die Logs (alle 30 s), den Kontostand des Rekorders (alle 15 s) und den Live-Zustand (alle 2,5 s), auch wenn Pilot nicht offen ist. Die Übersicht zeigt dann das Schiff, in dem du gerade sitzt, mit Treibstoff, Waffen und Täuschkörpern, deine **Vitalwerte** und den Kontostand live.
-  - Nach einem Browserstart fragt das Feld mit **🔓 Alles erlauben** einmal um Erlaubnis. Wählst du in der Abfrage **Bei jedem Besuch zulassen**, entfällt auch das. Installierst du das Cockpit als App (Chrome/Edge: Menü ⋮ → **Installieren**), behält es die Erlaubnis von selbst.
+  - Nach einem Browserstart fragt das Feld mit **🔓 Alles erlauben** einmal um Erlaubnis. Wählst du in der Abfrage **Bei jedem Besuch zulassen**, entfällt auch das.
+  - **📲 Als App installieren** (in der Leiste neben den Datenquellen): Eine installierte App behält laut Chrome die Erlaubnis für den Ordner und liest nach jedem Start sofort. Sie öffnet in einem eigenen Fenster mit eigenem Symbol. Bietet der Browser es an, genügt **📲 Jetzt installieren**. Sonst:
+    1. **Chrome:** rechts in der Adressleiste auf das Symbol **Installieren** klicken (Bildschirm mit Pfeil nach unten). Fehlt es: Menü **⋮** → **Streamen, speichern und teilen** → **Seite als App installieren …**
+       **Edge:** Menü **…** (Einstellungen und mehr) → **Apps** → **Diese Website als App installieren**.
+    2. In der Abfrage **Installieren** bestätigen.
+    3. In der App einmal **📡 Datenquellen** → **🔓 Alles erlauben**.
+    Je nach Browserversion heißen die Menüpunkte etwas anders. Entfernen über `chrome://apps` bzw. `edge://apps`, Rechtsklick auf SC Cockpit. Die Offline-Kopie lässt sich nicht installieren, nur die Online-Fassung.
   - Schreibt der Rekorder woanders hin, verbindest du Kontostand oder Live-Zustand mit **Datei einzeln wählen …**. **Aus dem Ordner nehmen** schaltet zurück. Nach einem Umzug des Spiels wählst du **Anderer Ordner …**.
   - Liegt Star Citizen unter `C:\Programme`, sperrt Chrome den Ordner. Dann gehen nur die Dateien einzeln und die Logs unter Pilot → Sitzungen → **Log-Ordner laden …**.
 

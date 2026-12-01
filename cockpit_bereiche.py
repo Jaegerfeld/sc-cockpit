@@ -320,7 +320,23 @@ function liveCtl(){
   if(!LOK) return `<small class="ck-livest">${T('Spieldaten verbinden geht nur in Chrome oder Edge.','Connecting game data only works in Chrome or Edge.')}</small>`;
   const st=srcState(), open=SRCOPEN==null?(st.dir!=='ok'||st.perm):SRCOPEN;
   const live=(LIVE.h&&LIVE.perm)||LIVE.fh?`<small class="ck-livest">📡 ${liveTxt()}</small>`:'';
-  return `<button type="button" class="ck-srcsum${st.perm||st.dir==='none'?' todo':''}" data-src="toggle" aria-expanded="${open}" aria-controls="ck-srcbody">📡 ${T('Datenquellen','Data sources')} · ${T(`${st.n} von 3 verbunden`,`${st.n} of 3 connected`)} <span aria-hidden="true">${open?'▴':'▾'}</span></button>${live}`;}
+  const I=C.install||{}, app=I.standalone&&I.standalone()?`<small class="ck-livest">✓ ${T('als App','as an app')}</small>`
+    :location.protocol!=='file:'?`<button type="button" class="ck-quiet" data-src="app">📲 ${T('Als App installieren …','Install as an app …')}</button>`:'';
+  return `<button type="button" class="ck-srcsum${st.perm||st.dir==='none'?' todo':''}" data-src="toggle" aria-expanded="${open}" aria-controls="ck-srcbody">📡 ${T('Datenquellen','Data sources')} · ${T(`${st.n} von 3 verbunden`,`${st.n} of 3 connected`)} <span aria-hidden="true">${open?'▴':'▾'}</span></button>${live}${app}`;}
+// Install as an app: why, and how. One button where the browser offers its prompt to the page (Chrome/Edge with
+// the service worker online), else the steps for this browser. Installed apps keep their file permissions.
+function appBox(){const I=C.install||{}, edge=/Edg\//.test(navigator.userAgent);
+  const h=`<h3 class="ck-apph" tabindex="-1">📲 ${T('Als App installieren','Install as an app')}</h3>`;
+  if(I.standalone&&I.standalone()) return `<div class="ck-app" id="ck-app">${h}<p>✓ ${T('Das Cockpit läuft als App. Installierte Apps behalten laut Chrome die Erlaubnis für den Ordner, das Cockpit liest also nach jedem Start von selbst.','The cockpit runs as an app. According to Chrome, installed apps keep the permission for the folder, so the cockpit reads by itself after every start.')}</p></div>`;
+  if(location.protocol==='file:') return `<div class="ck-app" id="ck-app">${h}<p>${T('Die Offline-Kopie lässt sich nicht installieren. Dafür die Online-Fassung öffnen:','The offline copy cannot be installed. Open the online version for that:')} <a href="https://jaegerfeld.github.io/sc-cockpit/" target="_blank" rel="noopener">jaegerfeld.github.io/sc-cockpit</a></p></div>`;
+  const why=`<p>${T('<b>Warum?</b> Eine installierte App behält die Erlaubnis für den Star-Citizen-Ordner. Das Cockpit liest dann nach jedem Start sofort, ohne „Alles erlauben“. Es öffnet in einem eigenen Fenster mit eigenem Symbol im Startmenü und in der Taskleiste. Deine Daten bleiben dieselben.','<b>Why?</b> An installed app keeps the permission for the Star Citizen folder. The cockpit then reads at once after every start, without “Allow all”. It opens in a window of its own with its own icon in the Start menu and the taskbar. Your data stay the same.')}</p>`;
+  if(I.can&&I.can()) return `<div class="ck-app" id="ck-app">${h}${why}<p><button type="button" class="btn pri ck-livebtn" data-src="install">📲 ${T('Jetzt installieren','Install now')}</button> <small class="ck-livest">${T('Der Browser fragt einmal nach: „Installieren“ bestätigen.','The browser asks once: confirm “Install”.')}</small></p></div>`;
+  const steps=edge?[T('Oben rechts auf <b>…</b> (Einstellungen und mehr) klicken, dann <b>Apps</b> → <b>Diese Website als App installieren</b>.','Click <b>…</b> (Settings and more) at the top right, then <b>Apps</b> → <b>Install this site as an app</b>.')]
+    :[T('Rechts in der Adressleiste auf das Symbol <b>Installieren</b> klicken (Bildschirm mit Pfeil nach unten). Fehlt es: oben rechts Menü <b>⋮</b> → <b>Streamen, speichern und teilen</b> → <b>Seite als App installieren …</b>','Click the <b>Install</b> icon at the right end of the address bar (a screen with an arrow pointing down). If it is missing: menu <b>⋮</b> at the top right → <b>Cast, save, and share</b> → <b>Install page as app …</b>')];
+  steps.push(T('In der Abfrage <b>Installieren</b> bestätigen. Das Cockpit öffnet sich im eigenen Fenster.','Confirm <b>Install</b> in the prompt. The cockpit opens in a window of its own.'),
+    T('Dort einmal <b>📡 Datenquellen</b> → <b>🔓 Alles erlauben</b>. Danach startet es ohne Rückfrage.','There, once <b>📡 Data sources</b> → <b>🔓 Allow all</b>. After that it starts without asking.'));
+  return `<div class="ck-app" id="ck-app">${h}${why}<ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <p class="ck-pmore">${T(`Je nach ${edge?'Edge':'Chrome'}-Version heißen die Menüpunkte etwas anders. Entfernen: <code>${edge?'edge':'chrome'}://apps</code> öffnen, Rechtsklick auf SC Cockpit.`,`Depending on the ${edge?'Edge':'Chrome'} version the menu items are named slightly differently. To remove it: open <code>${edge?'edge':'chrome'}://apps</code>, right-click SC Cockpit.`)}</p></div>`;}
 function srcBody(){if(!LOK) return '';
   const st=srcState(), open=SRCOPEN==null?(st.dir!=='ok'||st.perm):SRCOPEN; if(!open) return '';
   const say=`<p class="ck-livest" id="ck-live-say" role="status">${LIVE.err?'⚠ '+esc(LIVE.err):''}</p>`;
@@ -346,10 +362,16 @@ function srcBody(){if(!LOK) return '';
       ${row(st.k,T('Kontostand','Balance'),kWhat,(s.k&&s.k.own?q('kfolder',T('Aus dem Ordner nehmen','Use the folder')):'')+q('kown',T(s.k&&s.k.own?'Andere Datei …':'Datei einzeln wählen …',s.k&&s.k.own?'Other file …':'Pick file on its own …')))}
       ${row(st.live,T('Live-Zustand','Live state'),lWhat,(LIVE.h?q('lfolder',T('Aus dem Ordner nehmen','Use the folder')):'')+q('lown',T(LIVE.h?'Andere Datei …':'Datei einzeln wählen …',LIVE.h?'Other file …':'Pick file on its own …')))}
     </ul>${say}
-    <p class="ck-pmore">${T('Logs alle 30 s, Kontostand alle 15 s, Live-Zustand alle 2,5 s, jeweils nur bei geänderter Datei. Ohne Rückfrage nach jedem Browserstart: in der Abfrage „Bei jedem Besuch zulassen“ wählen oder das Cockpit installieren (Chrome/Edge: Menü ⋮ → „Installieren“).','Logs every 30 s, balance every 15 s, live state every 2.5 s, each only when the file changed. No question after every browser start: choose “Allow on every visit” in the prompt or install the cockpit (Chrome/Edge: menu ⋮ → “Install”).')}</p></div>`;}
+    <p class="ck-pmore">${T('Logs alle 30 s, Kontostand alle 15 s, Live-Zustand alle 2,5 s, jeweils nur bei geänderter Datei. Ohne Rückfrage nach jedem Browserstart: in der Abfrage „Bei jedem Besuch zulassen“ wählen oder das Cockpit als App installieren (siehe unten).','Logs every 30 s, balance every 15 s, live state every 2.5 s, each only when the file changed. No question after every browser start: choose “Allow on every visit” in the prompt or install the cockpit as an app (see below).')}</p>
+    ${appBox()}</div>`;}
 // Actions of the panel; each starts from a click (pickers and permission prompts need one).
 async function srcAct(k){const say=t=>{const s=document.getElementById('ck-live-say'); if(s) s.textContent=t;};
   if(k==='toggle'){const st=srcState(); SRCOPEN=!(SRCOPEN==null?(st.dir!=='ok'||st.perm):SRCOPEN); liveDraw(); return;}
+  // "Install as an app …" in the strip: open the panel at its install part.
+  if(k==='app'){SRCOPEN=true; liveDraw(); const a=document.getElementById('ck-app'); if(a){a.scrollIntoView({block:'nearest',behavior:'smooth'}); (a.querySelector('button')||a.querySelector('h3'))?.focus?.();} return;}
+  if(k==='install'){const r=C.install?await C.install.prompt():'na';
+    if(r==='dismissed') say(T('Nicht installiert. „📲 Jetzt installieren“ fragt noch einmal, oder der Weg über das Browser-Menü.','Not installed. “📲 Install now” asks again, or use the browser menu.'));
+    liveDraw(); return;}
   try{
     if(k==='dir'){const d=await window.showDirectoryPicker({id:'sc-logs',mode:'read'}); say(T('Lese den Ordner …','Reading the folder …')); const z=await szGet(); if(z) await z.useDir(d);}
     else if(k==='allow'){say(T('🔓 Frage den Browser um Erlaubnis … Die Abfrage erscheint oben im Browserfenster.','🔓 Asking the browser for access … The prompt appears at the top of the browser window.'));
@@ -612,6 +634,8 @@ const again=()=>{if(!(EL&&EL.isConnected&&EL.querySelector('.ck-bord'))) return;
   let sig=''; try{const b=JSON.parse(localStorage.getItem('sc_bord_v1')||'null'); if(b) delete b.at; sig=JSON.stringify(b);}catch(e){}
   if(sig===BORDSIG) return liveDraw(); BORDSIG=sig; render(EL);};
 document.addEventListener('sc:bord',again);
+// The browser offers or withdraws its install prompt, or the app was installed: redraw the sources parts.
+document.addEventListener('ck:install',()=>{if(EL&&EL.isConnected&&EL.querySelector('.ck-bord')) liveDraw();});
 window.addEventListener('storage',e=>{if(e.key==='sc_bord_v1'||e.key===VIEW) again();});
 Cockpit.register('uebersicht',{render});
 })();

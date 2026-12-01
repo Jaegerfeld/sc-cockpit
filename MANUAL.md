@@ -28,7 +28,13 @@ The overview is a board like the mobiGlas start page:
 - Everything about the session appears once you read your logs under **Pilot → Sessions**, or in the trade planner in the same browser.
 - **More** opens fleet, items, map and workshop.
 - **📡 Data sources** (in the strip at the top) connects everything the overview needs from the game. Click **📁 Choose folder …** and pick the `StarCitizen` folder (it holds `LIVE` and `SC-Cockpit`). The cockpit then reads the logs (every 30 s), the recorder's balance (every 15 s) and the live state (every 2.5 s) by itself, also when Pilot is not open. The overview then shows the ship you sit in with fuel, weapons and decoys, your **vitals** and the balance live.
-  - After a browser start the box asks once with **🔓 Allow all**. If you choose **Allow on every visit** in the prompt, that goes away too. If you install the cockpit as an app (Chrome/Edge: menu ⋮ → **Install**), it keeps the permission by itself.
+  - After a browser start the box asks once with **🔓 Allow all**. If you choose **Allow on every visit** in the prompt, that goes away too.
+  - **📲 Install as an app** (in the strip next to the data sources): according to Chrome an installed app keeps the permission for the folder and reads at once after every start. It opens in a window of its own with its own icon. If the browser offers it, **📲 Install now** is enough. Otherwise:
+    1. **Chrome:** click the **Install** icon at the right end of the address bar (a screen with an arrow pointing down). If it is missing: menu **⋮** → **Cast, save, and share** → **Install page as app …**
+       **Edge:** menu **…** (Settings and more) → **Apps** → **Install this site as an app**.
+    2. Confirm **Install** in the prompt.
+    3. In the app, once **📡 Data sources** → **🔓 Allow all**.
+    Depending on the browser version the menu items are named slightly differently. Remove it via `chrome://apps` or `edge://apps`, right-click SC Cockpit. The offline copy cannot be installed, only the online version.
   - If the recorder writes elsewhere, connect balance or live state with **Pick file on its own …**. **Use the folder** switches back. After the game moved, choose **Other folder …**.
   - If Star Citizen is under `C:\Program Files`, Chrome blocks the folder. Then only the single files work, and the logs via Pilot → Sessions → **Load log folder …**.
 

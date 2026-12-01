@@ -48,7 +48,7 @@ jobs:
           mkdir -p _site
           cp cockpit/SC_Cockpit.html _site/index.html
           cp -r cockpit/bereiche _site/bereiche
-          cp cockpit/manifest.webmanifest cockpit/icon-192.png cockpit/icon-512.png _site/
+          cp cockpit/manifest.webmanifest cockpit/icon-192.png cockpit/icon-512.png cockpit/sw.js _site/
           cp SC_Cockpit_Offline.zip _site/SC_Cockpit_Offline.zip
       - uses: actions/upload-pages-artifact@v3
         with:

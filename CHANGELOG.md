@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.26.0] – 2026-12-01
+
+### Hinzugefügt
+- **📲 Als App installieren, direkt in der Übersicht.** In der Leiste neben „📡 Datenquellen“ steht „📲 Als App installieren …“. Der Knopf klappt im Datenquellen-Feld einen eigenen Abschnitt auf:
+  - **Warum:** Die Erlaubnis für den Ordner bleibt, das Cockpit liest nach jedem Start sofort, es öffnet im eigenen Fenster mit eigenem Symbol.
+  - **Wie:** Bietet der Browser seinen Installationsdialog an, genügt „📲 Jetzt installieren“. Sonst stehen nummerierte Schritte für Chrome (Symbol in der Adressleiste bzw. ⋮ → Streamen, speichern und teilen → Seite als App installieren) oder Edge (… → Apps → Diese Website als App installieren) da, und danach einmal „Alles erlauben“. Dazu kommt, wie man die App wieder entfernt.
+  - Läuft das Cockpit schon als App, steht dort „✓ als App“. In der Offline-Kopie steht der Hinweis auf die Online-Fassung.
+- **Minimaler Service Worker** (`sw.js`, nur online): Er reicht jede Anfrage an das Netz durch und speichert nichts zwischen. Chrome gibt seinen Installationsdialog nur mit einem Fetch-Handler an die Seite weiter.
+
 ## [0.25.0] – 2026-12-01
 
 ### Hinzugefügt
