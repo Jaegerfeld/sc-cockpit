@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.28.1] – 2026-12-01
+
+### Behoben
+- **Vitalwerte:** Unter „Schwerkraft“ stand der Puls (etwa „60,89 g“), und der Puls fehlte. Die Felder der Telemetrie stammen aus dem Probelauf vom 29.11. und waren dort um eine Stelle versetzt. Mit Roberts Spiel abgeglichen (mobiGlas: 60 bpm, 1,00 G): Puls ist Feld 6.1.7, Schwerkraft Feld 6.1.8. Was Feld 6.1.6 bedeutet, ist offen; das Spiel lässt es weg, solange der Wert 0 ist.
+
 ## [0.28.0] – 2026-12-01
 
 ### Geändert
