@@ -289,6 +289,7 @@ def overview_data(use_cache: bool) -> dict:
     - ``bp``: blueprint name -> costs ``[[material, min. quality, amount]]`` (Bauplan-Planer).
     - ``wk``: active Wikelo trades ``[reward, mission, [[ingredient, amount]]]`` (Wikelo-Planer).
     - ``guides``: the place-to-guide table above.
+    - ``sil``: own top views of the component planner's ships ``[{n, vb, o}]`` (short name, viewBox, outline).
 
     Args:
         use_cache: Read the local caches and clones instead of the network.
@@ -296,7 +297,7 @@ def overview_data(use_cache: bool) -> dict:
     Returns:
         The data as a dict for the overview script.
     """
-    out: dict = {"prices": None, "route": None, "bp": None, "wk": None,
+    out: dict = {"prices": None, "route": None, "bp": None, "wk": None, "sil": None,
                  "guides": [{"k": k, "f": f, "n": n} for k, f, n in GUIDE_PLACES]}
     try:
         out["prices"] = {str(w["id"]): w["ps"] for w in logbuch_data(use_cache)["wares"] if w.get("ps")}
@@ -331,6 +332,14 @@ def overview_data(use_cache: bool) -> dict:
                      for r in recs if (r.get("status") or "active") == "active"]
     except (OSError, ValueError, KeyError) as e:
         print(f"  WARNUNG: Übersicht ohne Wikelo ({e}).", file=sys.stderr)
+    try:
+        src = schiffskauf_dir()
+        if src:
+            ks = foreign(src, "komponenten_schiffe")
+            out["sil"] = [{"n": v["short"], "vb": g["viewBox"], "o": g["outline"]}
+                          for v in ks.SHIPS.values() for g in [v["sil"]()]]
+    except (OSError, ValueError, KeyError, ImportError, AttributeError) as e:
+        print(f"  WARNUNG: Übersicht ohne Draufsichten ({e}).", file=sys.stderr)
     return out
 
 

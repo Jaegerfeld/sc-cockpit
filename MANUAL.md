@@ -5,7 +5,7 @@
 The cockpit brings the Star Citizen tools together in one app. It is under construction: the areas move in one by one.
 
 - **Sidebar on the left:** switches between **Overview**, **Fleet**, **Cargo**, **Workshop**, **Guides** and **Pilot**. On narrow screens it is a row at the top.
-- **Overview:** your status board. At the top is **To do** with all open reminders by place, below it fleet, cargo and the last session.
+- **Overview:** your board. At the top are balance and profit, below them to do, balance changes, the ship last used, session and cargo.
 - **Fleet:** your ships and the component planner. Here you swap parts and take the shopping list over as reminders.
 - **Cargo:** the cargo ledger with notes and the reminders at their place, and next to it **Items**: where medals, scrip and resources are, with the same place selection. A place can be set as your **home base**; it then leads all place lists.
 - **Pilot:** your reputation per organisation and your play sessions.
@@ -18,6 +18,15 @@ The cockpit brings the Star Citizen tools together in one app. It is under const
 All data stays in your browser. There is no account and no server.
 
 ## Overview
+
+The overview is a board like the mobiGlas start page:
+
+- **At the top** are balance, profit today, profit this session and shard. They need the balance recording (Pilot → Sessions → balance recorder).
+- **Balance changes** show the latest entries with their reason, such as “Buy 40 SCU Taranite · Samson”. Switched to **Trips** they show buy → sale per commodity with the profit. Trips work without the balance too, because they come from the log.
+- **Ship** is the ship last used according to the game log, with its top view (if the component planner knows it), place and cargo per the ledger.
+- **Session & trip** gives place, shard, duration, end, ships lost and the profit of the last trip.
+- Everything about the session appears once you read your logs under **Pilot → Sessions**, or in the trade planner in the same browser.
+- **More** opens fleet, items, map and workshop.
 
 1. **To do** groups the open reminders by place and gives the purchase total per place. That shows what you can get done at one station.
 2. Tick it directly in the overview when something is done.

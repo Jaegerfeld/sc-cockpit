@@ -5,7 +5,7 @@
 Das Cockpit führt die Star-Citizen-Werkzeuge in einer App zusammen. Es ist im Aufbau: Die Bereiche ziehen nach und nach ein.
 
 - **Seitenleiste links:** wechselt zwischen **Übersicht**, **Flotte**, **Fracht**, **Werkstatt**, **Guides** und **Pilot**. Auf schmalen Bildschirmen steht sie als Zeile oben.
-- **Übersicht:** dein Lagebild. Oben steht **Zu erledigen** mit allen offenen Merkern nach Ort, darunter Flotte, Fracht und die letzte Sitzung.
+- **Übersicht:** deine Bordanzeige. Oben stehen Kontostand und Gewinn, darunter Zu erledigen, Kontobewegungen, das zuletzt genutzte Schiff, Sitzung und Fracht.
 - **Flotte:** deine Schiffe und der Komponenten-Planer. Hier tauschst du Teile und übernimmst die Einkaufsliste als Merker.
 - **Fracht:** das Fracht-Logbuch mit Notizen und den Merkern am Ort, daneben **Gegenstände**: wo Medaillen, Scrips und Ressourcen liegen, mit derselben Ortsauswahl. Ein Ort lässt sich als **Homebase** merken; er steht dann in allen Ortslisten vorn.
 - **Pilot:** dein Ruf je Organisation und deine Spielsitzungen.
@@ -18,6 +18,15 @@ Das Cockpit führt die Star-Citizen-Werkzeuge in einer App zusammen. Es ist im A
 Alle Daten liegen in deinem Browser. Es gibt kein Konto und keinen Server.
 
 ## Übersicht
+
+Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas:
+
+- **Oben** stehen Kontostand, Gewinn heute, Gewinn der Sitzung und Shard. Dafür braucht es die Kontostand-Aufzeichnung (Pilot → Sitzungen → Kontostand-Rekorder).
+- **Kontobewegungen** zeigen die letzten Buchungen mit Grund, etwa „Kauf 40 SCU Taranite · Samson“. Umgeschaltet auf **Fahrten** zeigen sie je Ware Kauf → Verkauf mit Gewinn. Fahrten gehen auch ohne Kontostand, weil sie aus dem Log kommen.
+- **Schiff** ist das zuletzt genutzte Schiff aus dem Game.log, mit Draufsicht (falls der Komponenten-Planer es kennt), Standort und Fracht laut Logbuch.
+- **Sitzung & Fahrt** nennt Ort, Shard, Dauer, Ende, verlorene Schiffe und den Gewinn der letzten Fahrt.
+- Alles zur Sitzung entsteht, wenn du unter **Pilot → Sitzungen** deine Logs liest, oder im Handels-Planer im selben Browser.
+- **Mehr** klappt Flotte, Gegenstände, Karte und Werkstatt auf.
 
 1. **Zu erledigen** gruppiert die offenen Merker nach Ort und nennt je Ort die Kaufsumme. So siehst du, was du an einer Station alles erledigen kannst.
 2. Setz den Haken direkt in der Übersicht, wenn etwas erledigt ist.

@@ -214,6 +214,41 @@ body.ck-norail #ck-railbody{display:none}
 .ck-plist li:has(small) span{grid-row:1/3;align-self:center}
 .ck-plink{margin-top:auto;padding-top:6px;color:var(--accent2);font-family:var(--disp);font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;gap:5px;align-self:flex-start}
 .ck-plink:hover{text-decoration:underline;text-underline-offset:3px}
+/* Board ("Bordanzeige"): strip, three columns, fold. Own look in the spirit of a ship computer. */
+.ck-bord{display:flex;flex-direction:column;gap:14px}
+.ck-bstrip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:12px 16px}
+.ck-bstrip .ck-pempty{flex:1 1 280px} .ck-bstrip .ck-plink{margin-top:0;padding-top:0}
+.ck-bcell{display:flex;flex-direction:column;min-width:0} .ck-bcell b{font-family:var(--disp);font-size:24px;font-weight:700;line-height:1.15}
+.ck-bcell b small{font-size:13px;color:var(--muted);font-weight:600} .ck-bcell>small{color:var(--muted);font-size:12.5px}
+.ck-bcell:first-child b{font-size:30px}
+.ck-bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.ck-bcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ck-bord .ck-ptodo{grid-column:auto;display:flex;border-color:var(--line)}
+.ck-pos,.ck-bord .ck-plist .ck-pos{color:var(--ok);font-weight:700} .ck-neg,.ck-bord .ck-plist .ck-neg{color:var(--bad);font-weight:700}
+:root:not([data-theme="dark"]) .ck-pos,:root:not([data-theme="dark"]) .ck-bord .ck-plist .ck-pos{color:var(--oktx)}
+.ck-bmoney span{font-variant-numeric:tabular-nums}
+.ck-bsum{margin:2px 0 0;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.ck-bseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start}
+.ck-bseg button{background:transparent;border:0;color:var(--muted);font:600 13.5px var(--body);padding:4px 12px;min-height:32px;cursor:pointer}
+.ck-bseg button+button{border-left:1px solid var(--line)}
+.ck-bseg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink)}
+.ck-bseg button:focus-visible{outline:2px solid var(--accent2);outline-offset:-2px}
+.ck-bship{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.4fr);gap:12px;align-items:center}
+.ck-bsil{width:100%;max-height:230px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}
+.ck-bsil path{fill:color-mix(in srgb,var(--accent) 10%,var(--panel2));stroke:var(--accent);stroke-width:6;stroke-linejoin:round}
+.ck-bnosil{display:flex;align-items:center;justify-content:center;min-height:140px;font-size:40px}
+.ck-btiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ck-btile{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ck-btile b{font-family:var(--disp);font-size:17px;overflow-wrap:anywhere} .ck-btile small{color:var(--muted);font-size:12px}
+.ck-btile.warn{border-color:var(--bad)}
+.ck-bmore>summary{cursor:pointer;font-family:var(--disp);font-weight:700;letter-spacing:.06em;color:var(--muted);min-height:40px;display:flex;align-items:center;gap:6px}
+.ck-bmore[open]>summary{margin-bottom:10px}
+:root[data-theme="dark"] .ck-bord .ck-panel,:root[data-theme="dark"] .ck-bstrip{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 120px),var(--panel);border-color:color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 6%,transparent),0 10px 28px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .ck-bord .ck-panel h2{border-bottom:1px solid color-mix(in srgb,var(--accent) 25%,transparent);padding-bottom:6px}
+@media (max-width:1100px){.ck-bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .ck-bmid{grid-column:1/-1;order:-1}}
+@media (max-width:700px){.ck-bgrid{grid-template-columns:minmax(0,1fr)} .ck-bleft,.ck-bright{display:contents} .ck-bmid{display:contents}
+  .ck-bgrid .ck-panel{order:9} .ck-bgrid .ck-pship{order:1} .ck-bgrid .ck-pkonto{order:2} .ck-bgrid .ck-ptodo{order:3} .ck-bgrid .ck-psess{order:4} .ck-bship{grid-template-columns:minmax(0,1fr)} .ck-bsil{max-height:180px} .ck-btiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (pointer:coarse){.ck-bseg button{min-height:44px}}
 /* map */
 .ck-ksys{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px} .ck-ksys .btn{min-height:40px}
 .ck-ksys .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}

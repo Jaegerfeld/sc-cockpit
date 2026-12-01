@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.23.0] – 2026-12-01
+
+### Geändert
+- **Die Übersicht ist jetzt eine Bordanzeige** nach dem Vorbild der mobiGlas-Startseite, in eigener Optik:
+  - **Oben eine Leiste** mit Kontostand, Gewinn heute, Gewinn der Sitzung und Shard.
+  - **Links** stehen Zu erledigen, Kontobewegungen sowie Rechtsgebiet und Ruf. Die Kontobewegungen lassen sich zwischen **Buchungen** (letzte Kontoänderungen mit Grund) und **Fahrten** (Kauf → Verkauf je Ware mit Gewinn) umschalten, die Wahl wird gemerkt.
+  - **In der Mitte** steht das zuletzt genutzte Schiff mit Draufsicht aus dem Komponenten-Planer, Standort, Fracht an Bord und Bestückung, darunter Sitzung und Fahrt mit Ort, Shard, Dauer, Ende, Verlusten und der letzten Fahrt.
+  - **Rechts** stehen Fracht mit Route und der Guide zum Ort.
+  - Flotte, Gegenstände, Karte und Werkstatt liegen in einer einklappbaren Zeile darunter.
+  - Auf dem Handy kommen Schiff, Kontobewegungen, Zu erledigen und Sitzung zuerst.
+- Die Daten der Sitzung kommen aus der Kurzfassung, die der Reiter **Pilot → Sitzungen** beim Einlesen ablegt (ab Handels-Planer 1.45.0). Liest der Handels-Planer im selben Browser die Logs, erscheint die Kurzfassung auch hier.
+
+### Behoben
+- Die Übersicht las die letzte Sitzung aus einem veralteten Zwischenspeicher (`scha_sessions_cache_v2`), den der Handels-Planer nicht mehr schreibt. Das Feld blieb leer oder zeigte alte Daten. Auch „Guide zum Ort“ nimmt den Ort jetzt aus der neuen Kurzfassung.
+
 ## [0.22.0] – 2026-12-01
 
 ### Hinzugefügt
