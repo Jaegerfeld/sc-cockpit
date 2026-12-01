@@ -27,7 +27,10 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas:
 - **Sitzung & Fahrt** nennt Ort, Shard, Dauer, Ende, verlorene Schiffe und den Gewinn der letzten Fahrt.
 - Alles zur Sitzung entsteht, wenn du unter **Pilot → Sitzungen** deine Logs liest, oder im Handels-Planer im selben Browser.
 - **Mehr** klappt Flotte, Gegenstände, Karte und Werkstatt auf.
-- **Live:** Läuft der Kontostand-Rekorder (ab Handels-Planer 1.46.0), klick oben auf **📡 Live-Daten verbinden …** und wähl `zustand.json` neben `kontostand.jsonl`. Danach zeigt die Übersicht das Schiff, in dem du gerade sitzt, mit Treibstoff, Waffen und Täuschkörpern, deine **Vitalwerte** und den Kontostand live. Das geht in Chrome und Edge. Nach einem Neuladen fragt der Browser einmal um Erlaubnis (**🔓 Live-Daten: Zugriff erlauben**). Liegt die Datei woanders, wählst du sie mit **Andere Datei …** neu.
+- **📡 Datenquellen** (oben in der Leiste) verbindet alles, was die Übersicht aus dem Spiel braucht. Klick **📁 Ordner wählen …** und wähl den Ordner `StarCitizen` (darin `LIVE` und `SC-Cockpit`). Dann liest das Cockpit von selbst die Logs (alle 30 s), den Kontostand des Rekorders (alle 15 s) und den Live-Zustand (alle 2,5 s), auch wenn Pilot nicht offen ist. Die Übersicht zeigt dann das Schiff, in dem du gerade sitzt, mit Treibstoff, Waffen und Täuschkörpern, deine **Vitalwerte** und den Kontostand live.
+  - Nach einem Browserstart fragt das Feld mit **🔓 Alles erlauben** einmal um Erlaubnis. Wählst du in der Abfrage **Bei jedem Besuch zulassen**, entfällt auch das. Installierst du das Cockpit als App (Chrome/Edge: Menü ⋮ → **Installieren**), behält es die Erlaubnis von selbst.
+  - Schreibt der Rekorder woanders hin, verbindest du Kontostand oder Live-Zustand mit **Datei einzeln wählen …**. **Aus dem Ordner nehmen** schaltet zurück. Nach einem Umzug des Spiels wählst du **Anderer Ordner …**.
+  - Liegt Star Citizen unter `C:\Programme`, sperrt Chrome den Ordner. Dann gehen nur die Dateien einzeln und die Logs unter Pilot → Sitzungen → **Log-Ordner laden …**.
 
 1. **Zu erledigen** gruppiert die offenen Merker nach Ort und nennt je Ort die Kaufsumme. So siehst du, was du an einer Station alles erledigen kannst.
 2. Setz den Haken direkt in der Übersicht, wenn etwas erledigt ist.

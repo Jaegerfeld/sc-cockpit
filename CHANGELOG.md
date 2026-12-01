@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.25.0] – 2026-12-01
+
+### Hinzugefügt
+- **📡 Datenquellen in der Übersicht.** Statt „Live-Daten verbinden“ verwaltet ein Klappfeld in der Leiste alle Verbindungen zum Spiel: Star-Citizen-Ordner (Logs), Kontostand und Live-Zustand, je mit Zustand (✓, 🔓 Erlaubnis nötig, ⚠ nicht gefunden), Zeit des letzten Lesens und Knöpfen zum Wählen, Wechseln und Zurückschalten. Es klappt von selbst auf, solange etwas zu tun ist.
+- **Ein Ordner für alles.** Wählst du den Ordner `StarCitizen`, findet das Cockpit Logs (`LIVE`, sonst `PTU`), `SC-Cockpit\kontostand.jsonl` und `SC-Cockpit\zustand.json` von selbst (mit Handels-Planer 1.47.0). Einzeln gewählte Dateien gehen vor.
+- **Liest von selbst, auch im Hintergrund.** Mit gemerktem Ordner lädt das Cockpit beim Start den Sitzungs-Leser im Hintergrund: Logs alle 30 s, Kontostand alle 15 s, Live-Zustand alle 2,5 s, jeweils nur bei geänderter Datei. Pilot muss dafür nicht offen sein, „Neu einlesen“ braucht es nicht.
+- **🔓 Alles erlauben**: Nach einem Browserstart fragt ein Klick um alle Rechte. Wählt man in Chromes Abfrage „Bei jedem Besuch zulassen“, entfällt das danach.
+- **Als App installierbar** (Chrome/Edge: Menü ⋮ → „Installieren“): Manifest und eigenes Symbol. Installierte Apps behalten laut Chrome die Dateirechte von selbst.
+
+### Geändert
+- Die Übersicht zeichnet sich nur noch neu, wenn sich die Kurzfassung der Sitzung wirklich geändert hat (der Leser schreibt sie jetzt alle 15–30 s).
+
 ## [0.24.0] – 2026-12-01
 
 ### Hinzugefügt

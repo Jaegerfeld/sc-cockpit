@@ -53,6 +53,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SC Cockpit</title>
+<meta name="theme-color" content="#0a0e14">
+<link rel="icon" type="image/png" href="icon-192.png">
 <meta name="description" content="Star Citizen Cockpit: Flotte, Fracht, Werkstatt, Guides und Pilot in einer App mit gemeinsamen Daten.">
 <script>/* Language and theme before the first paint. */
 (function(){try{var u=JSON.parse(localStorage.getItem('sc_cockpit_ui')||'null')||{},r=document.documentElement;
@@ -242,7 +244,18 @@ body.ck-norail #ck-railbody{display:none}
 .ck-btile b{font-family:var(--disp);font-size:17px;overflow-wrap:anywhere} .ck-btile small{color:var(--muted);font-size:12px}
 .ck-btile.warn{border-color:var(--bad)}
 .ck-livectl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-left:auto}
-.ck-livebtn{min-height:44px}
+#ck-src{flex-basis:100%} #ck-src:empty{display:none}
+.ck-srcsum{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 13.5px var(--body);padding:6px 12px;min-height:44px;cursor:pointer}
+.ck-srcsum.todo{border-color:var(--accent2);color:var(--accent2)}
+.ck-srcsum:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.ck-srcbody{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.ck-srcbody>p{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.ck-srclist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ck-srcrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.ck-srcrow:first-child{border-top:0} .ck-srcrow>div:first-child{display:flex;flex-direction:column;min-width:0;flex:1 1 260px}
+.ck-srcrow small{color:var(--muted);font-size:12.5px} .ck-srcrow.perm b,.ck-srcrow.missing b{color:var(--accent2)}
+.ck-srcacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.ck-livebtn{min-height:44px} .btn.pri.ck-livebtn{font-weight:700}
 .ck-quiet{background:none;border:0;color:var(--accent2);font:600 13px var(--body);cursor:pointer;min-height:32px;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
 .ck-livest{color:var(--muted);font-size:12.5px}
 .ck-livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:middle;box-shadow:0 0 6px var(--ok)}
@@ -592,10 +605,21 @@ function tool(host,key,info){if(TM[key]){toolFollow(key); return Promise.resolve
 // The theme button does not redraw the areas; the tools follow the attribute directly.
 new MutationObserver(()=>{for(const k in TM) toolFollow(k);}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
+/* ---------- data sources: the pilot area's session reader, also in the background ---------- */
+// With a remembered Star Citizen folder or balance file the pilot area is loaded at start and reads in the
+// background, so the overview stays current without opening Pilot.
+function sources(){return load('pilot').then(()=>REG.pilot&&REG.pilot.bg?REG.pilot.bg():null).catch(e=>{console.error('SC Cockpit: Hintergrund-Leser',e); return null;});}
+function remembered(){return new Promise(ok=>{try{const r=indexedDB.open('scha_sessions',1); r.onupgradeneeded=()=>r.result.createObjectStore('h');
+  r.onsuccess=()=>{try{const q=r.result.transaction('h').objectStore('h').getAll(); q.onsuccess=()=>ok((q.result||[]).some(Boolean)); q.onerror=()=>ok(false);}catch(e){ok(false);}};
+  r.onerror=()=>ok(false);}catch(e){ok(false);}});}
+// Installable app (online only; a file:// page cannot load a manifest).
+if(location.protocol!=='file:'){const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l);}
+
 /* ---------- start ---------- */
 takeHandy(); redraw(); show(keyFromHash(),false);
+setTimeout(()=>remembered().then(y=>{if(y) sources();}),600);
 // intent: a jump one area hands to another ({loc, shop} for the cargo ledger); the target clears it.
 // tool/TOOLS: whole tools as sub-tabs of an area (see above).
-return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,fact,toast,tool,TOOLS,intent:null};
+return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,fact,toast,tool,TOOLS,sources,intent:null};
 })();
 """

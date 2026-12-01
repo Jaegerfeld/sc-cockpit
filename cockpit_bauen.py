@@ -855,6 +855,54 @@ def flotte_js(use_cache: bool) -> str:
     return cb.flotte_script(seite.KP_HTML, seite.KP_CSS, seite.KP_JS.replace("/*__KP__*/null", payload))
 
 
+#: Web app manifest: makes the cockpit installable in Chrome/Edge (an installed app keeps its file permissions).
+MANIFEST = {
+    "name": "SC Cockpit", "short_name": "SC Cockpit",
+    "description": "Star Citizen Cockpit: Flotte, Fracht, Werkstatt, Guides und Pilot in einer App.",
+    "start_url": "./", "scope": "./", "display": "standalone", "lang": "de",
+    "background_color": "#0a0e14", "theme_color": "#0a0e14",
+    "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+              {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
+}
+
+
+def icon_png(size: int) -> bytes:
+    """Own app icon without any library: dark square, an accent ring and an orbiting dot (a stylised radar).
+
+    Args:
+        size: Edge length in pixels.
+
+    Returns:
+        PNG file content.
+    """
+    import struct
+    import zlib
+    bg, ac, ac2 = (10, 14, 20), (63, 208, 221), (230, 160, 70)
+    c = (size - 1) / 2
+    r_out, r_in, dot = size * 0.34, size * 0.27, size * 0.075
+    dx, dy = c + size * 0.215, c - size * 0.215
+    rows = []
+    for y in range(size):
+        row = bytearray([0])
+        for x in range(size):
+            d = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
+            col = bg
+            if r_in <= d <= r_out:
+                col = ac
+            elif d < size * 0.06:
+                col = ac
+            if ((x - dx) ** 2 + (y - dy) ** 2) ** 0.5 <= dot:
+                col = ac2
+            row += bytes(col)
+        rows.append(bytes(row))
+    raw = zlib.compress(b"".join(rows), 9)
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
+
+
 def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
     """Write the start page and the area scripts; optionally the offline zip.
 
@@ -901,6 +949,11 @@ def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
             old.unlink()
     written = [OUT / START]
     (OUT / START).write_text(page(stamps(scripts), SEEN), encoding="utf-8", newline="\n")
+    (OUT / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    written.append(OUT / "manifest.webmanifest")
+    for n in (192, 512):
+        (OUT / f"icon-{n}.png").write_bytes(icon_png(n))
+        written.append(OUT / f"icon-{n}.png")
     for key, js in scripts.items():
         f = OUT / "bereiche" / f"{key}.js"
         f.write_text(js, encoding="utf-8", newline="\n")
