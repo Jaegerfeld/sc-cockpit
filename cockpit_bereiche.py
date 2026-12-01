@@ -15,7 +15,9 @@
 #   Kontobewegungen, Rechtsgebiet & Ruf | genutztes Schiff, Sitzung & Fahrt |
 #   Fracht, Guide) und darunter einklappbar Flotte, Gegenstände, Karte und
 #   Werkstatt. Die Sitzung kommt aus sc_bord_v1, das der Reiter Sitzungen
-#   schreibt. Sie liest nur den Browser-Speicher
+#   schreibt. Seit 0.24.0 liest sie zusätzlich live zustand.json des
+#   Kontostand-Rekorders (gemerkter Datei-Handle, alle 2,5 s): genutztes Schiff
+#   mit Treibstoff, Waffen, Täuschkörpern, Vitalwerte, Kontostand. Sie liest nur den Browser-Speicher
 #   der Bereiche und lädt deren große Dateien nicht. Namen von Waren und der
 #   Lagerwert stehen deshalb nur im Logbuch selbst.
 #
@@ -243,13 +245,109 @@ const toSessions=`<a class="ck-plink ck-tosess" href="#/pilot">${T('Zu den Sitzu
 const noSession=()=>`<p class="ck-pempty">${T('Noch keine Sitzung gelesen. Unter „Pilot → Sitzungen“ liest das Cockpit deine Spiel-Logs, nur auf deinem Rechner.','No session read yet. Under “Pilot → Sessions” the cockpit reads your game logs, only on your computer.')}</p>${toSessions}`;
 
 // Strip at the top: balance, today, this session, shard.
+/* ---------- live: zustand.json of the balance recorder (Handels-Planer 1.46.0+) ---------- */
+// The recorder replaces zustand.json about every 2 s with the last telemetry snapshot as a tree by field number.
+// The meaning of the numbers lives here (field map of the 29.11.2026 probe, worked out, not documented):
+// a patch that moves a field only needs a change in LM.
+const LM={ship:[3,2,2],fuel:[3,2,8,3,2],weap:[4,4],decoy:[4,5],health:[6,1,1],o2:[6,1,2],hunger:[6,1,3],thirst:[6,1,4],
+  body:[6,1,5],pulse:[6,1,6],grav:[6,1,7],pose:[6,2,1],bal:[6,2,4],out:[6,3,1],air:[6,3,3]};
+const LIVE={h:null,perm:false,d:null,err:'',timer:null,started:false,shipShown:null};
+const LOK=typeof window.showOpenFilePicker==='function';
+const STALE=10000;
+const lg=(path)=>{let x=LIVE.d&&LIVE.d.d; for(const k of path){if(x==null) return null; if(Array.isArray(x)) x=x[0]; x=x[String(k)];} return x==null?null:x;};
+const lgList=(path)=>{const x=lg(path); return x==null?[]:Array.isArray(x)?x:[x];};
+const liveAge=()=>LIVE.d&&LIVE.d.t?Date.now()-Date.parse(LIVE.d.t):Infinity;
+const liveFresh=()=>!!(LIVE.d&&LIVE.d.verbunden!==false&&liveAge()<STALE);
+const tSec=s=>{const d=new Date(s); return isNaN(d)?'':d.toLocaleTimeString(C.lang()==='en'?'en-GB':'de-DE');};
+// A gauge as fraction: {1: value, 2: max} gives value/max, a bare number in 0..1 stays, 1..100 is read as percent.
+const frac=v=>{if(v==null) return null; if(typeof v==='object'){const a=+v['1'], m=+v['2']; return m>0&&isFinite(a)?a/m:null;} const n=+v; return !isFinite(n)?null:n<=1?n:n/100;};
+const val=v=>v==null?null:typeof v==='object'?(isFinite(+v['1'])?+v['1']:null):isFinite(+v)?+v:null;
+const pct=f=>f==null?'–':`${Math.round(f*100)} %`;
+function liveDb(){return new Promise((res,rej)=>{const r=indexedDB.open('sc_cockpit_live',1); r.onupgradeneeded=()=>r.result.createObjectStore('h'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);});}
+async function liveGet(){try{const db=await liveDb(); return await new Promise(res=>{const q=db.transaction('h').objectStore('h').get('f'); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null);});}catch(e){return null;}}
+async function liveSet(h){try{const db=await liveDb(); db.transaction('h','readwrite').objectStore('h').put(h,'f');}catch(e){}}
+async function liveInit(){LIVE.started=true; if(!LOK) return; const h=await liveGet(); if(!h) return liveDraw(); LIVE.h=h;
+  try{LIVE.perm=(await h.queryPermission({mode:'read'}))==='granted';}catch(e){LIVE.perm=false;}
+  if(LIVE.perm) livePoll(); else liveDraw();}
+async function liveRead(){if(!LIVE.h||!LIVE.perm) return;
+  try{const j=JSON.parse(await (await LIVE.h.getFile()).text()); if(j&&typeof j==='object'){LIVE.d=j; LIVE.err='';}}
+  catch(e){LIVE.err=e&&e.name==='NotFoundError'?T('Datei nicht gefunden (verschoben?). „Andere Datei …“ wählt sie neu.','File not found (moved?). “Other file …” picks it again.')
+    :e&&e.name==='NotAllowedError'?T('Kein Zugriff mehr. Bitte erlauben.','No access any more. Please allow.'):T('Gerade nicht lesbar, nächster Versuch gleich.','Not readable right now, next try shortly.');
+    if(e&&e.name==='NotAllowedError') LIVE.perm=false;}
+  // Another ship than the one drawn: draw the whole board, else only the live parts.
+  const ship=liveFresh()?lg(LM.ship):null;
+  if(ship!==LIVE.shipShown&&EL&&EL.isConnected&&EL.querySelector('.ck-bord')) render(EL); else liveDraw();}
+// Back on the page: read at once instead of waiting for the next tick.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIVE.perm&&EL&&EL.isConnected&&EL.querySelector('.ck-bord')) liveRead();});
+function livePoll(){clearInterval(LIVE.timer); liveRead();
+  LIVE.timer=setInterval(()=>{if(document.hidden||!(EL&&EL.isConnected&&EL.querySelector('.ck-bord'))) return; liveRead();},2500);}
+async function livePick(other){const say=t=>{const s=document.getElementById('ck-live-say'); if(s) s.textContent=t;};
+  if(LIVE.h&&!LIVE.perm&&!other){say(T(`🔓 Frage den Browser um Erlaubnis für „${LIVE.h.name}“ … Die Abfrage erscheint oben im Browserfenster.`,`🔓 Asking the browser for access to “${LIVE.h.name}” … The prompt appears at the top of the browser window.`));
+    let r='', err=''; try{r=await LIVE.h.requestPermission({mode:'read'});}catch(e){err=(e&&e.name)||'Error';}
+    if(r==='granted'){LIVE.perm=true; return livePoll();}
+    return say(err?T(`⚠ Der Browser lässt die Abfrage nicht zu (${err}). „Andere Datei …“ und die Datei neu wählen, dann gilt die Erlaubnis gleich mit.`,`⚠ The browser does not allow the request (${err}). “Other file …” and pick the file again; that grants access as well.`)
+      :T('⚠ Der Browser hat die Erlaubnis nicht erteilt (abgelehnt oder Abfrage geschlossen).','⚠ The browser did not grant access (refused or prompt closed).'));}
+  try{const [h]=await window.showOpenFilePicker({id:'sc-zustand',types:[{description:T('Live-Zustand (zustand.json)','Live state (zustand.json)'),accept:{'application/json':['.json']}}]});
+    LIVE.h=h; LIVE.perm=true; LIVE.d=null; await liveSet(h); livePoll();}
+  catch(e){if(e&&e.name!=='AbortError') say(T('⚠ Datei nicht geöffnet.','⚠ File not opened.'));}}
+// Strip: balance (live while fresh) and the live control.
+function balCell(){const b=bord(), k=b&&b.k, cell=(v,l)=>`<div class="ck-bcell"><b>${v}</b><small>${l}</small></div>`, lb=liveFresh()?val(lg(LM.bal)):null;
+  if(lb!=null) return cell(`${nf(lb)} <small>aUEC</small>`,`<span class="ck-livedot" aria-hidden="true"></span>${T('Kontostand · live','Balance · live')}`);
+  if(!k) return cell('–',T('Kontostand','Balance'));
+  const asof=new Date(k.t).toDateString()===new Date().toDateString()?tOnly(k.t):when(k.t);
+  return cell(`${nf(k.bal)} <small>aUEC</small>`,T(`Kontostand · Stand ${asof}`,`Balance · as of ${asof}`));}
+function liveCtl(){
+  if(!LOK) return `<small class="ck-livest">${T('Live-Daten gehen nur in Chrome oder Edge.','Live data only works in Chrome or Edge.')}</small>`;
+  const say=`<small class="ck-livest" id="ck-live-say" role="status">${LIVE.err?'⚠ '+esc(LIVE.err):''}</small>`;
+  if(!LIVE.h) return `<button type="button" class="btn ck-livebtn" data-live="pick">📡 ${T('Live-Daten verbinden …','Connect live data …')}</button>${say}`;
+  if(!LIVE.perm) return `<button type="button" class="btn ck-livebtn" data-live="pick">🔓 ${T('Live-Daten: Zugriff erlauben','Live data: allow access')}</button><button type="button" class="ck-quiet" data-live="other">${T('Andere Datei …','Other file …')}</button>${say}`;
+  const st=!LIVE.d?T('verbunden, warte auf Daten …','connected, waiting for data …')
+    :LIVE.d.verbunden===false?T(`Spiel getrennt · Stand ${tSec(LIVE.d.t)}`,`game disconnected · as of ${tSec(LIVE.d.t)}`)
+    :liveFresh()?`<span class="ck-livedot" aria-hidden="true"></span>${T('live','live')} · ${tSec(LIVE.d.t)}`
+    :T(`Stand ${tSec(LIVE.d.t)} – läuft der Rekorder?`,`as of ${tSec(LIVE.d.t)} – is the recorder running?`);
+  return `<small class="ck-livest">📡 ${st}</small><button type="button" class="ck-quiet" data-live="other">${T('Andere Datei …','Other file …')}</button>${say}`;}
 function strip(){const b=bord(), k=b&&b.k;
   const cell=(v,l)=>`<div class="ck-bcell"><b>${v}</b><small>${l}</small></div>`;
-  if(!k) return `<div class="ck-bstrip">${cell('–',T('Kontostand','Balance'))}<p class="ck-pempty">${T('Kontostand und Gewinn zeigt die Kontostand-Aufzeichnung: unter „Pilot → Sitzungen“ den Kontostand-Rekorder einrichten und die Datei laden.','Balance and profit come from the balance recording: set up the balance recorder under “Pilot → Sessions” and load its file.')}</p>${toSessions}</div>`;
-  const asof=new Date(k.t).toDateString()===new Date().toDateString()?tOnly(k.t):when(k.t);
-  return `<div class="ck-bstrip">${cell(`${nf(k.bal)} <small>aUEC</small>`,T(`Kontostand · Stand ${asof}`,`Balance · as of ${asof}`))}
+  const bal=`<div id="ck-live-bal">${balCell()}</div>`, ctl=`<div class="ck-livectl" id="ck-live-ctl">${liveCtl()}</div>`;
+  if(!k) return `<div class="ck-bstrip">${bal}<p class="ck-pempty">${T('Gewinn heute und je Sitzung zeigt die Kontostand-Aufzeichnung: unter „Pilot → Sitzungen“ den Kontostand-Rekorder einrichten und die Datei laden.','Profit today and per session comes from the balance recording: set up the balance recorder under “Pilot → Sessions” and load its file.')}</p>${toSessions}${ctl}</div>`;
+  return `<div class="ck-bstrip">${bal}
     ${cell(sgn(k.today),T('heute','today'))}${k.sess?cell(sgn(k.sess.d),T('diese Sitzung','this session')):''}
-    ${b.s.shard?cell(esc(b.s.sname||b.s.shard),'Shard'+(b.s.reg?' · '+esc(T(b.s.reg[0],b.s.reg[1])):'')):''}</div>`;}
+    ${b.s.shard?cell(esc(b.s.sname||b.s.shard),'Shard'+(b.s.reg?' · '+esc(T(b.s.reg[0],b.s.reg[1])):'')):''}${ctl}</div>`;}
+
+// Live rows of the ship panel: fuel, weapons, decoys. Older than STALE: grey with the time.
+const prettyItem=s=>String(s||'').replace(/_[A-Z]$/,'').replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').trim();
+function liveShip(){if(!LIVE.d) return '';
+  const fresh=liveFresh(), fu=frac(lg(LM.fuel)), w=lgList(LM.weap), dc=lgList(LM.decoy), rows=[];
+  if(fu!=null){const low=fu<0.15; rows.push(`<li><b>${T('Wasserstoff','Hydrogen')}</b><span class="${low?'ck-neg':''}">${pct(fu)}${low?' · '+T('niedrig','low'):''}</span></li><li class="ck-lbar"><div class="ck-bar${low?' low':''}"><i style="width:${Math.max(0,Math.min(100,fu*100)).toFixed(0)}%"></i></div></li>`);}
+  if(w.length){const by={}; for(const x of w){const n=prettyItem(x&&x['1']); if(n) by[n]=(by[n]||0)+1;}
+    rows.push(`<li><b>${T('Waffen','Weapons')}</b><span>${Object.entries(by).map(([n,c])=>`${c} × ${esc(n)}`).join('<br>')||nf(w.length)}</span></li>`);}
+  if(dc.length){const n=dc.map(x=>val(x&&x['2'])).filter(x=>x!=null);
+    if(n.length) rows.push(`<li><b>${T('Täuschkörper','Decoys')}</b><span title="${esc(dc.map(x=>`${T('Typ','type')} ${val(x&&x['1'])}: ${val(x&&x['2'])}`).join(', '))}">${n.map(x=>nf(x)).join(' · ')}</span></li>`);}
+  if(!rows.length) return '';
+  return `<div class="ck-live${fresh?'':' stale'}"><p class="ck-livehd">📡 ${fresh?T('Live aus der Telemetrie','Live from the telemetry'):T(`Telemetrie, Stand ${tSec(LIVE.d.t)}`,`Telemetry, as of ${tSec(LIVE.d.t)}`)}</p><ul class="ck-plist">${rows.join('')}</ul></div>`;}
+// Vitals and surroundings (D3: own panel on the right).
+function liveVital(){
+  if(!LIVE.d) return `<p class="ck-pempty">${T('Gesundheit, Sauerstoff, Hunger, Durst, Körpertemperatur und Puls kommen live vom Kontostand-Rekorder (ab Version 1.46.0). Oben „Live-Daten verbinden …“ wählen und die Datei zustand.json neben kontostand.jsonl nehmen.','Health, oxygen, hunger, thirst, body temperature and pulse come live from the balance recorder (version 1.46.0 or later). Choose “Connect live data …” at the top and take the file zustand.json next to kontostand.jsonl.')}</p>`;
+  if(LIVE.d.verbunden===false) return `<p class="ck-pempty">${T(`Spiel getrennt (Stand ${tSec(LIVE.d.t)}). Die Vitalwerte kommen wieder, sobald das Spiel läuft.`,`Game disconnected (as of ${tSec(LIVE.d.t)}). The vitals return once the game runs.`)}</p>`;
+  const fresh=liveFresh(), h=frac(lg(LM.health)), o=frac(lg(LM.o2)), hu=frac(lg(LM.hunger)), th=frac(lg(LM.thirst)), bt=val(lg(LM.body)), pu=val(lg(LM.pulse));
+  const g=val(lg(LM.grav)), out=val(lg(LM.out)), air=val(lg(LM.air)), pose=val(lg(LM.pose));
+  const row=(l,v,bad)=>v==null?'':`<li><b>${l}</b><span class="${bad?'ck-neg':''}">${v}${bad?' · '+T('kritisch','critical'):''}</span></li>`;
+  const vit=[row(T('Gesundheit','Health'),h==null?null:pct(h),h!=null&&h<0.5),row(T('Sauerstoff','Oxygen'),o==null?null:pct(o),o!=null&&o<0.5),
+    row(T('Hunger (satt)','Hunger (fed)'),hu==null?null:pct(hu),hu!=null&&hu<0.2),row(T('Durst (getrunken)','Thirst (drunk)'),th==null?null:pct(th),th!=null&&th<0.2),
+    row(T('Körpertemperatur','Body temperature'),bt==null?null:`${bt.toLocaleString(C.lang()==='en'?'en-GB':'de-DE',{maximumFractionDigits:1})} °C`,false),
+    row(T('Puls','Pulse'),pu==null?null:`${Math.round(pu)} bpm`,false)].join('');
+  const env=[row(T('Haltung','Posture'),pose==null?null:pose===1?T('zu Fuß','on foot'):pose===3?T('im Sitz','seated'):String(pose),false),
+    row(T('Schwerkraft','Gravity'),g==null?null:`${g.toLocaleString(C.lang()==='en'?'en-GB':'de-DE',{maximumFractionDigits:2})} g`,false),
+    row(T('Außentemperatur','Outside temperature'),out==null?null:`${Math.round(out)} °C`,false),
+    row(T('Luft','Air'),air==null?null:air===1?T('atembar','breathable'):T('nicht atembar','not breathable'),air===0)].join('');
+  if(!vit&&!env) return `<p class="ck-pempty">${T('Die Datei enthält noch keine Vitalwerte (Menü oder Ladebildschirm?).','The file holds no vitals yet (menu or loading screen?).')}</p>`;
+  return `<div class="ck-live${fresh?'':' stale'}">${fresh?'':`<p class="ck-livehd">${T(`Stand ${tSec(LIVE.d.t)}`,`as of ${tSec(LIVE.d.t)}`)}</p>`}
+    ${vit?`<ul class="ck-plist">${vit}</ul>`:''}${env?`<p class="ck-livehd">${T('Umgebung','Surroundings')}</p><ul class="ck-plist">${env}</ul>`:''}</div>
+    <p class="ck-pmore">${T('Bedeutung der Felder aus eigenem Probelauf (29.11.2026) erschlossen, nicht belegt.','Field meanings worked out in our own probe (29 Nov 2026), not confirmed.')}</p>`;}
+function liveDraw(){const set=(id,h)=>{const e=document.getElementById(id); if(e&&e.innerHTML!==h) e.innerHTML=h;};
+  set('ck-live-bal',balCell()); set('ck-live-ship',liveShip()); set('ck-live-vital',liveVital());
+  // The control only when its state changes, so keyboard focus on its buttons survives the updates.
+  const c=document.getElementById('ck-live-ctl'), h=liveCtl(); if(c&&c.dataset.k!==h){const f=c.contains(document.activeElement)?document.activeElement.dataset.live:null; c.innerHTML=h; c.dataset.k=h; if(f) c.querySelector(`[data-live="${f}"]`)?.focus();}}
 
 // Trips of the session from its trades: per commodity, buys then sells; a buy after sells starts the next trip.
 function trips(tr){const open={}, done=[];
@@ -293,11 +391,14 @@ function konto(){const b=bord(); if(!b) return noSession(); const v=view(), k=b.
 const silOf=name=>{const want=new Set(shipWords(name)); if(!want.size||!UE.sil) return null; let best=null, n=0;
   for(const s of UE.sil){const w=shipWords(s.n).slice(1); if(w.length>n&&w.every(x=>want.has(x))){best=s; n=w.length;}}
   return best;};
-function schiff(){const b=bord(); if(!b) return {title:T('Schiff','Ship'),body:noSession()};
-  const sh=b.s.ship; if(!sh) return {title:T('Schiff','Ship'),body:`<p class="ck-pempty">${T('In der letzten Sitzung saß du in keinem Schiff.','You were not in a ship in the last session.')}</p>`};
+function schiff(){const b=bord(), lc=liveFresh()?lg(LM.ship):null; LIVE.shipShown=lc;
+  // The ship in use: live from the telemetry while it reports one, else the last ship of the game log.
+  const sh=lc?{raw:String(lc),n:String(lc).replace(/_/g,' '),t:LIVE.d.t,live:true}:b&&b.s.ship;
+  if(!sh) return {title:T('Schiff','Ship'),body:(b?`<p class="ck-pempty">${T('In der letzten Sitzung saß du in keinem Schiff.','You were not in a ship in the last session.')}</p>`:noSession())+'<div id="ck-live-ship"></div>'};
   const f=fleetShip(sh.raw), model=f?f.model:sh.n, sil=silOf(f?f.model:String(sh.raw).split('_').slice(1).join(' '));
   const led=read('scha_ledger_v1'), kp=read('scsk_kp');
-  const rows=[`<li><b>${T('zuletzt genutzt','last used')}</b><span>${tOnly(sh.t)}${b.s.ended==='open'?'':' · '+T('Sitzung beendet','session ended')}</span></li>`];
+  const rows=[sh.live?`<li><b>${T('gerade genutzt','in use now')}</b><span><span class="ck-livedot" aria-hidden="true"></span>live</span></li>`
+    :`<li><b>${T('zuletzt genutzt','last used')}</b><span>${tOnly(sh.t)}${b.s.ended==='open'?'':' · '+T('Sitzung beendet','session ended')}</span></li>`];
   if(f){const at=led&&led.at&&led.at[f.id]&&typeof led.at[f.id].l==='string'?led.at[f.id].l:null;
     const scu=(led&&Array.isArray(led.stock)?led.stock:[]).filter(p=>p&&p.l==='s:'+f.id).reduce((a,p)=>a+(+p.z||0)*(+p.n||0),0);
     const ff=kp&&kp.fit&&kp.fit[f.id]||{}, hv=kp&&kp.have&&kp.have[f.id]||{}, buy=Object.keys(ff).filter(x=>hv[x]!==ff[x]).length, mk=SCData.open().filter(m=>m.ship===f.id).length;
@@ -311,7 +412,8 @@ function schiff(){const b=bord(); if(!b) return {title:T('Schiff','Ship'),body:n
     :`<div class="ck-bsil ck-bnosil" aria-hidden="true">🚀</div>`;
   return {title:'🚀 '+(f&&f.name?f.name:model),
     body:`${f&&f.name?`<p class="ck-pmore">${esc(f.model)}</p>`:''}<div class="ck-bship">${pic}<ul class="ck-plist">${rows.join('')}</ul></div>
-      <p class="ck-pmore">${T('Gerade genutztes Schiff = letztes Schiff im Game.log. Live-Werte aus der Telemetrie folgen.','Ship in use = last ship in the game log. Live values from the telemetry will follow.')}</p>
+      <div id="ck-live-ship">${liveShip()}</div>
+      <p class="ck-pmore">${sh.live?T('Schiff, in dem du gerade sitzt (Telemetrie).','The ship you are sitting in (telemetry).'):T('Letztes Schiff im Game.log. Mit Live-Daten zeigt hier das Schiff, in dem du gerade sitzt, mit Treibstoff, Waffen und Täuschkörpern.','Last ship in the game log. With live data this shows the ship you sit in, with fuel, weapons and decoys.')}</p>
       <a class="ck-plink" href="#/flotte">${T('Zur Flotte','To the fleet')} <span aria-hidden="true">→</span></a>`};}
 
 // Session and trip: shard, duration, end, losses, last trip.
@@ -419,6 +521,7 @@ function render(el){EL=el; const first=!SCData.items().length&&!(window.SCFleet&
           ${panel('ck-psess',T('Sitzung & Fahrt','Session & trip'),sitzung())}
         </div>
         <div class="ck-bcol ck-bright">
+          ${panel('ck-pvital',T('Vitalwerte','Vitals'),`<div id="ck-live-vital">${liveVital()}</div>`)}
           ${panel('',T('Fracht','Cargo'),fracht()+route(),'fracht',T('Zum Logbuch','To the ledger'))}
           ${panel('',T('Guide zum Ort','Guide to the place'),guides(),'guides',T('Alle Guides','All guides'))}
         </div>
@@ -432,11 +535,13 @@ function render(el){EL=el; const first=!SCData.items().length&&!(window.SCFleet&
         </div></details>
     </div>`;
   const root=el.querySelector('.ck-bord');
+  if(!LIVE.started) liveInit(); else liveDraw();
   root.querySelector('.ck-bmore').addEventListener('toggle',e=>{MORE=e.target.open;});
   // Tick a reminder; the board is drawn again by the change, so focus goes to the next open one.
   root.addEventListener('change',e=>{const c=e.target.closest('input[data-id]'); if(!c) return;
     SCData.toggle(c.dataset.id,true); (document.querySelector('#ck-main .ck-ptodo input[data-id]')||document.querySelector('#ck-main h1'))?.focus({preventScroll:true});});
   root.addEventListener('click',e=>{
+    const lv=e.target.closest('[data-live]'); if(lv){livePick(lv.dataset.live==='other'); return;}
     const v=e.target.closest('[data-bview]'); if(v){try{localStorage.setItem(VIEW,v.dataset.bview);}catch(x){} render(el); el.querySelector(`[data-bview="${v.dataset.bview}"]`)?.focus(); return;}
     // Links to the sessions open the sessions tab of the pilot. Names are jump points (Cockpit.jump).
     if(e.target.closest('.ck-tosess')) C.intent={tab:'sessions'};

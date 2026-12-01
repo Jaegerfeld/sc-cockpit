@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.24.0] – 2026-12-01
+
+### Hinzugefügt
+- **Bordanzeige live (Stufe 2).** Mit „📡 Live-Daten verbinden …“ in der Leiste oben wählst du einmal die Datei `zustand.json`, die der Kontostand-Rekorder ab Handels-Planer 1.46.0 neben `kontostand.jsonl` schreibt. Das Cockpit merkt sich die Datei (Chrome/Edge) und liest sie alle 2,5 Sekunden, solange die Übersicht sichtbar ist.
+  - **Leiste:** Kontostand live mit grünem Punkt, Zustand des Live-Stroms (live, Stand von wann, Spiel getrennt) und „Andere Datei …“.
+  - **Schiff:** Das Schiff, in dem du gerade sitzt, aus der Telemetrie, mit Wasserstoff (Balken, rot unter 15 %), Waffen und Täuschkörpern. Ohne Live-Daten bleibt es das letzte Schiff aus dem Game.log.
+  - **Vitalwerte** als eigenes Feld rechts: Gesundheit, Sauerstoff, Hunger, Durst, Körpertemperatur und Puls, dazu Haltung, Schwerkraft, Außentemperatur und Luft. Gesundheit und Sauerstoff werden unter 50 % als kritisch markiert.
+  - Werte älter als 10 Sekunden werden grau mit Uhrzeit gezeigt statt still eingefroren. Eine verweigerte Erlaubnis oder eine verschwundene Datei wird mit dem Weg zur Abhilfe gemeldet.
+  - Die Bedeutung der Feldnummern steht an einer Stelle (`LM`). Sie ist aus dem Probelauf vom 29.11. erschlossen, nicht belegt.
+
 ## [0.23.0] – 2026-12-01
 
 ### Geändert
