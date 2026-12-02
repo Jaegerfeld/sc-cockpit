@@ -853,7 +853,11 @@ function start(el){
   new ResizeObserver(()=>{const w=node.clientWidth; if(!w) return; node.classList.toggle('narrow',w<720); node.classList.toggle('midw',w<980);}).observe(node);
 }
 // Every draw (language, reminders, fleet) takes over fleet changes and redraws the ledger.
-Cockpit.register('fracht',{render(el){if(!node) start(el); else if(node.parentNode!==el) el.replaceChildren(node);
+Cockpit.register('fracht',{
+  // Hidden at start (see invFresh in the page): the inventory loads and hands its stock to the workshop planners.
+  // The ledger finds its elements in the document, so the hidden holder sits in it; a visit moves the view over.
+  bg(){if(!node){const h=document.createElement('div'); h.hidden=true; document.body.appendChild(h); start(h);}},
+  render(el){if(!node) start(el); else if(node.parentNode!==el) el.replaceChildren(node);
   if(!LBX){show(pane); return;}
   // A jump from the overview ("In the ledger"): select that place, found by its id or by the shop text.
   // A jump from an item's name opens the items view filtered to that name.

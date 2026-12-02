@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.28.2] – 2026-12-02
+
+### Behoben
+- **Werkstatt ohne Inventar beim ersten Start:** Bauplan- und Wikelo-Planer lesen den Bestand, den das Inventar veröffentlicht (Handels-Planer 1.51.0). Das geschah bisher erst, wenn man den Bereich Fracht einmal geöffnet hatte. Jetzt prüft das Cockpit 2,5 s nach dem Start, ob dieser Bestand fehlt oder älter ist als das Logbuch. Dann startet es den Bereich Fracht einmal unsichtbar, und das Inventar veröffentlicht ihn. Ist alles aktuell oder das Inventar leer, passiert nichts.
+
 ## [0.28.1] – 2026-12-01
 
 ### Behoben
