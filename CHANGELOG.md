@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.29.0] – 2026-12-02
+
+### Hinzugefügt
+- **Lagerwert im Inventar** (Handels-Planer 1.53.0, Stufe G5): Der Bau legt die Shop-Preise der Gegenstände (UEX über die Star-Citizen-Wiki-API) mit in `bereiche/katalog.js`. Erreicht er die API nicht, nimmt er den zuletzt gespeicherten Stand des Handels-Planers. Das Inventar unter Fracht zeigt in der Gesamtliste und je Ort „≈ … aUEC“, mit Hinweis auf Einträge ohne Preis.
+
 ## [0.28.2] – 2026-12-02
 
 ### Behoben
