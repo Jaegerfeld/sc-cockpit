@@ -154,8 +154,7 @@ function draw(){if(!KD){node.querySelector('.ck-karte').innerHTML=`<p class="ck-
     <div class="ck-klist" aria-label="${esc(T('Orte','Places'))}">${list(sys,B,st)}${st.loose?`<p class="ck-pmore">${T(`${st.loose} Merker mit Händler ließen sich keinem Ort zuordnen.`,`${st.loose} reminders with a shop could not be matched to a place.`)}</p>`:''}</div>`;}
 function pick(id){sel=sel===id?null:id; draw(); const d=node.querySelector(`.ck-klist details[data-body="${CSS.escape(id)}"]`); if(d&&sel){d.open=true; d.scrollIntoView({block:'nearest',behavior:'smooth'}); d.querySelector('summary').focus({preventScroll:true});}}
 function start(el){node=document.createElement('div'); node.className='ck-kwrap';
-  node.innerHTML=`<h1>${T('Karte','Map')}</h1>
-    <p class="ck-lede">${T('Wo liegt was? Karte je System, Lage wie auf der Sternkarte im Spiel, Abstände gestaucht: Planeten auf ihren Ringen, Monde als kleine Punkte. Ein Klick auf einen Planeten öffnet rechts seine Orte; ein Ort führt ins Logbuch.','What is where? Map per system, positions as on the in-game starmap, distances compressed: planets on their rings, moons as small dots. A click on a planet opens its places on the right; a place leads into the ledger.')}</p>
+  node.innerHTML=`${Cockpit.head(['Karte','Map'],['Wo liegt was: je System die Planeten und Orte, mit deiner Fracht laut Logbuch.','What is where: planets and places per system, with your cargo from the ledger.'],['Karte','Map'])}
     <div class="ck-ksys" role="group" aria-label="${esc(T('System','System'))}"></div><div class="ck-karte"></div>`;
   el.replaceChildren(node);
   node.addEventListener('click',e=>{const s=e.target.closest('[data-sys]'); if(s){sys=s.dataset.sys; sel=null; draw(); return;}
@@ -607,7 +606,7 @@ let EL=null, MORE=false;
 function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_v1')||'null'); if(b) delete b.at; BORDSIG=JSON.stringify(b);}catch(e){}
   const first=!SCData.items().length&&!(window.SCFleet&&SCFleet.read().ships.length)&&!read('scha_ledger_v1')&&!bord();
   const sh=schiff(), open=SCData.open().length;
-  el.innerHTML=`<h1>${T('Übersicht','Overview')}</h1>
+  el.innerHTML=`${Cockpit.head(['Übersicht','Overview'],['Dein Stand auf einen Blick: Konto, Schiff, Fracht, Ruf und was zu erledigen ist.','Your state at a glance: balance, ship, cargo, reputation and what there is to do.'],['Übersicht','Overview'])}
     ${first?`<p class="ck-note">${T('Hier steht noch nichts von dir. Wähl unter „Flotte“ deine Schiffe, lies unter „Pilot → Sitzungen“ deine Spiel-Logs oder leg rechts einen ersten Merker an.','Nothing of yours is here yet. Pick your ships under “Fleet”, read your game logs under “Pilot → Sessions” or add a first reminder on the right.')}</p>`:''}
     <div class="ck-bord">
       ${strip()}
@@ -711,8 +710,7 @@ FLOTTE_JS = r"""
 // The planner binds its handlers to its own elements once, so its node is built once and re-attached on
 // every render instead of being drawn again.
 let node=null;
-const HEAD=`<h1><span class="de">Flotte</span><span class="en">Fleet</span></h1>
-  <p class="ck-lede"><span class="de">Deine Schiffe und ihre Bestückung. „Schiffe …“ öffnet die Liste aller Schiffe und deine Flotte; die Einkaufsliste unten kannst du als Merker übernehmen. Unter „Schiffskauf“ stehen Preise und Standorte kaufbarer Schiffe.</span><span class="en">Your ships and their loadouts. “Ships …” opens the list of all ships and your fleet; you can take the shopping list at the bottom over as reminders.</span></p>`;
+const HEAD=Cockpit.head(['Flotte','Fleet'],['Deine Schiffe und ihre Bestückung, dazu der Schiffskauf mit Preisen und Standorten.','Your ships and their loadouts, plus ship purchase with prices and locations.'],['Flotte und Komponenten','Fleet and components']);
 // Sub-tabs: the planner itself, and the ship purchase planner as a whole tool (loaded on first use).
 const TABS=`<div class="ck-subtabs" role="tablist" aria-label="Flotte / Fleet">
   <button type="button" role="tab" data-t="kp"><span class="de">Meine Schiffe</span><span class="en">My ships</span></button>
@@ -798,8 +796,7 @@ FRACHT_JS = r"""
 (function(){
 // The ledger binds its handlers to its own elements once, so its node is built once and re-attached.
 let node=null, LBX=null;
-const HEAD=`<h1><span class="de">Fracht</span><span class="en">Cargo</span></h1>
-  <p class="ck-lede"><span class="de">Dein Fracht-Logbuch: was wo liegt, Notizen je Ort und Schiff, und was dort zu erledigen ist. Im „Inventar“ hältst du fest, wo deine Gegenstände liegen: Waffen, Rüstung, Essen, Werkzeuge, Schiffskomponenten, Paints, Ressourcen mit Qualität, Medaillen und Scrips, mit Vorschlägen aus dem Spielkatalog. Kaufmerker aus der Flotte erscheinen am Ort ihres Händlers. Daneben: Routen und Waren, und der Auswerter für Konsolen-Screenshots.</span><span class="en">Your cargo ledger: what is where, notes per place and ship, and what there is to do. In the “Inventory” you note where your items are: weapons, armour, food, tools, ship components, paints, resources with a quality, medals and scrip, with suggestions from the game's catalogue. Purchase reminders from the fleet appear at the place of their shop.</span></p>`;
+const HEAD=Cockpit.head(['Fracht','Cargo'],['Was wo liegt: Fracht und Gegenstände je Ort und Schiff, dazu Routen und der Screenshot-Auswerter.','What is where: cargo and items per place and ship, plus routes and the screenshot reader.'],['Fracht und Merker am Ort','Cargo and reminders at their place']);
 // Sub-tabs: the ledger itself; routes and commodities and the screenshot reader as whole tools (loaded on first use).
 const TABS=`<div class="ck-subtabs" role="tablist" aria-label="Fracht / Cargo">
   <button type="button" role="tab" data-t="lb"><span class="de">Logbuch</span><span class="en">Ledger</span></button>
@@ -904,8 +901,7 @@ PILOT_JS = r"""
 let node=null, X=null, tab='rep', sumTimer=0;
 // The sessions tab looks up its elements in this view (SZ_NODE), also while another area is shown.
 const SZ_NODE=()=>node;
-const HEAD=`<h1>Pilot</h1>
-  <p class="ck-lede"><span class="de">Dein Ruf je Organisation und deine Spielsitzungen. Beide lesen deine Spiel-Logs nur auf deinem Rechner; es wird nichts hochgeladen.</span><span class="en">Your reputation per organisation and your play sessions. Both read your game logs on your computer only; nothing is uploaded.</span></p>
+const HEAD=`${Cockpit.head('Pilot',['Dein Ruf je Organisation und deine Spielsitzungen, gelesen aus deinen Spiel-Logs nur auf deinem Rechner.','Your reputation per organisation and your play sessions, read from your game logs on your computer only.'],['Pilot: Ruf und Sitzungen','Pilot: reputation and sessions'])}
   <div class="ck-subtabs" role="tablist" aria-label="Pilot">
     <button type="button" role="tab" data-t="rep"><span class="de">Ruf</span><span class="en">Reputation</span></button>
     <button type="button" role="tab" data-t="sessions"><span class="de">Sitzungen</span><span class="en">Sessions</span></button></div>`;
@@ -1027,7 +1023,7 @@ function mount(key){const t=TOOLS[key], host=node.querySelector(`[data-tool="${k
   const el=document.createElement('div'); el.className='sc-root'; for(const k in t.attrs) el.setAttribute(k,t.attrs[k]);
   el.setAttribute('data-theme',html.getAttribute('data-theme')||'dark'); el.innerHTML=t.html; root.appendChild(el);
   M[key]={root,el};
-  try{t.boot(standIn(root,el));}
+  try{t.boot(standIn(root,el)); C.toolNames(root,key,key==='wikelo'?{de:'Wikelo',en:'Wikelo'}:{de:'Baupläne',en:'Blueprints'});}
   catch(e){M[key].failed=true; console.error(e);
     el.innerHTML=`<p style="color:var(--muted);padding:20px 4px">${C.esc(C.T('Dieses Werkzeug ließ sich hier nicht starten:','This tool could not be started here:'))} ${C.esc(e.message)}. <a href="${C.esc(t.url)}" target="_blank" rel="noopener" style="color:var(--accent2)">${C.esc(C.T('Im bisherigen Tool öffnen ↗','Open in the existing tool ↗'))}</a></p>`;}
   follow(key);}
@@ -1037,8 +1033,7 @@ function show(k){tab=TOOLS[k]?k:'bauplan';
   if(!M[tab]) mount(tab); else follow(tab);}
 function start(el){
   node=document.createElement('div'); node.className='ck-werk';
-  node.innerHTML=`<h1><span class="de">Werkstatt</span><span class="en">Workshop</span></h1>
-    <p class="ck-lede"><span class="de">Baupläne und der Tauschhandel bei Wikelo: was du brauchst, was du hast, was noch fehlt.</span><span class="en">Blueprints and the trade with Wikelo: what you need, what you have, what is still missing.</span></p>
+  node.innerHTML=`${Cockpit.head(['Werkstatt','Workshop'],['Baupläne und der Tauschhandel bei Wikelo: was du brauchst, was du hast, was noch fehlt.','Blueprints and the trade with Wikelo: what you need, what you have, what is still missing.'],['Werkstatt: Baupläne und Wikelo','Workshop: blueprints and Wikelo'])}
     <div class="ck-subtabs" role="tablist" aria-label="Werkstatt / Workshop">
       <button type="button" role="tab" data-t="bauplan"><span class="de">Baupläne</span><span class="en">Blueprints</span></button>
       <button type="button" role="tab" data-t="wikelo">Wikelo</button></div>
@@ -1119,8 +1114,7 @@ function reader(){const r=node.querySelector('.ck-reader'), idx=node.querySelect
     const f=r.querySelector('iframe'); f.title=open.title; f.src=open.url;}}
 function start(host){
   node=document.createElement('div'); node.className='ck-guides';
-  node.innerHTML=`<h1>Guides</h1>
-    <p class="ck-lede"><span class="de">Feldhandbücher und Flyer. Ein Klick auf eine Karte öffnet den Guide hier; Flyer und PDFs öffnen in einem neuen Tab.</span><span class="en">Field handbooks and flyers. A click on a card opens the guide here; flyers and PDFs open in a new tab.</span></p>
+  node.innerHTML=`${Cockpit.head('Guides',['Feldhandbücher und Flyer; ein Klick auf eine Karte öffnet den Guide.','Field handbooks and flyers; a click on a card opens the guide.'],['Guides','Guides'])}
     <div data-idx></div><div class="ck-reader" hidden></div>`;
   host.replaceChildren(node);
   const root=node.querySelector('[data-idx]').attachShadow({mode:'open'});

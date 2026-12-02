@@ -133,6 +133,8 @@ CSS = r"""
 .ck-main h1{font-family:var(--disp);font-size:30px;line-height:1.15;margin:0 0 6px}
 .ck-main h1:focus{outline:none}
 .ck-lede{color:var(--muted);max-width:75ch;margin:0 0 18px;font-size:15.5px}
+.ck-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;justify-content:space-between}
+.ck-headt{flex:1 1 320px;min-width:0} .ck-head .ck-help{flex:none;min-height:40px;margin:4px 0 14px;white-space:nowrap}
 .ck-state{padding:30px 4px;color:var(--muted)}
 .ck-state .btn{margin-top:10px;min-height:44px}
 .ck-rail{position:sticky;top:0;height:calc(100vh - 5px);overflow:auto;padding:16px 14px;border-left:1px solid var(--line);background:var(--panel)}
@@ -427,6 +429,14 @@ window.addEventListener('hashchange',()=>{if(takeHandy()||/^#\//.test(location.h
 $('ck-nav').addEventListener('click',e=>{if(e.target.closest('.ck-tomerker')){e.preventDefault(); $('ck-rail').scrollIntoView({behavior:'smooth'}); $('ck-mtext').focus({preventScroll:true});}});
 
 /* ---------- building blocks for the areas ---------- */
+// Head of every area (UX audit #2/#3): title, one sentence of purpose, and "How it works", which opens the
+// manual at the area's own section (help = [German heading, English heading] of ANLEITUNG.md / MANUAL.md).
+const biS=x=>Array.isArray(x)?`<span class="de">${x[0]}</span><span class="en">${x[1]}</span>`:x;
+function head(title,lede,help){
+  return `<div class="ck-head"><div class="ck-headt"><h1>${biS(title)}</h1><p class="ck-lede">${biS(lede)}</p></div>
+    <button type="button" class="btn ck-help" data-help="${esc(help[0])}|${esc(help[1])}" aria-haspopup="dialog">❓ <span class="de">So geht’s</span><span class="en">How it works</span></button></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('.ck-help'); if(!b) return; const [de,en]=b.dataset.help.split('|'), man=$('fhMan'); if(!man) return;
+  man.click(); setTimeout(()=>{const t=[...document.querySelectorAll('#fhManTabs [role="tab"]')].find(x=>{const s=x.textContent.trim(); return s===de||s===en;}); if(t) t.click();},0);});
 // Page of an area that has not moved in yet: what is known from the shared data, and the tools that do the job today.
 // cfg = {title, lede, facts:[html], tools:[{ico, name, what, url}], note} with texts as [de, en].
 function placeholder(el,cfg){
@@ -576,6 +586,12 @@ function standIn(sr,el){return {
   get documentElement(){return el;}, get body(){return el;}, get head(){return document.head;},
   get activeElement(){return sr.activeElement;}, readyState:'complete',
   get title(){return document.title;}, set title(v){}, get hidden(){return document.hidden;}, get visibilityState(){return document.visibilityState;}};}
+// UX audit #1: the cockpit has its own "Manual" and "What's new?"; an embedded tool's buttons of the same name
+// open the tool's own texts, so they say whose texts they are ("Manual “Routes & commodities”").
+function toolNames(sr,key,info){const i=info||TINFO[key]; if(!i) return; const de=esc(i.de), en=esc(i.en);
+  const m=sr.getElementById('fhMan'), n=sr.getElementById('fhNews');
+  if(m) m.innerHTML=`📖 <span class="fh-de">Anleitung „${de}“</span><span class="fh-en">Manual “${en}”</span>`;
+  if(n) n.innerHTML=`🆕 <span class="fh-de">Neu in „${de}“</span><span class="fh-en">New in “${en}”</span>`;}
 // The tool follows the cockpit: theme as an attribute on its root, language through its own switch (so its
 // script redraws and remembers the language as usual).
 function toolFollow(key){const m=TM[key]; if(!m||m.failed) return;
@@ -588,7 +604,7 @@ function toolMount(host,key,extFail){const t=TOOLS[key]; host.textContent=''; co
   el.setAttribute('data-theme',root.getAttribute('data-theme')||'dark'); el.innerHTML=t.html; sr.appendChild(el);
   TM[key]={root:sr,el};
   const u=new URL(t.url), loc={protocol:u.protocol,origin:u.origin,host:u.host,pathname:u.pathname,search:'',hash:'',href:t.url};
-  try{t.boot(standIn(sr,el),loc,{replaceState(){},pushState(){}});}
+  try{t.boot(standIn(sr,el),loc,{replaceState(){},pushState(){}}); toolNames(sr,key);}
   catch(e){TM[key].failed=true; console.error(e);
     el.innerHTML=`<p style="color:var(--muted);padding:20px 4px">${esc(T('Dieses Werkzeug ließ sich hier nicht starten:','This tool could not be started here:'))} ${esc(e.message)}. <a href="${esc(t.url)}" target="_blank" rel="noopener" style="color:var(--accent2)">${esc(T('Im bisherigen Tool öffnen ↗','Open in the existing tool ↗'))}</a></p>`;}
   if(extFail&&!TM[key].failed){const p=document.createElement('p'); p.className='ck-tnote'; p.setAttribute('role','status');
@@ -597,7 +613,8 @@ function toolMount(host,key,extFail){const t=TOOLS[key]; host.textContent=''; co
   toolFollow(key);}
 // Show a tool in host: load its file on first use, then mount it once. info = {de, en, url} names it for the
 // waiting and the failure message; url is the existing tool as the way out if loading fails.
-function tool(host,key,info){if(TM[key]){toolFollow(key); return Promise.resolve();}
+const TINFO={};
+function tool(host,key,info){TINFO[key]=info; if(TM[key]){toolFollow(key); return Promise.resolve();}
   if(TPEND[key]) return TPEND[key];
   const name=esc(T(info.de,info.en));
   const wait=setTimeout(()=>{host.innerHTML=`<p class="ck-state" role="status">${T('Lädt','Loading')} „${name}“ …</p>`;},150);
@@ -644,6 +661,6 @@ setTimeout(invFresh,2500);
 // tool/TOOLS: whole tools as sub-tabs of an area (see above).
 // asset: address of another file in bereiche/ with its cache key (the inventory's catalogue).
 const asset=k=>`bereiche/${k}.js?v=${vq(k)}`;
-return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,fact,toast,tool,TOOLS,sources,install,asset,intent:null};
+return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,head,fact,toast,tool,toolNames,TOOLS,sources,install,asset,intent:null};
 })();
 """
