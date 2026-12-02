@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.0] – 2026-12-02
+
+### Hinzugefügt
+- **Orte in Routen & Waren führen ins Logbuch** (Handels-Planer 1.54.0): Kauf- und Verkaufsorte in Routen, Warenliste, Detailzeilen und den Ortslisten sind Links, wenn das Fracht-Logbuch den Ort kennt. Ein Klick öffnet ihn unter Fracht → Logbuch. Der Bau gibt dem eingebetteten Werkzeug dafür die Ortsliste des Logbuchs mit (`lbplaces`). Neu ist `Cockpit.open(art, wert)`: Derselbe Sprung wie bei den Ortslinks, aus Code heraus, auch wenn man schon im Zielbereich ist.
+
 ## [0.30.1] – 2026-12-02
 
 ### Geändert (UX-Audit #5–#7)
