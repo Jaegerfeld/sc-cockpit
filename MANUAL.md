@@ -109,7 +109,9 @@ The detailed manual for reputation and sessions is in the trade planner under "M
 
 The guides need an internet connection, even when you start the cockpit from the offline package.
 
-## Shared data
+## Data, backup and offline use
+
+### Shared data
 
 - Online the cockpit and the existing tools share one address. That is why the cockpit sees your fleet and the cargo ledger of the trade planner without any transfer.
 - The cargo ledger is the same as in the trade planner. What you book here is there, and the other way round. If it is open in two tabs, each takes over the other's state as soon as that one saves.
@@ -117,7 +119,7 @@ The guides need an internet connection, even when you start the cockpit from the
 - Reminders, language and light/dark are stored by the cockpit itself.
 - If you clear your browser's site data, this data is gone as well. A **backup** keeps it as a file.
 
-## Backup
+### Backup
 
 1. Click **Backup …** at the bottom of the sidebar (on phones and tablets under **Settings**). The dialog shows what is in this browser now.
 2. **Save backup** puts a file `SC_Cockpit_Sicherung_….json` into your download folder.
@@ -128,7 +130,7 @@ The guides need an internet connection, even when you start the cockpit from the
 
 Not in the backup: price data and sessions read (you load those again) and language and light/dark.
 
-## Offline use
+### Offline use
 
 1. Click **Offline package** at the bottom of the sidebar and unpack the ZIP file.
 2. In the `SC_Cockpit` folder, open `SC_Cockpit.html` with a double click. The `bereiche` folder must stay next to it.

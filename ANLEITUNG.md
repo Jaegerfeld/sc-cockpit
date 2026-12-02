@@ -109,7 +109,9 @@ Die ausführliche Anleitung zu Ruf und Sitzungen steht im Handels-Planer unter �
 
 Die Guides brauchen eine Internetverbindung, auch wenn du das Cockpit aus dem Offline-Paket startest.
 
-## Gemeinsame Daten
+## Daten, Sicherung und offline
+
+### Gemeinsame Daten
 
 - Online liegen das Cockpit und die bisherigen Tools unter derselben Adresse. Deshalb sieht das Cockpit deine Flotte und das Fracht-Logbuch aus dem Handels-Planer, ohne dass du etwas übertragen musst.
 - Das Fracht-Logbuch ist dasselbe wie im Handels-Planer. Was du hier buchst, steht dort, und umgekehrt. Ist es in zwei Tabs offen, übernimmt jeder den Stand des anderen, sobald der speichert.
@@ -117,7 +119,7 @@ Die Guides brauchen eine Internetverbindung, auch wenn du das Cockpit aus dem Of
 - Merker, Sprache und Hell/Dunkel speichert das Cockpit selbst.
 - Löschst du die Website-Daten deines Browsers, sind auch diese Daten weg. Eine **Sicherung** bewahrt sie als Datei.
 
-## Sicherung
+### Sicherung
 
 1. Klick unten in der Seitenleiste auf **Sicherung …** (auf Handy und Tablet unter **Einstellungen**). Der Dialog zeigt, was jetzt in diesem Browser liegt.
 2. **Sicherung speichern** legt eine Datei `SC_Cockpit_Sicherung_….json` in deinen Download-Ordner.
@@ -128,7 +130,7 @@ Die Guides brauchen eine Internetverbindung, auch wenn du das Cockpit aus dem Of
 
 Nicht in der Sicherung: Preisdaten und gelesene Sitzungen (die lädst du neu) sowie Sprache und Hell/Dunkel.
 
-## Offline nutzen
+### Offline nutzen
 
 1. Klick unten in der Seitenleiste auf **Offline-Paket** und entpack die ZIP-Datei.
 2. Öffne im Ordner `SC_Cockpit` die Datei `SC_Cockpit.html` per Doppelklick. Der Ordner `bereiche` muss daneben liegen bleiben.

@@ -133,6 +133,8 @@ CSS = r"""
 .ck-main h1{font-family:var(--disp);font-size:30px;line-height:1.15;margin:0 0 6px}
 .ck-main h1:focus{outline:none}
 .ck-lede{color:var(--muted);max-width:75ch;margin:0 0 18px;font-size:15.5px}
+#ck-main input[type=checkbox],#ck-main input[type=radio]{width:20px;height:20px}
+@media (max-width:719px){#fhManTabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin} #fhManTabs [role=tab]{flex:none;white-space:nowrap}}
 .ck-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;justify-content:space-between}
 .ck-headt{flex:1 1 320px;min-width:0} .ck-head .ck-help{flex:none;min-height:40px;margin:4px 0 14px;white-space:nowrap}
 .ck-state{padding:30px 4px;color:var(--muted)}
@@ -170,8 +172,8 @@ body.ck-norail #ck-railbody{display:none}
 /* Helpers the moved-in tools bring along from their pages */
 .hide{display:none!important}
 /* Sub-tabs inside an area (Pilot: reputation, sessions) */
-.ck-subtabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
-.ck-subtabs button{font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.03em;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:10px 16px;min-height:44px;cursor:pointer}
+.ck-subtabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.ck-subtabs button{font-family:var(--disp);font-weight:700;font-size:16px;letter-spacing:.03em;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
 .ck-subtabs button:hover{color:var(--ink)}
 .ck-subtabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 /* Backup dialog */
@@ -312,6 +314,7 @@ body.ck-norail #ck-railbody{display:none}
 .ck-jump:hover{text-decoration-thickness:2px;text-decoration-color:currentColor}
 .ck-hit{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
 .ck-jump:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.ck-body li .ck-jump{display:inline-block;padding:4px 0}
 @media (pointer:coarse){.ck-jump{display:inline-block;padding:6px 0}}
 .ck-ptodo{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px} .ck-ptodo>h2,.ck-ptodo>.ck-pempty{grid-column:1/-1}
 .ck-grph{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:6px}
@@ -573,6 +576,7 @@ const TEXTRA=`
   .fh{padding:0 0 6px!important} .fh .fh-actions{margin-top:0!important}
   .wrap,.fhwrap,main{max-width:none!important;padding-left:0!important;padding-right:0!important}
   .tab[data-view="kp"]{display:none!important}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px}
   .ck-tnote{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--panel);color:var(--ink);font-size:14px}`;
 function addScript(src){return new Promise((ok,fail)=>{const s=document.createElement('script'); s.src=src; s.onload=()=>ok(); s.onerror=()=>{s.remove(); fail(new Error(src));}; document.head.appendChild(s);});}
 // Stand-in for `document` inside a tool: lookups and listeners go to the shadow root, <html> and <body> are

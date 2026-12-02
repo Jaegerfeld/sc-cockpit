@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.30.1] – 2026-12-02
+
+### Geändert (UX-Audit #5–#7)
+- **Unterreiter einzeilig:** Am Handy brach „Routen & Waren“ auf drei Zeilen um, und alle Reiter wurden 86 px hoch. Jetzt bleiben die Reiter einzeilig, und die Leiste scrollt seitlich, wenn der Platz nicht reicht.
+- **Größere Ziele:** Ortslinks in den Listen (Karte, Übersicht) erreichen auch mit Maus 24 px Höhe (WCAG 2.2 AA, 2.5.8), vorher 17 px. Kontrollkästchen sind 20 px groß, im Cockpit und in den eingebetteten Werkzeugen, vorher 16–18 px. Die Plus- und Minus-Knöpfe im Wikelo-Planer haben 28 px, vorher 22 px.
+- **Anleitung übersichtlicher:** Die Abschnitte „Gemeinsame Daten“, „Sicherung“ und „Offline nutzen“ sind zu „Daten, Sicherung und offline“ zusammengefasst, das sind 10 statt 12 Reiter. Am Handy stehen die Reiter in einer seitlich scrollbaren Zeile statt in sechs umbrochenen Zeilen.
+
 ## [0.30.0] – 2026-12-02
 
 ### Geändert
