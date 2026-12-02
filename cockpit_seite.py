@@ -425,9 +425,11 @@ function go(key){if(keyFromHash()===key&&cur===key) return; location.hash='#/'+k
 const JUMP={ship:['flotte',v=>({ship:v})],loc:['fracht',v=>({loc:v})],shop:['fracht',v=>({shop:v})],org:['pilot',v=>({tab:'rep',org:v})],item:['fracht',v=>({item:v})]};
 function jump(kind,v,text){if(!JUMP[kind]||v==null||v==='') return esc(text);
   return `<a class="ck-jump" href="#/${JUMP[kind][0]}" data-jump="${kind}" data-v="${esc(v)}">${esc(text)}</a>`;}
+// open(kind, v): the same jump from code, e.g. from inside an embedded tool, whose links the click below cannot see.
+function open(kind,v){if(!JUMP[kind]||v==null||v==='') return; const [key,mk]=JUMP[kind]; Cockpit.intent=mk(v);
+  if(cur===key&&keyFromHash()===key){draw(); window.scrollTo({top:0});} else go(key);}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-jump]'); if(!a||!JUMP[a.dataset.jump]) return;
-  e.preventDefault(); const [key,mk]=JUMP[a.dataset.jump]; Cockpit.intent=mk(a.dataset.v);
-  if(cur===key&&keyFromHash()===key){draw(); window.scrollTo({top:0});} else go(key);});
+  e.preventDefault(); open(a.dataset.jump,a.dataset.v);});
 window.addEventListener('hashchange',()=>{if(takeHandy()||/^#\//.test(location.hash)||!location.hash) show(keyFromHash(),true);});
 $('ck-nav').addEventListener('click',e=>{if(e.target.closest('.ck-tomerker')){e.preventDefault(); $('ck-rail').scrollIntoView({behavior:'smooth'}); $('ck-mtext').focus({preventScroll:true});}});
 
@@ -665,6 +667,6 @@ setTimeout(invFresh,2500);
 // tool/TOOLS: whole tools as sub-tabs of an area (see above).
 // asset: address of another file in bereiche/ with its cache key (the inventory's catalogue).
 const asset=k=>`bereiche/${k}.js?v=${vq(k)}`;
-return {VERSION,T,esc,nf,lang,register,go,jump,placeholder,head,fact,toast,tool,toolNames,TOOLS,sources,install,asset,intent:null};
+return {VERSION,T,esc,nf,lang,register,go,jump,open,placeholder,head,fact,toast,tool,toolNames,TOOLS,sources,install,asset,intent:null};
 })();
 """

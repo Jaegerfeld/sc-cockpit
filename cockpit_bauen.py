@@ -728,7 +728,9 @@ def handel_tool(use_cache: bool) -> dict:
         OSError, ValueError, KeyError, ImportError: If the sources or the data are unavailable.
     """
     hb = foreign(handel_dir(), "handels_planer_bauen")
-    data = handel_data(use_cache)
+    data = dict(handel_data(use_cache))
+    # Places of the cargo ledger, so place names in routes and commodities link to the ledger (Handels-Planer 1.54.0).
+    data["lbplaces"] = [{"id": p["id"], "n": p["n"], "sys": p.get("sys", "")} for p in logbuch_data(use_cache)["places"]]
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # The page switches its views by id; the views that moved out keep an empty stand-in.
     stubs = "".join(f'<div id="view-{k}" class="hide"></div>' for k in ("ledger", "sessions", "rep"))
