@@ -913,9 +913,10 @@ def icon_png(size: int) -> bytes:
             + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
 
 
-def katalog_script() -> str | None:
+def katalog_script(use_cache: bool = False) -> str | None:
     """Item catalogue of the inventory as a script (window.SC_KATALOG), from the Handels-Planer's
-    gegenstaende_katalog.json; None (with a warning) if it is not there."""
+    gegenstaende_katalog.json, with the shop prices for the stock value (Handels-Planer 1.53.0,
+    gegenstand_preise); None (with a warning) if there is no catalogue."""
     try:
         kat = handel_dir() / "gegenstaende_katalog.json"
     except ImportError as e:
@@ -924,7 +925,14 @@ def katalog_script() -> str | None:
     if not kat.exists():
         print("  WARNUNG: gegenstaende_katalog.json fehlt; das Inventar arbeitet ohne Katalog.", file=sys.stderr)
         return None
-    return "window.SC_KATALOG=" + kat.read_text(encoding="utf-8").strip() + ";\n"
+    text = kat.read_text(encoding="utf-8").strip()
+    try:
+        gp = importlib.import_module("gegenstand_preise")
+        prices, day = gp.load(use_cache)
+        text = gp.katalog_mit_preisen(text, prices, day)
+    except (ImportError, OSError, ValueError) as e:
+        print(f"  WARNUNG: Katalog ohne Shop-Preise ({e}).", file=sys.stderr)
+    return "window.SC_KATALOG=" + text + ";\n"
 
 
 def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
@@ -967,7 +975,7 @@ def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
             scripts[f"tool_{key}"] = cb.tool_script(key, make(use_cache))
         except (OSError, ValueError, KeyError, ImportError, AttributeError) as e:
             print(f"  WARNUNG: {what} nicht gebaut ({e}); der Unterreiter verweist auf das bisherige Tool.", file=sys.stderr)
-    kat = katalog_script()
+    kat = katalog_script(use_cache)
     if kat:
         scripts["katalog"] = kat
     (OUT / "bereiche").mkdir(parents=True, exist_ok=True)
