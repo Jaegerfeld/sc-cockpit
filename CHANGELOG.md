@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.30.0] – 2026-12-02
+
+### Geändert
+- **Einheitlicher Kopf in allen Bereichen (UX-Audit #2/#3).** Übersicht, Karte, Flotte, Fracht, Werkstatt, Guides und Pilot zeigen denselben Kopf: Titel, ein Satz zum Zweck (vorher 0 bis 60 Wörter) und rechts den Knopf **❓ So geht’s**. Er öffnet die Anleitung direkt beim Abschnitt dieses Bereichs. Die Bedienhinweise, die bisher im Einleitungstext standen, stehen in der Anleitung.
+- **Anleitungen der eingebetteten Werkzeuge eindeutig benannt (UX-Audit #1).** In Routen & Waren, Auswerter, Schiffskauf, Baupläne und Wikelo hießen die Knöpfe des Werkzeugs genauso wie die des Cockpits („📖 Anleitung + How-To“, „🆕 Was ist neu?“), öffneten aber andere Texte. Jetzt sagen sie, wessen Text sie öffnen, etwa „📖 Anleitung „Routen & Waren““ und „🆕 Neu in „Routen & Waren““. In der Werkstatt heißen sie „Baupläne“ und „Wikelo“.
+
 ## [0.29.0] – 2026-12-02
 
 ### Hinzugefügt
