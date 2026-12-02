@@ -998,6 +998,7 @@ const EXTRA=`
   .sc-root{background:transparent!important;min-height:0!important;overflow:visible!important}
   .hazard,.fh .fh-eyebrow,.fh .fh-title,.fh .fh-lede,.fh .fh-navd,.fh .fh-seg,.fh #themeBtn{display:none!important}
   .fh{padding:0 0 6px!important} .fh .fh-actions{margin-top:0!important}
+  .qbtn{min-width:28px!important;min-height:28px!important} input[type=checkbox],input[type=radio]{width:20px;height:20px}
   .wrap,.fhwrap,main{max-width:none!important;padding-left:0!important;padding-right:0!important}`;
 let node=null, tab='bauplan';
 const M={};
