@@ -634,6 +634,12 @@ const install={can:()=>!!BIP, standalone:()=>matchMedia('(display-mode: standalo
 /* ---------- start ---------- */
 takeHandy(); redraw(); show(keyFromHash(),false);
 setTimeout(()=>remembered().then(y=>{if(y) sources();}),600);
+// Blueprint and Wikelo planner read the inventory's published stock (sc_inventar_v1), which the cargo area writes.
+// Missing or older than the ledger: start the cargo area off screen once, so the workshop has it without a visit.
+function invFresh(){let lg=null, inv=null; try{lg=JSON.parse(localStorage.getItem('scha_ledger_v1')||'null'); inv=JSON.parse(localStorage.getItem('sc_inventar_v1')||'null');}catch(e){}
+  if(!lg||!Array.isArray(lg.items)||!lg.items.length||(inv&&inv.at&&(!lg.saved||inv.at>=lg.saved))) return;
+  load('fracht').then(()=>REG.fracht&&REG.fracht.bg?REG.fracht.bg():null).catch(e=>console.error('SC Cockpit: Inventar im Hintergrund',e));}
+setTimeout(invFresh,2500);
 // intent: a jump one area hands to another ({loc, shop} for the cargo ledger); the target clears it.
 // tool/TOOLS: whole tools as sub-tabs of an area (see above).
 // asset: address of another file in bereiche/ with its cache key (the inventory's catalogue).
