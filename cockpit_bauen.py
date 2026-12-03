@@ -660,7 +660,7 @@ def guides_js(use_cache: bool) -> str:
         html = (src / "index.html").read_text(encoding="utf-8")
     page = split_page(html, GUIDES_URL)
     # Links and images of the index are relative to the guide site, not to the cockpit.
-    page["html"] = re.sub(r'\b(href|src)="(?!https?:|#|mailto:|data:)([^"]+)"',
+    page["html"] = re.sub(r'\b(href|src|data-en)="(?!https?:|#|mailto:|data:)([^"]+)"',
                           lambda m: f'{m.group(1)}="{GUIDES_URL}{m.group(2)}"', page["html"])
     cards = len(re.findall(r'class="card"', page["html"]))
     if not cards:

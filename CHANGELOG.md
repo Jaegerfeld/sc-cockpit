@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.2] – 2026-12-03
+
+### Behoben
+
+- Guides: Die Kachel „SC Cockpit · Flyer“ öffnet in der englischen Ansicht jetzt das englische PDF.
+
 ## [0.31.1] – 2026-12-03
 
 ### Behoben
