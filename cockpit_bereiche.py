@@ -240,8 +240,8 @@ const tOnly=s=>{const d=new Date(s); return isNaN(d)?'':d.toLocaleTimeString(C.l
 const sgn=d=>`<span class="${d>0?'ck-pos':d<0?'ck-neg':''}">${d>0?'+':d<0?'−':'±'}${nf(Math.abs(d))}</span>`;
 const dur=(a,b)=>{const m=Math.max(0,Math.round((new Date(b)-new Date(a))/60000)); return isNaN(m)?'–':m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`;};
 const comName=n=>String(n||'').replace(/([a-z])([A-Z])/g,'$1 $2');
-const toSessions=`<a class="ck-plink ck-tosess" href="#/pilot">${T('Zu den Sitzungen','To the sessions')} <span aria-hidden="true">→</span></a>`;
-const noSession=()=>`<p class="ck-pempty">${T('Noch keine Sitzung gelesen. Unter „Pilot → Sitzungen“ liest das Cockpit deine Spiel-Logs, nur auf deinem Rechner.','No session read yet. Under “Pilot → Sessions” the cockpit reads your game logs, only on your computer.')}</p>${toSessions}`;
+const toSessions=()=>`<a class="ck-plink ck-tosess" href="#/pilot">${T('Zu den Sitzungen','To the sessions')} <span aria-hidden="true">→</span></a>`;
+const noSession=()=>`<p class="ck-pempty">${T('Noch keine Sitzung gelesen. Unter „Pilot → Sitzungen“ liest das Cockpit deine Spiel-Logs, nur auf deinem Rechner.','No session read yet. Under “Pilot → Sessions” the cockpit reads your game logs, only on your computer.')}</p>${toSessions()}`;
 
 // Strip at the top: balance, today, this session, shard.
 /* ---------- live: zustand.json of the balance recorder (Handels-Planer 1.46.0+) ---------- */
@@ -528,7 +528,7 @@ function sitzung(){const b=bord(); if(!b) return noSession(); const s=b.s;
     ${tile(lost.length?`<span class="ck-neg">💥 ${nf(lost.length)}</span>`:'0',T(lost.length===1?'Schiff verloren':'Schiffe verloren',lost.length===1?'ship lost':'ships lost'),lost.length?'warn':'')}
     ${tile(t?sgn(tripGain(t)):'–',t?T(`letzte Fahrt · ${esc(comName(t.n))}`,`last trip · ${esc(comName(t.n))}`):T('letzte Fahrt','last trip'))}</div>
     ${lost.length?`<ul class="ck-plist">${lost.map(l=>`<li><b>💥 ${esc(l.n)}</b><span>${l.lv>=2?T('zerstört','destroyed'):T('außer Gefecht','disabled')} · ${tOnly(l.t)}</span></li>`).join('')}</ul>`:''}
-    <p class="ck-pmore">${T(`Sitzung vom ${when(s.start)}`,`Session of ${when(s.start)}`)}${s.reg?' · '+esc(T(s.reg[0],s.reg[1])):''}</p>${toSessions}`;}
+    <p class="ck-pmore">${T(`Sitzung vom ${when(s.start)}`,`Session of ${when(s.start)}`)}${s.reg?' · '+esc(T(s.reg[0],s.reg[1])):''}</p>${toSessions()}`;}
 
 // Jurisdiction of the last session and reputation.
 function recht(){const b=bord(), j=b&&b.s.jur;
@@ -779,6 +779,14 @@ def flotte_script(kp_html: str, kp_css: str, kp_js: str) -> str:
         ValueError: If a mark of the template is missing.
     """
     js = FLOTTE_JS
+    # The planner finds its elements by id in the document. In the cockpit its node leaves the document when
+    # another area opens, while its observers (size, language) keep firing; looked up in its own node,
+    # the elements stay found (the lines then see a zero width and stop).
+    for old, new in [("document.getElementById('kp-'+id)", "node.querySelector('#'+CSS.escape('kp-'+id))"),
+                     ("document.getElementById('kpPanel')", "node.querySelector('#kpPanel')")]:
+        if kp_js.count(old) != 1:
+            raise ValueError(f"{old} fehlt im Komponenten-Planer")
+        kp_js = kp_js.replace(old, new)
     for mark, value in [("/*KP_CSS*/''", json.dumps(kp_css, ensure_ascii=False)),
                         ("/*KP_HTML*/''", json.dumps(kp_html, ensure_ascii=False)),
                         ("/*KP_JS*/", kp_js), ("__schiffskauf__", URL["schiffskauf"])]:

@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.1] – 2026-12-03
+
+### Behoben
+- **„Zu den Sitzungen →“ blieb auf Deutsch.** Der Link im Feld „Letzte Sitzung“ der Übersicht wurde einmal beim Laden gebaut, bevor die Sprache feststand. Er wird jetzt beim Zeichnen gebaut und folgt der Sprache.
+- **Fehlermeldung nach dem Verlassen der Flotte.** Verließ man die Flotte, rechnete der Komponenten-Planer noch einmal die Linien zu den Einbauorten und fand sein Bild nicht mehr („Cannot read properties of null“). Ein Sprachwechsel danach brach mit einem zweiten Fehler ab. Der Planer sucht seine Teile jetzt in seinem eigenen Bereich und findet sie auch, solange ein anderer Bereich offen ist.
+
 ## [0.31.0] – 2026-12-02
 
 ### Hinzugefügt
