@@ -1111,7 +1111,10 @@ const EXTRA=`.sc-root{background:transparent!important;min-height:0!important}
 let node=null, el=null, open=null;
 // The index follows language and theme through the attributes its styles look at.
 function follow(){if(!el) return; el.setAttribute('data-theme',html.getAttribute('data-theme')||'dark');
-  if(C.lang()==='en'){el.setAttribute('data-lang','en'); el.setAttribute('lang','en');} else {el.removeAttribute('data-lang'); el.setAttribute('lang','de');}}
+  if(C.lang()==='en'){el.setAttribute('data-lang','en'); el.setAttribute('lang','en');} else {el.removeAttribute('data-lang'); el.setAttribute('lang','de');}
+  // Cards with an English twin (data-en, e.g. the cockpit flyer) point to the file of the chosen language.
+  for(const a of el.querySelectorAll('a[data-en]')){if(!a.dataset.de) a.dataset.de=a.getAttribute('href');
+    a.setAttribute('href',C.lang()==='en'?a.dataset.en:a.dataset.de);}}
 // Reader: the chosen guide in a frame, with the way back and the way out next to its title.
 function reader(){const r=node.querySelector('.ck-reader'), idx=node.querySelector('[data-idx]');
   idx.hidden=!!open; r.hidden=!open; if(!open){r.innerHTML=''; return;}
