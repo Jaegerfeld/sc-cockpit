@@ -357,7 +357,10 @@ function srcBody(){if(!LOK) return '';
   const mark={ok:'✓',perm:'🔓',none:'–',missing:'⚠'};
   const row=(state,name,what,acts)=>`<li class="ck-srcrow ${state}"><div><b>${mark[state]} ${name}</b><small>${what}</small></div><div class="ck-srcacts">${acts}</div></li>`;
   const s=st.s||{};
-  const dirWhat={ok:T(`„${esc(s.dir&&s.dir.name||'')}“ · zuletzt gelesen ${s.read?tSec(s.read):'–'}`,`“${esc(s.dir&&s.dir.name||'')}” · last read ${s.read?tSec(s.read):'–'}`),
+  // The language file lies in the same folder; it only exists with a translation installed (mission texts in Pilot → Reputation).
+  // Older trade planner sources do not report it (undefined): then say nothing.
+  const lang=s.lang===undefined?'':' · '+(s.lang?T(`Sprachdatei ${esc(s.lang)}`,`language file ${esc(s.lang)}`):T('keine Sprachdatei (Missionstexte nur mit installierter Übersetzung)','no language file (mission texts only with a translation installed)'));
+  const dirWhat={ok:T(`„${esc(s.dir&&s.dir.name||'')}“ · zuletzt gelesen ${s.read?tSec(s.read):'–'}${lang}`,`“${esc(s.dir&&s.dir.name||'')}” · last read ${s.read?tSec(s.read):'–'}${lang}`),
     perm:T(`„${esc(s.dir&&s.dir.name||'')}“ ist gemerkt, der Browser braucht deine Erlaubnis.`,`“${esc(s.dir&&s.dir.name||'')}” is remembered; the browser needs your permission.`),
     none:T('Wähl den Ordner <code>StarCitizen</code> (darin LIVE und SC-Cockpit). Dann findet das Cockpit Logs, Kontostand und Live-Zustand von selbst.','Pick the <code>StarCitizen</code> folder (it holds LIVE and SC-Cockpit). The cockpit then finds logs, balance and live state by itself.')}[st.dir];
   const kWhat={ok:s.k&&s.k.own?T(`eigene Datei „${esc(s.k.name)}“`,`own file “${esc(s.k.name)}”`):T(`aus dem Ordner: ${esc(s.k&&s.k.name||'')}`,`from the folder: ${esc(s.k&&s.k.name||'')}`),
