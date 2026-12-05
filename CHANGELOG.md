@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.7] – 2026-12-05
+
+### Geändert
+
+- Pilot → Ruf (Handels-Planer 1.58.0): Die zweite Rangleiter einer Organisation hat jetzt einen eigenen Balken und einen eigenen Abgleich. Laut Roberts Spielprobe vom 05.12.2026 zeigt das mobiGlas sie auf der Ruf-Seite weiter unten unter „Ansehen“; der Hinweis aus 0.31.6 „im mobiGlas nicht abgleichbar“ war falsch. Der Abgleich mit vielen Screenshots erkennt die Leiter an der Überschrift über den Kacheln. Die Leiternamen sind die aus dem Spiel. Bei Northrock ist die obere Leiter jetzt Kopfgeldjagd; bisherige Northrock-Abgleiche ziehen zu „Ansehen“ um.
+
 ## [0.31.6] – 2026-12-05
 
 ### Geändert
