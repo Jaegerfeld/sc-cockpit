@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.3] – 2026-12-05
+
+### Behoben
+
+- Pilot → Ruf: Missionstexte meldeten „Sprachdatei fehlt“, obwohl der Star-Citizen-Ordner verbunden war und die Datei darin lag. Die Seite suchte sie nur einmal; ändert sich die Datei während der Sitzung, fand sie sie nicht mehr. Behoben im Handels-Planer 1.55.4, den das Cockpit beim Bau übernimmt.
+
+### Geändert
+
+- Datenquellen: Die Zeile „Star-Citizen-Ordner“ nennt jetzt auch die Sprachdatei (zum Beispiel „Sprachdatei german_(germany)“) oder sagt, dass keine da ist. „3 von 3 verbunden“ zählt weiter die drei Quellen; die Sprachdatei ist keine eigene Quelle, sondern liegt im Ordner und gibt es nur mit installierter Übersetzung.
+
 ## [0.31.2] – 2026-12-03
 
 ### Behoben
