@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.4] – 2026-12-05
+
+### Behoben
+
+- Pilot → Ruf: Missionstexte blieben auch mit 0.31.3 aus. Die eigentliche Ursache: Chrome gibt `.ini`-Dateien aus einem verbundenen Ordner nicht heraus. Mit Handels-Planer 1.55.5 wählt man die Sprachdatei dort einmal über „📄 Sprachdatei wählen …“, die Missionstexte bleiben im Browser gespeichert.
+
+### Geändert
+
+- Datenquellen: Die Zeile „Star-Citizen-Ordner“ sagt jetzt, wenn Chrome die Sprachdatei sperrt, und nennt danach die gespeicherten Missionstexte (Anzahl, Stand der Datei).
+
 ## [0.31.3] – 2026-12-05
 
 ### Behoben
