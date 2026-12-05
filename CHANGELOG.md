@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.5] – 2026-12-05
+
+### Geändert
+
+- Pilot → Ruf: Mit Handels-Planer 1.56.0 kommen Missionen und Ruf-Beträge aus den Spieldaten (Data.p4k) statt aus den Anmerkungen der Community-Übersetzung. Abgeschlossene Missionen werden über die Auftrags-ID im Log exakt zugeordnet. „Missionen nach Rufstufe“ kennt 771 statt 510 Titel; Ling Family Hauling zeigt 8 Titel statt 1. Gespeicherte Missionstexte: die Sprachdatei einmal neu wählen.
+- Der Bereich Pilot wird dadurch rund 400 KB größer.
+
 ## [0.31.4] – 2026-12-05
 
 ### Behoben
