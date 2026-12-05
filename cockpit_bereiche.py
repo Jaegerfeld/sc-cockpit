@@ -357,9 +357,14 @@ function srcBody(){if(!LOK) return '';
   const mark={ok:'✓',perm:'🔓',none:'–',missing:'⚠'};
   const row=(state,name,what,acts)=>`<li class="ck-srcrow ${state}"><div><b>${mark[state]} ${name}</b><small>${what}</small></div><div class="ck-srcacts">${acts}</div></li>`;
   const s=st.s||{};
-  // The language file lies in the same folder; it only exists with a translation installed (mission texts in Pilot → Reputation).
-  // Older trade planner sources do not report it (undefined): then say nothing.
-  const lang=s.lang===undefined?'':' · '+(s.lang?T(`Sprachdatei ${esc(s.lang)}`,`language file ${esc(s.lang)}`):T('keine Sprachdatei (Missionstexte nur mit installierter Übersetzung)','no language file (mission texts only with a translation installed)'));
+  // The language file lies in the same folder; it only exists with a translation installed (mission texts in
+  // Pilot → Reputation). Chrome does not hand out .ini files from a connected folder: then the player picks it once
+  // there, and the tab keeps its texts (state in scha_rep_texts_meta). Older trade planner sources: say nothing.
+  let tm=null; try{tm=JSON.parse(localStorage.getItem('scha_rep_texts_meta')||'null');}catch(e){}
+  const lang=s.lang===undefined?'':' · '+(s.lang?T(`Sprachdatei ${esc(s.lang)}`,`language file ${esc(s.lang)}`)
+    :tm&&tm.n?T(`Missionstexte gespeichert (${nf(tm.n)}, Stand ${when(new Date(tm.t).toISOString())})`,`mission texts saved (${nf(tm.n)}, as of ${when(new Date(tm.t).toISOString())})`)
+    :s.iniBlocked?T('Sprachdatei: Chrome gibt .ini-Dateien nicht heraus – unter Pilot → Ruf einmal „Sprachdatei wählen …“','language file: Chrome does not hand out .ini files – under Pilot → Reputation “Pick language file …” once')
+    :T('keine Sprachdatei (Missionstexte nur mit installierter Übersetzung)','no language file (mission texts only with a translation installed)'));
   const dirWhat={ok:T(`„${esc(s.dir&&s.dir.name||'')}“ · zuletzt gelesen ${s.read?tSec(s.read):'–'}${lang}`,`“${esc(s.dir&&s.dir.name||'')}” · last read ${s.read?tSec(s.read):'–'}${lang}`),
     perm:T(`„${esc(s.dir&&s.dir.name||'')}“ ist gemerkt, der Browser braucht deine Erlaubnis.`,`“${esc(s.dir&&s.dir.name||'')}” is remembered; the browser needs your permission.`),
     none:T('Wähl den Ordner <code>StarCitizen</code> (darin LIVE und SC-Cockpit). Dann findet das Cockpit Logs, Kontostand und Live-Zustand von selbst.','Pick the <code>StarCitizen</code> folder (it holds LIVE and SC-Cockpit). The cockpit then finds logs, balance and live state by itself.')}[st.dir];
