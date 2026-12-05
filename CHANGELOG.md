@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.6] – 2026-12-05
+
+### Geändert
+
+- Pilot → Ruf (Handels-Planer 1.57.0): Ruf zählt je Rangleiter getrennt. Der Balken enthält nur die eigene Leiter der Organisation; Ruf auf einer anderen Leiter (z. B. Covalex-Lieferungen auf der Auftragnehmer-Leiter) steht als eigene Zeile und ist im mobiGlas nicht abgleichbar. „Missionen nach Rufstufe“ nennt die Leiter, auf der eine Mindeststufe gilt (Ling: Transport). Aufträge, die beim Abschluss Ruf beim Rivalen kosten (CFP ↔ Headhunters), tragen eine Warnung; der Verfall bei der CDF wird angezeigt, nicht eingerechnet. Nicht im Spiel geprüft.
+
 ## [0.31.5] – 2026-12-05
 
 ### Geändert
