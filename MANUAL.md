@@ -50,7 +50,7 @@ The overview is a board like the mobiGlas start page:
 
 ## Map
 
-1. **Map** in the sidebar shows per system where your cargo, items, ships and reminders are. The map is schematic, not to scale.
+1. **Map** in the sidebar shows per system where your cargo, items, ships and reminders are. The map is schematic, not to scale. Planets and moons come from the game data, their position on the starmap from screenshots.
 2. A click on a planet opens its places on the right; a place leads into the cargo ledger.
 3. At the top you switch between Stanton, Pyro and Nyx.
 
