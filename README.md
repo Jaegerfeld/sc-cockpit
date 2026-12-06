@@ -61,6 +61,10 @@ Areas are loaded with a `<script>` element, not `fetch()`, so the page also runs
 
 Everything is stored in your browser (`localStorage`): reminders (`sc_merker_v1`), language and theme (`sc_cockpit_ui`), the shared fleet (`sc_flotte_v1`) and the cargo ledger (`scha_ledger_v1`). Plus the loadouts of the component planner (`scsk_kp`), the reputation (`scha_rep_v1`, short state `sc_cockpit_ruf`) and the cache of sessions read (`scha_sessions_cache_v2`). Nothing is sent anywhere. The page loads two fonts from Google Fonts; without a connection it uses system fonts.
 
+## Sources
+
+All third-party sources, images, libraries and fonts with their terms: [QUELLEN.md](QUELLEN.md) (German with an English summary).
+
 ## Notes
 
 Developed largely with AI ([Claude Code](https://claude.com/claude-code)). Not affiliated with Cloud Imperium Games; Star Citizen® is their trademark. Licence: BSD-3-Clause, see [LICENSE](LICENSE). Conventions: [CONTRIBUTING.md](CONTRIBUTING.md).

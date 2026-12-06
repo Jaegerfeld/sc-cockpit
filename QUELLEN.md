@@ -1,0 +1,51 @@
+# Quellen und Drittanbieter · Sources and third parties
+
+Stand 06.12.2026. Das Cockpit holt fremde Daten **beim Bau** (Python-Skripte, `urllib`) und legt sie in die Seite. Im Browser lädt es zur Laufzeit nur Schriften, Bilder und zwei Bibliotheken nach (Tabelle 3).
+
+**Belegstufe der Spalte „Bedingungen“:** „gelesen“ = selbst nachgesehen am 06.12.2026; „nicht geprüft“ = keine Nutzungsbedingungen gefunden oder nicht gelesen.
+
+## 1. Daten
+
+| Quelle | Was | Wofür im Cockpit | Weg | Bedingungen |
+|---|---|---|---|---|
+| [star-head.de](https://star-head.de) (API `api.star-head.de`) | Waren, Shops, Preise, Orte, Baupläne mit Rezepten | Routen & Waren, Werkstatt (Baupläne, Wikelo-Erzpreise) | über Handels-, Bauplan- und Wikelo-Planer | nicht geprüft |
+| [UEX](https://uexcorp.space) (API 2.0) | Schiffe mit Laderaum, Kauf-/Mietpreise, Terminals, Waren | Flotte, Schiffskauf, Fracht-Logbuch, Lagerwert (Angebote) | `cockpit_bauen.py` (`vehicles`), Schiffskauf- und Handels-Planer | nicht geprüft |
+| [Star Citizen Wiki API](https://api.star-citizen.wiki) | Komponenten mit Kennwerten und UEX-Angeboten, Gegenstandspreise, Orte | Flotte/Komponenten, Lagerwert, Karte | `cockpit_bauen.py` (`v2/locations`), Schiffskauf- und Handels-Planer | nicht geprüft |
+| [seeknd – Wikelo](https://seeknd.github.io/Wikelo/) | Wikelo-Angebote, Rezepte, Tauschkurse | Werkstatt / Wikelo | über den Wikelo-Planer | nicht geprüft |
+| [sc-market.space](https://sc-market.space) (API `game-data`) | Ruf-Leitern (nur noch als Ergänzung) | Pilot / Ruf | über den Handels-Planer (`ruf_daten.py --sc-market`) | nicht geprüft |
+| Spieldaten von Star Citizen (`Data.p4k` → `Game2.dcb`, `global.ini`) | Aufträge, Ruf-Beträge und -Leitern, Bauplan-Pools, Waren-Kennungen, Gegenstandskatalog | Pilot / Ruf, Werkstatt (Herkunft), Fracht / Inventar | Skripte in Handels- und Bauplan-Planer, vom eigenen Spielordner | © Cloud Imperium Games; übernommen sind nur Zahlen, Kennungen und Namen, keine Texte |
+| Deutsche Community-Übersetzung der `global.ini` (SC-Deutsch, vom Spieler installiert) | Anmerkungen „# Ruf: … XP“, deutsche Rangnamen | Pilot / Ruf (Rangnamen, Zuordnung Organisation → Leiter) | `ruf_daten.py` im Handels-Planer | nicht geprüft |
+| [SC-Deutsch-Launcher](https://sc-deutsch.de) | Typentabelle der Gegenstände (`bp_item_types_v3.json`, mitgeliefert) | Werkstatt / Baupläne (Kategorien) | Bauplan-Planer | nicht geprüft |
+| Eigene Bildschirmfotos | mobiGlas-Ruf, Handelskonsolen, Menüs | Ruf-Abgleich, Preise (Auswerter), Draufsichten | von Hand | eigene Aufnahmen; Spielinhalt © CIG |
+
+Deine eigenen Daten (Game.log, Kontostand-Rekorder, Logbuch) liest die Seite nur in deinem Browser; nichts davon wird versendet (siehe README, „Daten und Datenschutz“).
+
+## 2. Bilder
+
+| Quelle | Was |
+|---|---|
+| [Star Citizen Wiki](https://starcitizen.tools) (`media.starcitizen.tools`) | Kachelbilder der Werkstatt (rund 1.000 Dateien) |
+| [Star-Citizen-Wiki (deutsch)](https://star-citizen.wiki) (`cdn.star-citizen.wiki`) | 78 Kachelbilder der Werkstatt |
+| Eigene Aufnahmen | Kachelbilder, Draufsichten |
+
+**Bilder und Spielinhalte © CIG, Herkunft: Star Citizen Wiki.** Die Bilder zeigen Gegenstände aus dem Spiel (Screenshots und Freisteller davon) und werden beim Ansehen vom Wiki geladen (verlinkt, nicht kopiert).
+
+Zur Einordnung: Das Wiki führt viele dieser Dateien als „Own work“ unter CC BY-SA 4.0 oder CC0 (Abfrage aller Dateien am 06.12.2026: 606 × CC BY-SA, 236 × CC0, 205 × CIG/RSI, 24 ohne Angabe). Wir gehen davon aus, dass ein bloßer Screenshot oder Freisteller keine eigenen Rechte des Hochladers begründet und die Rechte bei Cloud Imperium Games liegen (Einschätzung, keine Rechtsauskunft). Wer als Urheber eines Bildes eine Nennung wünscht, meldet sich über ein Issue in diesem Repo.
+
+## 3. Zur Laufzeit nachgeladen
+
+| Was | Von | Lizenz | Wofür |
+|---|---|---|---|
+| Schriften | Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | Exo 2 und Rajdhani, SIL Open Font License | Schrift; ohne Verbindung Systemschriften. Google sieht dabei deine IP-Adresse. |
+| tesseract.js 5.1.1 | cdn.jsdelivr.net (mit SRI-Prüfsumme) | Apache-2.0 | Texterkennung (Ruf-Abgleich, Auswerter), erst beim ersten Gebrauch. Kern und Sprachdaten lädt die Bibliothek nach ihrer Voreinstellung selbst nach (vermutlich ebenfalls jsDelivr, nicht geprüft) |
+| qrcode-generator 1.4.4 | cdn.jsdelivr.net (mit SRI-Prüfsumme) | MIT | QR-Code für die Handy-Ansicht, erst beim ersten Gebrauch |
+
+## 4. Marke und Fan-Hinweis
+
+Inoffizielle Fan-Seite, nicht mit Cloud Imperium Games verbunden (Hinweis nach Abschnitt XIII der [RSI-Nutzungsbedingungen](https://robertsspaceindustries.com/en/tos), Stand 30.10.2026). Star Citizen® ist eine Marke von Cloud Imperium Games. Kostenlos, ohne Werbung, ohne Gebühren.
+
+---
+
+## English
+
+The cockpit fetches third-party data **at build time** and bakes it into the page; at run time it only loads fonts, images and two libraries. The tables above apply as they are: star-head.de, UEX, the Star Citizen Wiki API, seeknd (Wikelo), sc-market.space, Star Citizen game data (© CIG; only numbers, IDs and names are used, no texts), the German community translation of `global.ini`, the SC-Deutsch-Launcher item types, and own screenshots. Images come from the Star Citizen Wiki (starcitizen.tools and the German star-citizen.wiki); images and game content © CIG. Many of these files are labelled CC BY-SA or CC0 “own work” on the wiki; we assume a bare screenshot or cut-out gives the uploader no rights of their own (assessment, not legal advice). Run-time downloads: Google Fonts (OFL), tesseract.js 5.1.1 (Apache-2.0) and qrcode-generator 1.4.4 (MIT) from jsDelivr with SRI. Terms of use of the data APIs were not checked unless marked “gelesen”. This is an unofficial Fansite, not affiliated with Cloud Imperium Games; free, no ads, no fees.

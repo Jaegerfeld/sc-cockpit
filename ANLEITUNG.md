@@ -135,3 +135,9 @@ Nicht in der Sicherung: Preisdaten und gelesene Sitzungen (die lädst du neu) so
 1. Klick unten in der Seitenleiste auf **Offline-Paket** und entpack die ZIP-Datei.
 2. Öffne im Ordner `SC_Cockpit` die Datei `SC_Cockpit.html` per Doppelklick. Der Ordner `bereiche` muss daneben liegen bleiben.
 3. Die Offline-Kopie hat ihren eigenen Datenstand. Sie sieht die Daten der Online-Version nicht. Mit der **Sicherung** nimmst du deinen Stand von dort mit (siehe „Sicherung“).
+
+## Quellen
+
+Das Cockpit nimmt Daten von [star-head.de](https://star-head.de) (Waren, Preise, Baupläne), [UEX](https://uexcorp.space) (Schiffe, Laderaum, Preise), der [Star Citizen Wiki API](https://api.star-citizen.wiki) (Komponenten, Gegenstandspreise, Orte), [seeknd](https://seeknd.github.io/Wikelo/) (Wikelo) und aus den Spieldaten von Star Citizen (Ruf, Bauplan-Herkunft, Gegenstände). Bilder kommen aus dem [Star Citizen Wiki](https://starcitizen.tools); Bilder und Spielinhalte © CIG. Die vollständige Liste mit Bibliotheken und Schriften steht in [QUELLEN.md](https://github.com/Jaegerfeld/sc-cockpit/blob/main/QUELLEN.md).
+
+Inoffizielle Fan-Seite, nicht mit Cloud Imperium Games verbunden. Star Citizen® ist eine Marke von CIG.
