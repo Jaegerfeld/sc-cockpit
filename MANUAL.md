@@ -140,4 +140,4 @@ Not in the backup: price data and sessions read (you load those again) and langu
 
 The cockpit uses data from [star-head.de](https://star-head.de) (commodities, prices, blueprints), [UEX](https://uexcorp.space) (ships, cargo, prices), the [Star Citizen Wiki API](https://api.star-citizen.wiki) (components, item prices, locations), [seeknd](https://seeknd.github.io/Wikelo/) (Wikelo) and Star Citizen's game data (reputation, blueprint origin, items). Images come from the [Star Citizen Wiki](https://starcitizen.tools); images and game content © CIG. The full list including libraries and fonts is in [QUELLEN.md](https://github.com/Jaegerfeld/sc-cockpit/blob/main/QUELLEN.md).
 
-This is an unofficial Fansite, not affiliated with Cloud Imperium Games. Star Citizen® is a trademark of CIG.
+This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.
