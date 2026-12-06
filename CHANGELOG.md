@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.32.0] – 2026-12-06
+
+### Neu
+
+- Werkstatt → Baupläne (Bauplan-Planer 1.13.0): Die Herkunft eines Bauplans kommt aus den Spieldaten – Organisation, System, Mindest-Rang, Auftragstitel und „1 von n im Pool“ statt „100 %“. Mit dem Ruf aus „Pilot“ steht an jeder Gruppe „✓ freigeschaltet“ oder „noch ≈ n XP“.
+
 ## [0.31.8] – 2026-12-06
 
 ### Neu
