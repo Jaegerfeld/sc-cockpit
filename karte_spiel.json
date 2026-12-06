@@ -1,0 +1,96 @@
+{
+ "patch": "4.10.3",
+ "stand": "2026-12-07",
+ "quelle": "Spieldaten von Star Citizen (StarMapObject in Game2.dcb, Namen aus global.ini)",
+ "systeme": {
+  "Nyx": {
+   "planeten": [
+    {
+     "n": "Nyx I",
+     "monde": []
+    },
+    {
+     "n": "Nyx II",
+     "monde": []
+    },
+    {
+     "n": "Nyx III",
+     "monde": []
+    }
+   ],
+   "stern": [
+    "Delamar"
+   ]
+  },
+  "Pyro": {
+   "planeten": [
+    {
+     "n": "Pyro I",
+     "monde": []
+    },
+    {
+     "n": "Monox",
+     "monde": []
+    },
+    {
+     "n": "Bloom",
+     "monde": []
+    },
+    {
+     "n": "Pyro V",
+     "monde": [
+      "Pyro IV",
+      "Ignis",
+      "Vatra",
+      "Adir",
+      "Fairo",
+      "Fuego",
+      "Vuur"
+     ]
+    },
+    {
+     "n": "Terminus",
+     "monde": []
+    }
+   ],
+   "stern": []
+  },
+  "Stanton": {
+   "planeten": [
+    {
+     "n": "Hurston",
+     "monde": [
+      "Arial",
+      "Aberdeen",
+      "Magda",
+      "Ita"
+     ]
+    },
+    {
+     "n": "Crusader",
+     "monde": [
+      "Cellin",
+      "Daymar",
+      "Yela"
+     ]
+    },
+    {
+     "n": "ArcCorp",
+     "monde": [
+      "Lyria",
+      "Wala"
+     ]
+    },
+    {
+     "n": "microTech",
+     "monde": [
+      "Calliope",
+      "Clio",
+      "Euterpe"
+     ]
+    }
+   ],
+   "stern": []
+  }
+ }
+}

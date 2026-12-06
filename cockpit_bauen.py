@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       26.11.2026
+# Geändert:       07.12.2026
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -28,6 +28,11 @@
 #   eigene_daten des Handels-Planers wird dabei nie gelesen. Aus demselben
 #   Repo kommen für den Bereich Pilot die Reiter Ruf und Sitzungen samt der
 #   Ruf-Tabelle ruf_tabelle.json; das braucht kein Netz.
+#
+#   Die Karte nimmt die Orte aus dem Fracht-Logbuch und die Reihenfolge der
+#   Planeten samt Monden aus karte_spiel.json (Spieldaten, StarMapObject in
+#   Game2.dcb; je Patch neu mit werkzeuge/spieldaten/karte_bauen.py). Die
+#   Winkel auf der Sternenkarte stehen in KARTE_LAGE (nach Screenshots).
 #
 #   Die Werkstatt nimmt die fertigen Seiten von Bauplan- und Wikelo-Planer:
 #   ohne --cache die veröffentlichte Seite (GitHub Pages, täglich frisch
@@ -346,30 +351,34 @@ def overview_data(use_cache: bool) -> dict:
     return out
 
 
-#: Wiki API locations (all pages) give the order of planets ("Stanton I" …) and their moons ("Stanton Ia" …).
-WIKI_LOCATIONS = "https://api.star-citizen.wiki/api/v2/locations"
-#: Local cache of the wiki locations for ``--cache`` builds (gitignored).
-KARTE_CACHE = HERE / "karte_cache.json"
+#: Planet order, moons per planet and bodies at the star per system, from the game data
+#: (StarMapObject in Game2.dcb); written per patch by werkzeuge/spieldaten/karte_bauen.py.
+KARTE_SPIEL = HERE / "karte_spiel.json"
 
 
-def wiki_locations(use_cache: bool) -> list[dict]:
-    """All locations of the wiki API (name, designation, system, type), from the cache with ``--cache``."""
-    if use_cache and KARTE_CACHE.exists():
-        return json.loads(KARTE_CACHE.read_text(encoding="utf-8"))
-    out, page = [], 1
-    while True:
-        req = urllib.request.Request(f"{WIKI_LOCATIONS}?page%5Bsize%5D=200&page%5Bnumber%5D={page}",
-                                     headers={"User-Agent": "Mozilla/5.0 sc-cockpit", "Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            d = json.load(r)
-        out += [{"n": x.get("name"), "d": x.get("designation"), "s": x.get("system"),
-                 "t": (x.get("type") or {}).get("classification")} for x in d["data"]]
-        if page >= (d.get("meta") or {}).get("last_page", 1):
-            break
-        page += 1
-    if use_cache:
-        KARTE_CACHE.write_text(json.dumps(out), encoding="utf-8")
-    return out
+def _norm(name: str) -> str:
+    """Name reduced to lower-case letters and digits, for matching UEX and game names."""
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def karte_spiel() -> dict:
+    """Systems of karte_spiel.json; warns when the file was made for another patch than the trade data.
+
+    Returns:
+        ``{system: {"planeten": [{"n", "monde"}], "stern": [names]}}``.
+
+    Raises:
+        OSError, ValueError: If the file is missing or broken.
+    """
+    data = json.loads(KARTE_SPIEL.read_text(encoding="utf-8"))
+    try:
+        patch = re.search(r'^PATCH = "([^"]+)"', (handel_dir() / "version.py").read_text(encoding="utf-8"), re.M).group(1)
+    except (OSError, ImportError, AttributeError):
+        patch = None
+    if patch and not patch.startswith(data.get("patch") or "?"):
+        print(f"  WARNUNG: karte_spiel.json ist für Patch {data.get('patch')}, die Handelsdaten für {patch}; "
+              "bitte werkzeuge/spieldaten/karte_bauen.py neu laufen lassen.", file=sys.stderr)
+    return data["systeme"]
 
 
 #: Where the bodies stand on the in-game starmap (top view, not rotated), read from screenshots on
@@ -388,17 +397,15 @@ KARTE_LAGE: dict = {
                        "People's Service Station Lambda": 25, "People's Service Station Theta": 326},
             "exits": {"Pyro": 119, "Stanton": 240}},
 }
-#: Bodies the wiki lists as planets that the starmap shows as moons (no orbit of their own): moon -> planet.
-MOON_OF: dict = {"Pyro|Pyro IV": "Pyro V"}
 
 
 def karte_data(use_cache: bool) -> dict | None:
     """Data of the map area: ledger places with planet/moon/orbit, planet order and moons per planet.
 
-    Planets are ordered by their wiki designation (Stanton I … IV); a moon belongs to the planet whose
-    designation it extends (Stanton Ia → Stanton I). UEX and wiki names are matched without case.
-    Without the wiki the planets keep the order of their names. ``KARTE_LAGE`` then sets the order and
-    the angles as on the in-game starmap, and ``MOON_OF`` turns wiki planets into moons.
+    Planet order and moons come from the game data (``karte_spiel.json``); UEX and game names are matched
+    without case and punctuation, the UEX name wins. A body that UEX lists as planet but the game data as
+    moon (Pyro IV under Pyro V) becomes a moon of its planet. ``KARTE_LAGE`` then sets the angles as on the
+    in-game starmap. Without the file the planets keep the order of their UEX names.
 
     Args:
         use_cache: Read the local caches instead of the network.
@@ -416,43 +423,40 @@ def karte_data(use_cache: bool) -> dict | None:
     order: dict = {s: list(uex[s]) for s in systems}
     moons: dict = {}
     alias: dict = {}
-    roman = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+    moon_of: dict = {}
     try:
-        locs = wiki_locations(use_cache)
+        spiel = karte_spiel()
         for s in systems:
-            pat = re.compile(rf"^{re.escape(s)} ([IVX]+)([a-z]?)$")
-            planets, mo = {}, {}
-            for x in locs:
-                m = pat.match(x.get("d") or "")
-                # Only planets and moons: outposts and asteroids carry the same designations.
-                if not (m and x.get("n") and m.group(1) in roman) or x.get("t") not in ("Planet", "Moon"):
-                    continue
-                (mo.setdefault(m.group(1), []) if x["t"] == "Moon" else planets.setdefault(m.group(1), [])).append(x["n"])
-            # Several wiki entries can carry one designation (microTech/"Green"); the UEX name wins.
-            by_norm = {re.sub(r"[^a-z0-9]", "", n.lower()): n for n in uex[s]}
+            if s not in spiel:
+                continue
+            by_norm = {_norm(n): n for n in uex[s]}
             seq = []
-            for num in sorted(planets, key=lambda k: roman[k]):
-                names = planets[num]
-                hit = next((by_norm[re.sub(r"[^a-z0-9]", "", n.lower())] for n in names if re.sub(r"[^a-z0-9]", "", n.lower()) in by_norm), None)
-                name = hit or names[0]
+            for p in spiel[s]["planeten"]:
+                name = by_norm.get(_norm(p["n"]), p["n"])
                 seq.append(name)
-                for n in names:
-                    alias[f"{s}|{re.sub(r'[^a-z0-9]', '', n.lower())}"] = name
-                moons[f"{s}|{name}"] = sorted(set(mo.get(num, [])))
-            if seq:
-                order[s] = seq + [p for p in uex[s] if p not in seq]
+                alias[f"{s}|{_norm(p['n'])}"] = name
+                moons[f"{s}|{name}"] = sorted(p["monde"])
+                for m in p["monde"]:
+                    if _norm(m) in by_norm:
+                        moon_of[f"{s}|{by_norm[_norm(m)]}"] = name
+            order[s] = seq + [p for p in uex[s] if p not in seq]
     except (OSError, ValueError, KeyError) as e:
-        print(f"  WARNUNG: Karte ohne Planetenreihenfolge aus dem Wiki ({e}).", file=sys.stderr)
+        print(f"  WARNUNG: Karte ohne Planetenreihenfolge aus den Spieldaten ({e}).", file=sys.stderr)
     for s in systems:
         for n in uex[s]:
-            alias.setdefault(f"{s}|{re.sub(r'[^a-z0-9]', '', n.lower())}", n)
-    lage = _karte_lage(places, order, moons)
+            alias.setdefault(f"{s}|{_norm(n)}", n)
+    lage = _karte_lage(places, order, moons, moon_of)
     return {"places": places, "order": order, "moons": moons, "alias": alias, "lage": lage}
 
 
-def _karte_lage(places: list[dict], order: dict, moons: dict) -> dict:
-    """Apply ``MOON_OF`` and ``KARTE_LAGE`` to the map data in place; returns the angles per system."""
-    for key, parent in MOON_OF.items():
+def _karte_lage(places: list[dict], order: dict, moons: dict, moon_of: dict) -> dict:
+    """Turn UEX planets that are moons in the game data into moons, apply ``KARTE_LAGE``; returns the angles.
+
+    Args:
+        places, order, moons: Map data, changed in place.
+        moon_of: ``{"system|moon": planet}`` for bodies UEX lists as planets.
+    """
+    for key, parent in moon_of.items():
         s, m = key.split("|", 1)
         if m in order.get(s, []):
             order[s].remove(m)

@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       26.11.2026
+# Geändert:       07.12.2026
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -15,4 +15,4 @@
 """Single source of the SC Cockpit's version number (SemVer)."""
 
 #: Current version of the cockpit, shown next to the title and in the "What's new?" dialog.
-VERSION = "0.32.2"
+VERSION = "0.33.0"

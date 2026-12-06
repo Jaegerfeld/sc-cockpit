@@ -50,7 +50,7 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas:
 
 ## Karte
 
-1. **Karte** in der Seitenleiste zeigt je System, wo deine Fracht, Gegenstände, Schiffe und Merker liegen. Die Karte ist schematisch, nicht maßstabsgetreu.
+1. **Karte** in der Seitenleiste zeigt je System, wo deine Fracht, Gegenstände, Schiffe und Merker liegen. Die Karte ist schematisch, nicht maßstabsgetreu. Planeten und Monde stammen aus den Spieldaten, die Lage auf der Sternenkarte aus Screenshots.
 2. Ein Klick auf einen Planeten öffnet rechts seine Orte; ein Ort führt ins Fracht-Logbuch.
 3. Oben wechselst du zwischen Stanton, Pyro und Nyx.
 

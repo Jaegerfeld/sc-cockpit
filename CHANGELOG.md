@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.0] – 2026-12-07
+
+### Geändert
+- **Karte aus den Spieldaten statt aus dem Wiki.** Reihenfolge der Planeten und Monde je Planet kommen jetzt aus `karte_spiel.json`. Die Datei entsteht je Patch aus den Spieldaten (StarMapObject in `Game2.dcb`) mit dem neuen Skript `werkzeuge/spieldaten/karte_bauen.py`. Der Bau fragt das Star Citizen Wiki dafür nicht mehr ab.
+- Dass Pyro IV auf der Sternenkarte ein Mond von Pyro V ist, folgt jetzt aus den Spieldaten statt aus einer Handregel. Die Winkel auf der Sternenkarte bleiben nach Screenshots.
+- Passt `karte_spiel.json` nicht zum Patch der Handelsdaten, nutzt der Bau sie trotzdem und warnt.
+
+### Behoben
+- microTech zeigt jetzt alle drei Monde: Euterpe fehlte, weil das Wiki ihre Bezeichnung klein schreibt.
+
 ## [0.32.2] – 2026-12-06
 
 ### Geändert
