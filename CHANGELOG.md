@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.32.1] – 2026-12-06
+
+### Geändert
+
+- Quellenangaben nachgezogen: neue Datei `QUELLEN.md` mit allen Drittquellen (star-head, UEX, Star Citizen Wiki API, seeknd, sc-market.space, Spieldaten, Community-Übersetzung, SC-Deutsch-Launcher, Wiki-Bilder, Google Fonts, tesseract.js, qrcode-generator). Bisher nannte das Cockpit UEX und das Wiki nicht.
+- Seitenleiste: Hinweis „Inoffizielle Fan-Seite … Bilder und Spielinhalte © CIG“ (Wortlaut nach den RSI-Nutzungsbedingungen) mit Link zu den Quellen; Handbuch mit Abschnitt „Quellen“.
+
 ## [0.32.0] – 2026-12-06
 
 ### Neu

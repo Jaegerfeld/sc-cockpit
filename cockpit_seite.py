@@ -77,6 +77,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button class="btn fh-btn" id="ck-backup" type="button" aria-haspopup="dialog">💾 <!--CK_BACKUP--></button>
       <a class="btn fh-btn" id="ck-offline" href="https://jaegerfeld.github.io/sc-cockpit/SC_Cockpit_Offline.zip">⬇ <!--CK_OFFLINE--></a>
     </div></details>
+    <p class="ck-fan"><!--CK_FAN--> · <a href="https://github.com/Jaegerfeld/sc-cockpit/blob/main/QUELLEN.md" target="_blank" rel="noopener"><!--CK_QUELLEN--></a></p>
   </aside>
   <main class="ck-main" id="ck-main" aria-live="polite"></main>
   <aside class="ck-rail" id="ck-rail" aria-labelledby="ck-mh">
@@ -130,6 +131,7 @@ CSS = r"""
 .ck-set{padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ck-set .fh-btn{flex:1 1 100%;text-align:left}
 .ck-main{padding:22px 26px 60px;min-width:0}
+.ck-fan{margin:auto 0 0;font-size:12px;line-height:1.4;color:var(--muted)} .ck-fan a{color:inherit}
 .ck-main h1{font-family:var(--disp);font-size:30px;line-height:1.15;margin:0 0 6px}
 .ck-main h1:focus{outline:none}
 .ck-lede{color:var(--muted);max-width:75ch;margin:0 0 18px;font-size:15.5px}

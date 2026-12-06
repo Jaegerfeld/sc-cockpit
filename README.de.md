@@ -61,6 +61,10 @@ Bereiche werden über ein `<script>`-Element geladen, nicht über `fetch()`, dam
 
 Alles liegt in deinem Browser (`localStorage`): Merker (`sc_merker_v1`), Sprache und Hell/Dunkel (`sc_cockpit_ui`), die gemeinsame Flotte (`sc_flotte_v1`) und das Fracht-Logbuch (`scha_ledger_v1`). Dazu kommen die Bestückungen des Komponenten-Planers (`scsk_kp`), der Ruf (`scha_rep_v1`, Kurzstand `sc_cockpit_ruf`) und der Zwischenspeicher gelesener Sitzungen (`scha_sessions_cache_v2`). Es wird nichts versendet. Die Seite lädt zwei Schriften von Google Fonts; ohne Verbindung nimmt sie Systemschriften.
 
+## Quellen
+
+Alle Drittquellen, Bilder, Bibliotheken und Schriften mit Bedingungen: [QUELLEN.md](QUELLEN.md).
+
 ## Hinweise
 
 Weitgehend mit KI entwickelt ([Claude Code](https://claude.com/claude-code)). Keine Verbindung zu Cloud Imperium Games; Star Citizen® ist deren Marke. Lizenz: BSD-3-Clause, siehe [LICENSE](LICENSE). Konventionen: [CONTRIBUTING.md](CONTRIBUTING.md).

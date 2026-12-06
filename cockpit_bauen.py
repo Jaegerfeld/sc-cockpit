@@ -158,6 +158,9 @@ def page(stamp: dict[str, str] | None = None, versions: dict[str, str] | None = 
         ("<!--CK_MERKER-->", kz.bi("Merker", "Reminders")), ("<!--CK_MNEW-->", kz.bi("Neuer Merker", "New reminder")),
         ("<!--CK_MADD-->", kz.bi("Hinzufügen", "Add")), ("<!--CK_MSHIP-->", kz.bi("Schiff (optional)", "Ship (optional)")),
         ("<!--CK_SETSUM-->", "⚙ " + kz.bi("Einstellungen", "Settings")),
+        ("<!--CK_FAN-->", kz.bi("Inoffizielle Fan-Seite, nicht mit Cloud Imperium Games verbunden. Star Citizen® ist eine Marke von CIG; Bilder und Spielinhalte © CIG.",
+                                "This is an unofficial Fansite, not affiliated with Cloud Imperium Games. Star Citizen® is a trademark of CIG; images and game content © CIG.")),
+        ("<!--CK_QUELLEN-->", kz.bi("Quellen", "Sources")),
         ("<!--CK_RAILOFF-->", kz.bi("Einklappen", "Collapse")), ("<!--CK_RAILON-->", kz.bi("Merker", "Reminders")), ("<!--FH_DIALOG-->", dialog), ("/*CK_JS*/", js),
     ]:
         if html.count(mark) != 1:
