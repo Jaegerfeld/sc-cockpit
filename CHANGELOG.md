@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.31.8] – 2026-12-06
+
+### Neu
+
+- Pilot → Ruf (Handels-Planer 1.59.0): Die aufgeklappte Karte einer abgeglichenen Organisation nennt den schnellsten Weg zum nächsten Rang: bis zu drei freigeschaltete Aufträge mit dem meisten Ruf und die ungefähre Zahl nötiger Abschlüsse („≈ 5×“), mit „schon n× geflogen“, ⚠ bei Abzügen an Rivalen und ✱ bei Aufträgen ohne Mindeststufe in den Spieldaten. Wie lange ein Auftrag dauert, weiß das Werkzeug nicht.
+
 ## [0.31.7] – 2026-12-05
 
 ### Geändert
