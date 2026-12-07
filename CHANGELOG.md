@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.1] – 2026-12-07
+
+### Neu
+
+- Fracht → Logbuch → Inventar (Handels-Planer 1.61.0): Im Feld „Aus dem Log erkannt“ wählst du, was aus dem Game.log überwacht wird: **Alles**, **Nur Wichtiges** (wie der bisherige Schalter) oder eine eigene Auswahl nach 19 Arten und ihren Unterarten, dazu „Wikelo-Gegenstände immer überwachen“. Nicht Überwachtes wird ausgeblendet, aber nicht als erledigt markiert; bei gemischten Ereignissen kommt nur der überwachte Teil ins Inventar.
+
+### Behoben
+
+- Das Feld „Aus dem Log erkannt“ des Inventars war im Inventar-Modus ausgeblendet (CSS-Regel des Handels-Planers, berichtigt in 1.61.0).
+
 ## [0.33.0] – 2026-12-07
 
 ### Geändert
