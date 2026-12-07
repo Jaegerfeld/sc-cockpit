@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.2] – 2026-12-07
+
+### Neu
+
+- Fracht → Logbuch und Inventar (Handels-Planer 1.62.0): Knopf **„🗑 Fracht: alles löschen …“** bzw. **„🗑 Inventar: alles löschen …“** in der Leiste. Ein Dialog fragt vorher nach und nennt, was wegfällt und was bleibt; Rückgängig geht, solange die Seite offen bleibt.
+
 ## [0.33.1] – 2026-12-07
 
 ### Neu
