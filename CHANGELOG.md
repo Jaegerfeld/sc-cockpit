@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.3] – 2026-12-07
+
+### Neu
+
+- Fracht → Inventar (Handels-Planer 1.63.0): **Nullpunkt für den Log-Abgleich.** Im Feld „Aus dem Log erkannt“ setzt „⏱ Nullpunkt setzen …“ einen Zeitpunkt (Vorgabe jetzt); ältere Ereignisse werden nicht mehr angeboten, ohne sie einzeln zu verwerfen. „Nullpunkt zurücknehmen“ holt sie wieder. Beim Einschalten gibt es „Ab jetzt einschalten (Älteres überspringen)“.
+
 ## [0.33.2] – 2026-12-07
 
 ### Neu
