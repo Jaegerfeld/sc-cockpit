@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.4] – 2026-12-08
+
+### Neu
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.18.0): Die Auswahl eines Steckplatzes lässt sich **sortieren** nach jedem Wert der passenden Teile (Vorgabe Hauptwert), nach Güte, Klasse, Preis oder Name; ein Knopf kehrt die Reihenfolge um. Die Wahl gilt je Komponententyp und bleibt gespeichert.
+
 ## [0.33.3] – 2026-12-07
 
 ### Neu
