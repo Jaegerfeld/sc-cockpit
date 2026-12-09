@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.10] – 2026-12-09
+
+### Hinzugefügt
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.22.0): **MISC Starfarer** und **Starfarer Gemini** im Komponenten-Reiter, damit 36 Schiffe. Draufsicht nach eigenem Top-Screenshot, alle Einbauorte aus den Spieldaten; die Gemini mit festem Raketenwerfer an der Nase.
+
 ## [0.33.9] – 2026-12-09
 
 ### Hinzugefügt
