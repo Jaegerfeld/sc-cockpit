@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.9] – 2026-12-09
+
+### Hinzugefügt
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.21.0): **Anvil F7C-M Super Hornet Mk II** und **Vanduul Scythe** im Komponenten-Reiter, damit 34 Schiffe. Draufsicht nach eigenem Top-Screenshot, alle Einbauorte aus den Spieldaten; bei der Scythe sind Waffen und Raketenträger fest verbaut.
+
 ## [0.33.8] – 2026-12-09
 
 ### Hinzugefügt
