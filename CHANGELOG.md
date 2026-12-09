@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.5] – 2026-12-09
+
+### Neu
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.19.0): **vier neue Schiffe** mit eigener Draufsicht, eigenem Bild und markierten Einbauorten: Consolidated Outland Nomad, Crusader Mercury Star Runner, MISC Freelancer und MISC Prospector (mit Bergbaulaser und Modulplatz). Damit 23 Schiffe.
+
 ## [0.33.4] – 2026-12-08
 
 ### Neu
