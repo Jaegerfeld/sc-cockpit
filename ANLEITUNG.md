@@ -66,7 +66,7 @@ Merker mit dem Zusatz „automatisch“ kommen aus der Einkaufsliste eines Schif
 ## Flotte und Komponenten
 
 1. Öffne **Flotte** und klick auf **Schiffe …** (beim ersten Mal **Schiffe wählen**). **Ansehen** öffnet ein Schiff zur Probe, **+ Flotte** nimmt es in deine Flotte.
-2. Klick auf eine Karte, zum Beispiel einen Kühler, und wähl rechts ein anderes Teil. Unten füllt sich die **Einkaufsliste** mit Händler und Preis.
+2. Klick auf eine Karte, zum Beispiel einen Kühler, und wähl rechts ein anderes Teil. Mit **Sortieren nach** ordnest du die Auswahl nach einem Wert (Vorgabe: der Hauptwert), nach Güte, Klasse, Preis oder Name; der Knopf daneben kehrt die Reihenfolge um. Die Wahl gilt je Komponententyp. Unten füllt sich die **Einkaufsliste** mit Händler und Preis.
 3. Klick unter der Einkaufsliste auf **Einkaufsliste als Merker übernehmen**. Rechts erscheint je Teil ein Merker mit Anzahl, Schiff, günstigstem Händler und Preis.
 4. Änderst du die Bestückung danach, passen sich die offenen Merker von selbst an. Abgehakte Merker bleiben, auch wenn du das Teil wieder ausbaust.
 5. **Merker nicht mehr führen** beendet das für dieses Schiff und nimmt dessen offene Merker aus der Liste.
@@ -82,6 +82,14 @@ Merker gibt es nur für Schiffe deiner Flotte. Ein Schiff in der Vorschau fügst
 5. Darunter steht wie gewohnt das Feld **Notizen** für freien Text.
 
 Fracht buchst du wie im Handels-Planer: **+ Fracht einbuchen**, Posten anklicken oder ziehen zum Verschieben. Die Unterreiter **Routen & Waren** und **Auswerter** daneben arbeiten wie die bisherigen Seiten; ihre eigene Anleitung öffnet dort der Knopf mit ihrem Namen, etwa „📖 Anleitung „Routen & Waren““. **Aufs Handy …** packt Schiffe, Fracht und Notizen als QR-Code und Link: mit der Handy-Kamera scannen, das Cockpit öffnet sich dort unter „Fracht“ und übernimmt den Stand (es fragt vorher, wenn dort schon etwas liegt). Denselben Knopf hat der Ruf unter „Pilot“.
+
+## Inventar und Abgleich mit dem Game.log
+
+1. Öffne **Fracht** und dort den Reiter **Inventar**. Gegenstände trägst du von Hand ein oder übernimmst sie aus dem Spiel.
+2. Für die Übernahme muss unter **📡 Datenquellen** der Ordner `StarCitizen` verbunden sein (Schritt ②, siehe „Übersicht“). Klick dann im Inventar auf **Abgleich einschalten**. Unter **📒 Aus dem Log erkannt** erscheinen Käufe, Ein- und Auslagerungen. Du übernimmst sie einzeln oder alle auf einmal, mit **automatisch übernehmen** auch ohne Klick.
+3. **Auswahl ändern** legt fest, was überwacht wird: **Alles**, **Nur Wichtiges** (ohne Essen & Trinken, Medizin, Magazine, Granaten und Hacking-Chips) oder eine eigene Auswahl nach Arten. Mit **Wikelo-Gegenstände immer überwachen** kommen Zutaten von Wikelo-Rezepten auch dann, wenn ihre Art aus ist.
+4. Willst du ältere Zeilen nicht einzeln abhaken, setzt **⏱ Nullpunkt setzen …** einen Zeitpunkt (Vorgabe: jetzt). Was davor liegt, bietet das Inventar nicht mehr an, ohne es zu übernehmen. **Nullpunkt zurücknehmen** holt es zurück. Ist der Abgleich noch aus, schaltet **Ab jetzt einschalten (Älteres überspringen)** ihn gleich mit Nullpunkt „jetzt“ ein.
+5. **🗑 Inventar: alles löschen …** leert das ganze Inventar, im Logbuch leert **🗑 Fracht: alles löschen …** die ganze Fracht. Ein Dialog fragt vorher nach. **↶ Rückgängig** holt alles zurück, solange die Seite offen bleibt. Sichere vorher mit **Export JSON** oder der **Sicherung**.
 
 ## Pilot: Ruf und Sitzungen
 
