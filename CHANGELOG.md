@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.7] – 2026-12-09
+
+### Geändert
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.19.1): Bei der **MISC Freelancer** kommen die Einbauorte der Waffen (Seitenkanonen, Heckturm, vier Flügelracks) jetzt aus den Spieldaten statt aus einer Markierung von Hand.
+
 ## [0.33.6] – 2026-12-09
 
 ### Geändert
