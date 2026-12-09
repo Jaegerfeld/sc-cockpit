@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.6] – 2026-12-09
+
+### Geändert
+
+- Handbuch (DE/EN) nachgezogen: neuer Abschnitt **„Inventar und Abgleich mit dem Game.log“** (Abgleich einschalten, was überwacht wird, Nullpunkt, „alles löschen“ mit Rückgängig) und unter „Flotte und Komponenten“ das **Sortieren** der Auswahl.
+
 ## [0.33.5] – 2026-12-09
 
 ### Neu

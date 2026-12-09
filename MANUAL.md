@@ -66,7 +66,7 @@ Reminders marked "automatic" come from the shopping list of a ship (see "Fleet a
 ## Fleet and components
 
 1. Open **Fleet** and click **Ships …** (the first time **Choose ships**). **View** opens a ship for a try, **+ Fleet** adds it to your fleet.
-2. Click a card, for example a cooler, and pick another part on the right. The **shopping list** at the bottom fills with shop and price.
+2. Click a card, for example a cooler, and pick another part on the right. With **Sort by** you order the choice by a value (default: the main value), by grade, class, price or name; the button next to it reverses the order. The choice applies per component type. The **shopping list** at the bottom fills with shop and price.
 3. Below the shopping list, click **Take the shopping list over as reminders**. On the right one reminder per part appears, with count, ship, cheapest shop and price.
 4. If you change the loadout afterwards, the open reminders follow by themselves. Ticked reminders stay, even if you remove the part again.
 5. **Stop keeping reminders** ends this for the ship and takes its open reminders off the list.
@@ -82,6 +82,14 @@ Reminders are kept for ships of your fleet only. Add a ship in preview with **+ 
 5. Below that is the **Notes** field for free text, as before.
 
 You book cargo as in the trade planner: **+ Book cargo in**, click or drag a post to move it. The sub-tabs **Routes & commodities** and **Screenshot reader** next to it work like the existing pages; their own manual is there under "Manual + How-To". **To the phone …** packs ships, cargo and notes as a QR code and link: scan it with the phone camera, the cockpit opens there under "Cargo" and takes the state over (it asks first if something is already there). The reputation under "Pilot" has the same button.
+
+## Inventory and matching with the Game.log
+
+1. Open **Cargo** and there the **Inventory** tab. You enter items by hand or take them over from the game.
+2. To take them over, the `StarCitizen` folder must be connected under **📡 Data sources** (step ②, see "Overview"). Then click **Turn on** in the inventory. Under **📒 Recognised in the log** purchases, store-ins and store-outs appear. You take them over one by one or all at once, with **take over automatically** even without a click.
+3. **Change selection** sets what is watched: **Everything**, **Important only** (without food & drink, medicine, magazines, grenades and hacking chips) or your own selection by kind. With **Always watch Wikelo items**, ingredients of Wikelo recipes come even when their kind is off.
+4. If you do not want to tick older rows one by one, **⏱ Set zero point …** sets a point in time (default: now). The inventory no longer offers what lies before it, without taking it over. **Take back zero point** brings it back. If the matching is still off, **Turn on from now (skip older)** turns it on with the zero point "now" right away.
+5. **🗑 Inventory: delete all …** empties the whole inventory; in the ledger **🗑 Cargo: delete all …** empties all cargo. A dialog asks first. **↶ Undo** brings everything back while the page stays open. Back up first with **Export JSON** or the **Backup**.
 
 ## Pilot: reputation and sessions
 
