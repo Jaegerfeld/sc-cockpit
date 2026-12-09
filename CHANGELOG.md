@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.11] – 2026-12-09
+
+### Hinzugefügt
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.23.0): **Anvil Asgard** im Komponenten-Reiter, damit 37 Schiffe. Draufsicht nach eigenem Top-Screenshot, Einbauorte aus den Spieldaten.
+
 ## [0.33.10] – 2026-12-09
 
 ### Hinzugefügt
