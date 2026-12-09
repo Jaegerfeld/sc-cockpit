@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.8] – 2026-12-09
+
+### Hinzugefügt
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.20.0): **neun Varianten schon erfasster Schiffe** im Komponenten-Reiter, damit 32 Schiffe: F7C-R und F7C-S Hornet Mk II, F8C Lightning Executive Edition, C8 Pisces, Freelancer MIS und DUR, Vanguard Hoplite, Harbinger und Sentinel. Sie nutzen Draufsicht und Bild ihres Grundschiffs; die Lage ihrer eigenen Steckplätze kommt aus den Spieldaten.
+
 ## [0.33.7] – 2026-12-09
 
 ### Geändert
