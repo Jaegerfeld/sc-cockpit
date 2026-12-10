@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.17] – 2026-12-10
+
+### Behoben
+
+- Pilot → Sitzungen: Käufe und Verkäufe in der Messung tragen jetzt auch für Taranite, Ranta Dung, Quantum Fuel, Organics und sieben weitere Waren den englischen Namen des Spiels statt eines eigenen deutschen (Handels-Planer 1.65.1).
+
 ## [0.33.16] – 2026-12-10
 
 ### Geändert
