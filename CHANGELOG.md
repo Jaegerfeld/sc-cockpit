@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.14] – 2026-12-10
+
+### Hinzugefügt
+
+- Flotte → Meine Schiffe (Schiffskauf-Planer 1.24.0): Leiste **Blades** unter der Draufsicht mit dem Flight Blade jedes Schiffs; bei sieben Schiffen PHB und TSB zur Wahl. Oben die technischen Daten des Schiffs (Maße, Masse, Fracht, Türen, Tempo, Beschleunigung, Drehraten; Tempo und Drehraten folgen dem Blade), die Beschreibung als Hovertext über dem Namen.
+
 ## [0.33.12] – 2026-12-10
 
 ### Hinzugefügt
