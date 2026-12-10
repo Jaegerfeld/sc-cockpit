@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.12] – 2026-12-10
+
+### Hinzugefügt
+
+- Werkstatt → Wikelo (Wikelo-Planer 1.11.0): Knopf **⇄ Mit Lager abgleichen** übernimmt die Lagermengen aus Fracht → Inventar in den Wikelo-Bestand, mit Rückgängig; der Schalter „Inventar einbeziehen“ entfällt, damit nichts doppelt zählt.
+
 ## [0.33.11] – 2026-12-09
 
 ### Hinzugefügt
