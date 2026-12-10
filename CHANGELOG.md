@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.16] – 2026-12-10
+
+### Geändert
+
+- Eigennamen immer im englischen Original (Handels-Planer 1.65.0, Bauplan-Planer 1.14.1): Pilot → Ruf zeigt Ränge und Rangleitern englisch (z. B. „Jr. Contractor“, „Standing“), Fracht → Inventar die Gegenstände mit englischem Namen (Suche findet weiter auch den deutschen), Werkstatt → Baupläne den Mindestrang englisch.
+
 ## [0.33.15] – 2026-12-10
 
 ### Hinzugefügt
