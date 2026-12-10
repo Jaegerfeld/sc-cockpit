@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.33.15] – 2026-12-10
+
+### Hinzugefügt
+
+- Fracht → Inventar (Handels-Planer 1.64.0): **suchen, sortieren, filtern** – Spaltenköpfe sortieren nach Gegenstand/Ort, Qualität, Stück (gemerkt), Filter „Qualität ab …“, und die Ansicht eines einzelnen Lagers hat jetzt Suche, Gruppen- und Qualitätsfilter.
+
 ## [0.33.14] – 2026-12-10
 
 ### Hinzugefügt
