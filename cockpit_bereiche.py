@@ -202,7 +202,8 @@ function flotte(){const fleet=window.SCFleet?SCFleet.read().ships:[], led=read('
     // Where the ship stands, as the cargo ledger knows it (scha_ledger_v1.at).
     const at=led&&led.at&&led.at[f.id]&&typeof led.at[f.id].l==='string'?led.at[f.id].l:null, pl=at?at.slice(2).split('|').pop():'';
     const bits=[at?'📍 '+C.jump('loc',at,pl):'',fit?(buy?T(`🛒 ${buy} ${buy===1?'Teil':'Teile'} zu kaufen`,`🛒 ${buy} ${buy===1?'part':'parts'} to buy`):T(`${fit} ${fit===1?'Teil':'Teile'} getauscht, alles vorhanden`,`${fit} ${fit===1?'part':'parts'} swapped, all owned`)):'',scu?`${nf(scu)} SCU ${T('an Bord','aboard')}`:'',mk?`☑ ${mk} ${T('Merker',mk===1?'reminder':'reminders')}`:''].filter(Boolean);
-    return `<li><b>${C.jump('ship',f.id,f.name||f.model)}</b>${f.name?`<small>${esc(f.model)}</small>`:''}<span>${bits.length?bits.join(' · '):T('Standard, leer','stock, empty')}</span></li>`;}).join('');
+    const ref={kind:'Schiff',id:f.id,model:f.model,name:f.name}, own=SCBilder.url(ref);
+    return `<li class="ck-fli"><button type="button" class="ck-fpic" ${SCBilder.attr(ref)} aria-label="${esc(T('Bild zuordnen:','Assign picture:')+' '+(f.name||f.model))}">${own?`<img src="${own}" alt="">`:'🖼'}</button><b>${C.jump('ship',f.id,f.name||f.model)}</b>${f.name?`<small>${esc(f.model)}</small>`:''}<span>${bits.length?bits.join(' · '):T('Standard, leer','stock, empty')}</span></li>`;}).join('');
   return `<ul class="ck-plist">${rows}</ul>${fleet.length>6?`<p class="ck-pmore">${T(`und ${fleet.length-6} weitere`,`and ${fleet.length-6} more`)}</p>`:''}`;}
 
 // Cargo: totals and the places holding the most.
@@ -515,10 +516,14 @@ function schiff(){const b=bord(), lc=liveFresh()?lg(LM.ship):null; LIVE.shipShow
     rows.push(`<li><b>${T('Bestückung','Loadout')}</b><span>${Object.keys(ff).length?(buy?T(`${buy} ${buy===1?'Teil':'Teile'} zu kaufen`,`${buy} ${buy===1?'part':'parts'} to buy`):T('alles vorhanden','all in place')):T('Standard','stock')}</span></li>`);
     if(mk) rows.push(`<li><b>${T('Offene Merker','Open reminders')}</b><span>${nf(mk)}</span></li>`);}
   else rows.push(`<li><b>${T('Nicht in deiner Flotte','Not in your fleet')}</b><span><a class="ck-jump" href="#/flotte">${T('Flotte','Fleet')}</a></span></li>`);
-  const pic=sil?`<svg class="ck-bsil" viewBox="${esc(sil.vb)}" role="img" aria-label="${esc(T('Draufsicht','Top view')+' '+sil.n)}"><path d="${esc(sil.o)}"/></svg>`
-    :`<div class="ck-bsil ck-bnosil" aria-hidden="true">🚀</div>`;
+  // Own picture of the ship (SCBilder), else the top view; a click on it assigns another one.
+  const ref={kind:'Schiff',id:f?f.id:'',model,name:f&&f.name||''}, own=SCBilder.url(ref);
+  const art=own?`<img class="ck-bsil ck-bown" src="${own}" alt="${esc(f&&f.name?f.name:model)}">`
+    :sil?`<svg class="ck-bsil" viewBox="${esc(sil.vb)}" role="img" aria-label="${esc(T('Draufsicht','Top view')+' '+sil.n)}"><path d="${esc(sil.o)}"/></svg>`
+    :`<span class="ck-bsil ck-bnosil" aria-hidden="true">🚀</span>`;
+  const pic=`<button type="button" class="scp-btn" ${SCBilder.attr(ref)}>${art}<span class="scp-tag">🖼 ${own?T('Bild ändern','Change picture'):T('Eigenes Bild','Own picture')}</span></button>`;
   return {title:'🚀 '+(f&&f.name?f.name:model),
-    body:`${f&&f.name?`<p class="ck-pmore">${esc(f.model)}</p>`:''}<div class="ck-bship">${pic}<ul class="ck-plist">${rows.join('')}</ul></div>
+    body:`${f&&f.name?`<p class="ck-pmore">${esc(f.model)}</p>`:''}<div class="ck-bship${own?' own':''}">${pic}<ul class="ck-plist">${rows.join('')}</ul></div>
       <div id="ck-live-ship">${liveShip()}</div>
       <p class="ck-pmore">${sh.live?T('Schiff, in dem du gerade sitzt (Telemetrie).','The ship you are sitting in (telemetry).'):T('Letztes Schiff im Game.log. Mit Live-Daten zeigt hier das Schiff, in dem du gerade sitzt, mit Treibstoff, Waffen und Täuschkörpern.','Last ship in the game log. With live data this shows the ship you sit in, with fuel, weapons and decoys.')}</p>
       <a class="ck-plink" href="#/flotte">${T('Zur Flotte','To the fleet')} <span aria-hidden="true">→</span></a>`};}
@@ -621,8 +626,8 @@ const EXTERN=[
     d:['Schiffe bestücken, Schaden und Schutz berechnen','Fit ships, calculate damage and defence']},
   {k:'verseguide',n:['VerseGuide','VerseGuide'],u:'https://ptu.verseguide.com/',h:'ptu.verseguide.com',
     d:['Orte in Stanton, Pyro und Nyx (PTU-Fassung)','Places in Stanton, Pyro and Nyx (PTU version)']}];
-const extern=()=>`<ul class="ck-ext">${EXTERN.map(x=>{const pic=(UE.ext||{})[x.k];
-  return `<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"${pic?` style="background-image:url(${pic})"`:''}><span class="ck-extt"><span class="ck-extn"><b>${esc(T(...x.n))} <span aria-hidden="true">↗</span></b><small>${esc(x.h)}</small></span><small>${esc(T(...x.d))}<span class="ck-sr"> ${T('(öffnet in neuem Tab)','(opens in a new tab)')}</span></small></span></a></li>`;}).join('')}</ul>`;
+const extern=()=>`<ul class="ck-ext">${EXTERN.map(x=>{const ref={kind:'Kachel',id:x.k,model:x.n[0],name:T(...x.n)}, pic=SCBilder.url(ref)||(UE.ext||{})[x.k];
+  return `<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"${pic?` style="background-image:url(${pic})"`:''}><span class="ck-extt"><span class="ck-extn"><b>${esc(T(...x.n))} <span aria-hidden="true">↗</span></b><small>${esc(x.h)}</small></span><small>${esc(T(...x.d))}<span class="ck-sr"> ${T('(öffnet in neuem Tab)','(opens in a new tab)')}</span></small></span></a><button type="button" class="ck-extpic" ${SCBilder.attr(ref)} aria-label="${esc(T('Bild ändern:','Change picture:')+' '+T(...x.n))}" title="${T('Bild ändern','Change picture')}">🖼</button></li>`;}).join('')}</ul>`;
 function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_v1')||'null'); if(b) delete b.at; BORDSIG=JSON.stringify(b);}catch(e){}
   const first=!SCData.items().length&&!(window.SCFleet&&SCFleet.read().ships.length)&&!read('scha_ledger_v1')&&!bord();
   const sh=schiff(), open=SCData.open().length;
@@ -674,6 +679,7 @@ const again=()=>{if(!(EL&&EL.isConnected&&EL.querySelector('.ck-bord'))) return;
   let sig=''; try{const b=JSON.parse(localStorage.getItem('sc_bord_v1')||'null'); if(b) delete b.at; sig=JSON.stringify(b);}catch(e){}
   if(sig===BORDSIG) return liveDraw(); BORDSIG=sig; render(EL);};
 document.addEventListener('sc:bord',again);
+document.addEventListener('sc:bilder',()=>{if(EL&&EL.isConnected&&EL.querySelector('.ck-bord')) render(EL);});
 // The browser offers or withdraws its install prompt, or the app was installed: redraw the sources parts.
 document.addEventListener('ck:install',()=>{if(EL&&EL.isConnected&&EL.querySelector('.ck-bord')) liveDraw();});
 window.addEventListener('storage',e=>{if(e.key==='sc_bord_v1'||e.key===VIEW) again();});

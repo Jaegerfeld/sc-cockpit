@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.37.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Eigene Bilder.** Ein Klick auf ein Schiffsbild in der Übersicht oder der Flotte ordnet ein eigenes Bild zu: wählen, hineinziehen oder mit Strg+V einfügen. Das geht auch für die Kacheln der externen Tools (Knopf 🖼).
+- **Bilderordner.** Das Cockpit legt die Bilder als Dateien in einem Ordner deiner Wahl ab und lädt sie daraus auch in der Offline-Kopie oder einem anderen Browser. Der Ordner lässt sich jederzeit wechseln (Chrome und Edge). In der Flotte braucht es den Schiffskauf-Planer 1.29.0.
+
 ## [0.36.0] – 2026-12-15
 
 ### Hinzugefügt
