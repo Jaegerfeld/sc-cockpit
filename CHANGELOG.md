@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.38.2] – 2026-12-15
+
+### Geändert
+
+- **Externe Tools: VerseGuide.** Die Kachel öffnet jetzt die normale Seite verseguide.com statt der PTU-Fassung.
+
 ## [0.38.1] – 2026-12-15
 
 ### Behoben

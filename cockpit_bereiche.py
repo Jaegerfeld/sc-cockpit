@@ -625,8 +625,8 @@ const EXTERN=[
     d:['Ausstiegspunkte aus dem Quantum-Flug zu den Asteroidenbändern','Quantum drop-out points for the asteroid bands']},
   {k:'erkul',n:['Erkul','Erkul'],u:'https://www.erkul.games/',h:'erkul.games',
     d:['Schiffe bestücken, Schaden und Schutz berechnen','Fit ships, calculate damage and defence']},
-  {k:'verseguide',n:['VerseGuide','VerseGuide'],u:'https://ptu.verseguide.com/',h:'ptu.verseguide.com',
-    d:['Orte in Stanton, Pyro und Nyx (PTU-Fassung)','Places in Stanton, Pyro and Nyx (PTU version)']}];
+  {k:'verseguide',n:['VerseGuide','VerseGuide'],u:'https://verseguide.com/',h:'verseguide.com',
+    d:['Orte in Stanton, Pyro und Nyx','Places in Stanton, Pyro and Nyx']}];
 const extern=()=>`<ul class="ck-ext">${EXTERN.map(x=>{const ref={kind:'Kachel',id:x.k,model:x.n[0],name:T(...x.n)}, pic=SCBilder.url(ref)||(UE.ext||{})[x.k];
   return `<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"${pic?` style="background-image:url(${pic})"`:''}><span class="ck-extt"><span class="ck-extn"><b>${esc(T(...x.n))} <span aria-hidden="true">↗</span></b><small>${esc(x.h)}</small></span><small>${esc(T(...x.d))}<span class="ck-sr"> ${T('(öffnet in neuem Tab)','(opens in a new tab)')}</span></small></span></a><button type="button" class="ck-extpic" ${SCBilder.attr(ref)} aria-label="${esc(T('Bild ändern:','Change picture:')+' '+T(...x.n))}" title="${T('Bild ändern','Change picture')}">🖼</button></li>`;}).join('')}</ul>`;
 // Frequently asked questions: the "###" headings of that section in the built-in manual (one source, both languages).

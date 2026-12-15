@@ -27,7 +27,7 @@ Deine eigenen Daten (Game.log, Kontostand-Rekorder, Logbuch) liest die Seite nur
 | [Star Citizen Wiki](https://starcitizen.tools) (`media.starcitizen.tools`) | Kachelbilder der Werkstatt (rund 1.000 Dateien) |
 | [Star-Citizen-Wiki (deutsch)](https://star-citizen.wiki) (`cdn.star-citizen.wiki`) | 78 Kachelbilder der Werkstatt |
 | Eigene Aufnahmen | Kachelbilder, Draufsichten |
-| [scminer.rocks](https://scminer.rocks), [erkul.games](https://www.erkul.games/), [ptu.verseguide.com](https://ptu.verseguide.com/) | Ausschnitte der Startseiten als Kachelbild der Links unter „Externe Tools“ (aufgenommen 15.12.2026, `bilder/extern/`); Gestaltung und Logos gehören den Betreibern, Nutzungsbedingungen nicht geprüft |
+| [scminer.rocks](https://scminer.rocks), [erkul.games](https://www.erkul.games/), [verseguide.com](https://verseguide.com/) | Ausschnitte der Startseiten als Kachelbild der Links unter „Externe Tools“ (aufgenommen 15.12.2026, VerseGuide von der gleich gestalteten PTU-Fassung, `bilder/extern/`); Gestaltung und Logos gehören den Betreibern, Nutzungsbedingungen nicht geprüft |
 
 **Bilder und Spielinhalte © CIG, Herkunft: Star Citizen Wiki.** Die Bilder zeigen Gegenstände aus dem Spiel (Screenshots und Freisteller davon) und werden beim Ansehen vom Wiki geladen (verlinkt, nicht kopiert).
 
