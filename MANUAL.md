@@ -19,7 +19,7 @@ All data stays in your browser. There is no account and no server.
 
 ## Overview
 
-The overview is a board like the mobiGlas start page:
+The overview is a board like the mobiGlas start page. At the top right, **Project on GitHub** leads to the cockpit's source code and versions.
 
 - **At the top** are balance, profit today, profit this session and shard. They need the balance recording (Pilot → Sessions → balance recorder).
 - **Balance changes** show the latest entries with their reason, such as “Buy 40 SCU Taranite · Samson”. Switched to **Trips** they show buy → sale per commodity with the profit. Trips work without the balance too, because they come from the log.

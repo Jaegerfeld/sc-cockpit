@@ -611,10 +611,12 @@ function guides(){const g=UE.guides||[], led=read('scha_ledger_v1')||{}, bd=bord
 // The board ("Bordanzeige", since 0.23.0): balance strip, then three columns like the in-game mobiGlas start page;
 // fleet, items, map, workshop and guides in a fold below.
 let EL=null, MORE=false;
+// The project on GitHub (source code, issues, releases), next to the help button.
+const gitLink=()=>`<a class="btn ck-git" href="https://github.com/Jaegerfeld/sc-cockpit" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>${T('Projekt auf GitHub','Project on GitHub')}<span class="ck-sr"> ${T('(öffnet neuen Tab)','(opens a new tab)')}</span></a>`;
 function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_v1')||'null'); if(b) delete b.at; BORDSIG=JSON.stringify(b);}catch(e){}
   const first=!SCData.items().length&&!(window.SCFleet&&SCFleet.read().ships.length)&&!read('scha_ledger_v1')&&!bord();
   const sh=schiff(), open=SCData.open().length;
-  el.innerHTML=`${Cockpit.head(['Übersicht','Overview'],['Dein Stand auf einen Blick: Konto, Schiff, Fracht, Ruf und was zu erledigen ist.','Your state at a glance: balance, ship, cargo, reputation and what there is to do.'],['Übersicht','Overview'])}
+  el.innerHTML=`${Cockpit.head(['Übersicht','Overview'],['Dein Stand auf einen Blick: Konto, Schiff, Fracht, Ruf und was zu erledigen ist.','Your state at a glance: balance, ship, cargo, reputation and what there is to do.'],['Übersicht','Overview'],gitLink())}
     ${first?`<p class="ck-note">${T('Hier steht noch nichts von dir. Wähl unter „Flotte“ deine Schiffe, lies unter „Pilot → Sitzungen“ deine Spiel-Logs oder leg rechts einen ersten Merker an.','Nothing of yours is here yet. Pick your ships under “Fleet”, read your game logs under “Pilot → Sessions” or add a first reminder on the right.')}</p>`:''}
     <div class="ck-bord">
       ${strip()}

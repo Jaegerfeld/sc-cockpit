@@ -19,7 +19,7 @@ Alle Daten liegen in deinem Browser. Es gibt kein Konto und keinen Server.
 
 ## Übersicht
 
-Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas:
+Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas. Oben rechts führt **Projekt auf GitHub** zum Quelltext und zu den Versionen des Cockpits.
 
 - **Oben** stehen Kontostand, Gewinn heute, Gewinn der Sitzung und Shard. Dafür braucht es die Kontostand-Aufzeichnung (Pilot → Sitzungen → Kontostand-Rekorder).
 - **Kontobewegungen** zeigen die letzten Buchungen mit Grund, etwa „Kauf 40 SCU Taranite · Samson“. Umgeschaltet auf **Fahrten** zeigen sie je Ware Kauf → Verkauf mit Gewinn. Fahrten gehen auch ohne Kontostand, weil sie aus dem Log kommen.
