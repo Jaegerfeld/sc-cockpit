@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.38.1] – 2026-12-15
+
+### Behoben
+
+- **Nomad auf der Übersicht.** Die Nomad und die Nomad Teach's Special zeigen jetzt ihre Draufsicht statt der Rakete.
+
 ## [0.38.0] – 2026-12-15
 
 ### Hinzugefügt
