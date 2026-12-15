@@ -136,7 +136,7 @@ CSS = r"""
 .ck-main h1:focus{outline:none}
 .ck-lede{color:var(--muted);max-width:75ch;margin:0 0 18px;font-size:15.5px}
 #ck-main input[type=checkbox],#ck-main input[type=radio]{width:20px;height:20px}
-@media (max-width:719px){#fhManTabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin} #fhManTabs [role=tab]{flex:none;white-space:nowrap}}
+@media (max-width:719px){#fhManTabs{flex:none;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin} #fhManTabs [role=tab]{flex:none;white-space:nowrap}}
 .ck-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;justify-content:space-between}
 .ck-headt{flex:1 1 320px;min-width:0} .ck-head .ck-help,.ck-head .ck-git{flex:none;min-height:40px;margin:4px 0 14px;white-space:nowrap}
 .ck-heada{flex:none;display:flex;flex-wrap:wrap;gap:0 8px;max-width:100%} .ck-head .ck-git{display:inline-flex;align-items:center;gap:8px;text-decoration:none} .ck-git svg{width:20px;height:20px;fill:currentColor;flex:none}
@@ -281,7 +281,11 @@ body.ck-norail #ck-railbody{display:none}
 @media (pointer:coarse){.ck-quiet{min-height:44px}}
 .ck-bmore>summary{cursor:pointer;font-family:var(--disp);font-weight:700;letter-spacing:.06em;color:var(--muted);min-height:40px;display:flex;align-items:center;gap:6px}
 .ck-bmore[open]>summary{margin-bottom:10px}
-.ck-pext{margin-top:14px}
+.ck-pext,.ck-pfaq{margin-top:14px}
+.ck-faq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px 12px}
+.ck-faq .ck-help{display:flex;align-items:center;gap:10px;width:100%;height:100%;min-height:48px;padding:8px 12px;margin:0;text-align:left;white-space:normal;line-height:1.3;font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.ck-faq .ck-help::after{content:"→";margin-left:auto;color:var(--accent)} .ck-faq .ck-help:hover{border-color:var(--accent)} .ck-faq .ck-help:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ck-head .ck-faqbtn{border-color:var(--accent)} #fhManBody .ck-qhit{border-left:4px solid var(--accent);padding-left:10px;outline:none}
 .ck-ext{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .ck-ext a{display:flex;align-items:flex-end;height:190px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1016 top center/100% auto no-repeat;color:#fff;text-decoration:none}
 .ck-ext li{position:relative}
@@ -459,7 +463,10 @@ function head(title,lede,help,extra=''){
   return `<div class="ck-head"><div class="ck-headt"><h1>${biS(title)}</h1><p class="ck-lede">${biS(lede)}</p></div>
     <div class="ck-heada">${extra}<button type="button" class="btn ck-help" data-help="${esc(help[0])}|${esc(help[1])}" aria-haspopup="dialog">❓ <span class="de">So geht’s</span><span class="en">How it works</span></button></div></div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest('.ck-help'); if(!b) return; const [de,en]=b.dataset.help.split('|'), man=$('fhMan'); if(!man) return;
-  man.click(); setTimeout(()=>{const t=[...document.querySelectorAll('#fhManTabs [role="tab"]')].find(x=>{const s=x.textContent.trim(); return s===de||s===en;}); if(t) t.click();},0);});
+  man.click(); setTimeout(()=>{const t=[...document.querySelectorAll('#fhManTabs [role="tab"]')].find(x=>{const s=x.textContent.trim(); return s===de||s===en;}); if(!t) return; t.click(); t.scrollIntoView({block:'nearest',inline:'nearest'});
+    // data-q = number of a question (### heading) in that section: show it at the top, marked, and move the focus there.
+    const box=$('fhManBody'), h=b.dataset.q!=null&&box?box.querySelectorAll('h4')[+b.dataset.q]:null; if(!h) return;
+    h.classList.add('ck-qhit'); h.tabIndex=-1; h.focus({preventScroll:true}); box.scrollTop+=h.getBoundingClientRect().top-box.getBoundingClientRect().top-8;},0);});
 // Page of an area that has not moved in yet: what is known from the shared data, and the tools that do the job today.
 // cfg = {title, lede, facts:[html], tools:[{ico, name, what, url}], note} with texts as [de, en].
 function placeholder(el,cfg){

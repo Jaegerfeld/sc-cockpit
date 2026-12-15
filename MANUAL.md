@@ -17,6 +17,93 @@ The cockpit brings the Star Citizen tools together in one app. It is under const
 
 All data stays in your browser. There is no account and no server.
 
+## Frequently asked questions
+
+### Why is my ship missing in the component planner?
+
+The planner knows only some of the ships so far. Each one needs its own drawing and the mount positions from the game data, so they are added bit by bit. **Fleet → ⚙ Ships …** shows which ones are there.
+
+If your ship has a cargo hold, you can still add it to your fleet: under **Cargo**, click **+ Add ship** on the left. Cargo, inventory, reminders and a picture of your own then work without the planner. Ships without a cargo hold that the planner does not know cannot be added yet.
+
+### Why does the overview show only an outline or a rocket instead of my ship?
+
+By default the overview shows no photo but the top view from the component planner. If it finds no matching one, there is a rocket 🚀 in its place.
+
+A picture of your own replaces both: click the outline or the rocket. The next question shows how to go on.
+
+### How do I assign my own pictures to my ships?
+
+1. Click the picture of the ship in the **Overview** or the **Fleet**. You also find all ships of your fleet under **Fleet → ⚙ Ships …**; click the small picture in the row there.
+2. Click **Choose picture …**, drop a picture or paste a screenshot with **Ctrl+V**.
+3. The first time, click **📁 Choose picture folder …** and take a folder on your computer. The cockpit keeps the pictures there and loads them again later.
+
+Without a folder the pictures are in this browser only. The folder works in Chrome and Edge. “Your own pictures” tells you more.
+
+### Why are items not recognised that I stored with the freight elevator?
+
+When you store items with the freight elevator, the game writes only a count to the log, not what you stored. So the cockpit cannot recognise the items. This is how they still get into the inventory:
+
+- **Small items:** move them from your backpack into the station storage at a storage terminal.
+- **Larger parts:** put them into an SCU container and drag them from there into the station storage one by one.
+- **Parts that fit into no container** (for example VariPuck S3): enter them by hand under **Cargo → Inventory**.
+
+If you take items out with the freight elevator, the cockpit notices. It knows their names once you pick them up from the elevator.
+
+### Why are items not recognised that I stored by container?
+
+It depends on how they get from the container into the storage:
+
+- **Dragged one by one:** the cockpit recognises them.
+- **All at once with the game's “take all”:** as far as we have seen, the cockpit does not recognise them.
+- **Container only stored:** the game does not report that either. Open the container once at the storage terminal. The cockpit then offers you what you put in before for this storage.
+
+Are items missing that you dragged one by one? Then check under **Cargo → Inventory**:
+
+1. Is the matching turned on, and is the `StarCitizen` folder connected under **📡 Data sources**?
+2. Is the kind of item selected? **Important only**, for example, leaves out food, medicine and magazines. Change that with **Change selection**.
+3. Is the move older than your **zero point**? Then the cockpit no longer offers it.
+
+### Why does “Sessions” show only the server's address and ID, but no shard name?
+
+The game does not write the name you see when joining (for example “brave_intergalactic”) to the log. The log holds only the server's address and an ID such as `pub_euw1b_13165946_090`.
+
+The names therefore come from a table that we put together from screenshots. If your shard is missing there, you see only the ID. It contains the game's build number: after a patch the old entries no longer match, and the table starts over.
+
+### Why is my reputation with a faction not exact?
+
+The reputation is an estimate. The log says which contract you completed, but not how much reputation it gave. The cockpit takes the amount from the game data. Differences come, for example, from:
+
+- **Shared contracts:** how much reputation you get is not always the same. The cockpit works with a range.
+- **Missing logs:** only what is in the logs read counts. Contracts you flew on another PC are missing.
+- **Two ladders:** some organisations have two bars below each other in the mobiGlas. You align each one on its own.
+
+To put it right: under **Pilot → Reputation**, take rank and bar from the mobiGlas again, by hand or with **Align from screenshots …**. From the second alignment on, the cockpit can learn how much reputation a contract really gives there.
+
+### I play with the same account on several PCs. What do I need to know?
+
+The cockpit has no account and does not sync between PCs by itself. Every PC has its own cockpit data and its own game logs.
+
+- **Take everything along:** on the first PC click **Backup …** and **Save backup**, on the second **Load backup …**. That replaces the state on the second PC; nothing is merged. So always continue with the newest state.
+- **Cargo and inventory only:** under **Cargo**, use **Storage …** to put a file into a folder both PCs can see, for example in OneDrive. On the second PC choose **Open existing file …**. This works in Chrome and Edge. Do not have the cockpit open on both PCs at the same time.
+- **Matching with the log:** each PC recognises only what you played on it. Take over purchases and moves there before you switch.
+- **Reputation:** align it with the mobiGlas again after switching. Contracts from the other PC are not in the logs.
+- **Set up on each PC:** the `StarCitizen` folder under **📡 Data sources** and the balance recorder.
+- **Your own pictures:** they are not in the backup. Keep the picture folder where both PCs can see it, or copy it.
+
+### Do I need an internet connection, and what for?
+
+With the **offline package** (at the bottom of the sidebar) the cockpit starts without internet. Fleet, cargo, inventory, reminders, reputation and logs then work without a connection.
+
+You need internet for:
+
+- the **online version** and new versions,
+- **current prices:** the online version is rebuilt every day, the offline package stays as it was when you downloaded it,
+- the **guides**, the **external tools** and some pictures in the **Workshop**,
+- the **text recognition** for screenshots and the **QR code** for the phone; the cockpit loads both on first use,
+- the **fonts**. Without a connection the cockpit uses a font of your system.
+
+Your logs, fleet, cargo and pictures stay on your computer. The cockpit does not send them.
+
 ## Overview
 
 The overview is a board like the mobiGlas start page. At the top right, **Project on GitHub** leads to the cockpit's source code and versions.
@@ -26,6 +113,7 @@ The overview is a board like the mobiGlas start page. At the top right, **Projec
 - **Ship** is the ship last used according to the game log, with its top view (if the component planner knows it), place and cargo per the ledger.
 - **Session & trip** gives place, shard, duration, end, ships lost and the profit of the last trip.
 - Everything about the session appears once you read your logs under **Pilot → Sessions**, or in the trade planner in the same browser.
+- **Frequently asked questions** opens the answer with one click; the button at the top right opens them all.
 - **External tools** leads to helpful sites by others: Aaron Halo calculator (scminer.rocks), Erkul and VerseGuide. They open in a new tab and are not part of the cockpit.
 - **More** opens fleet, items, map and workshop.
 - **📡 Data sources** (in the strip at the top) walks you through everything the overview needs from the game in three steps:

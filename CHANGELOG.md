@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.38.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Häufige Fragen.** Neun Antworten zu Schiffen und Bildern, Inventar, Shard-Namen, Ruf, mehreren PCs und Internet, deutsch und englisch. Die Übersicht zeigt die Fragen in einem eigenen Feld und oben als Knopf; ein Klick öffnet die Antwort in der Anleitung. Das geht auch offline.
+
+### Behoben
+
+- **Anleitung auf dem Handy.** Bei langen Abschnitten war die Reiterzeile zusammengedrückt, jetzt behält sie ihre Höhe.
+
 ## [0.37.0] – 2026-12-15
 
 ### Hinzugefügt
