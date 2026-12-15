@@ -26,6 +26,7 @@ The overview is a board like the mobiGlas start page. At the top right, **Projec
 - **Ship** is the ship last used according to the game log, with its top view (if the component planner knows it), place and cargo per the ledger.
 - **Session & trip** gives place, shard, duration, end, ships lost and the profit of the last trip.
 - Everything about the session appears once you read your logs under **Pilot → Sessions**, or in the trade planner in the same browser.
+- **External tools** leads to helpful sites by others: Aaron Halo calculator (scminer.rocks), Erkul and VerseGuide. They open in a new tab and are not part of the cockpit.
 - **More** opens fleet, items, map and workshop.
 - **📡 Data sources** (in the strip at the top) walks you through everything the overview needs from the game in three steps:
   - **① Balance recorder (Windows):** download button and the four steps: unzip, `Telemetrie_einrichten.bat`, restart the RSI Launcher from its notification area icon, start `Kontostand_aufzeichnen.bat` (answer **j** at the first start to turn on the autostart). While no data arrive from the recorder, the strip shows **⬇ Set up the recorder …**. After that the step shrinks to “✓ The recorder delivers data”.

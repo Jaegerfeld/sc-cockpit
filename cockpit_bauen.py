@@ -48,6 +48,7 @@
 """Build the SC Cockpit: start page plus one lazily loaded script per area."""
 from __future__ import annotations
 
+import base64
 import functools
 import hashlib
 import importlib
@@ -298,6 +299,8 @@ def overview_data(use_cache: bool) -> dict:
     - ``wk``: active Wikelo trades ``[reward, mission, [[ingredient, amount]]]`` (Wikelo-Planer).
     - ``guides``: the place-to-guide table above.
     - ``sil``: own top views of the component planner's ships ``[{n, vb, o}]`` (short name, viewBox, outline).
+    - ``ext``: pictures of the external tools ``{name: data URI}`` (``bilder/extern/<name>.jpg``, own screenshots of
+      their start pages); built in, so that the board loads nothing from those sites.
 
     Args:
         use_cache: Read the local caches and clones instead of the network.
@@ -306,7 +309,9 @@ def overview_data(use_cache: bool) -> dict:
         The data as a dict for the overview script.
     """
     out: dict = {"prices": None, "route": None, "bp": None, "wk": None, "sil": None,
-                 "guides": [{"k": k, "f": f, "n": n} for k, f, n in GUIDE_PLACES]}
+                 "guides": [{"k": k, "f": f, "n": n} for k, f, n in GUIDE_PLACES],
+                 "ext": {p.stem: "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+                         for p in sorted((HERE / "bilder" / "extern").glob("*.jpg"))}}
     try:
         out["prices"] = {str(w["id"]): w["ps"] for w in logbuch_data(use_cache)["wares"] if w.get("ps")}
     except (OSError, ValueError, KeyError, ImportError) as e:

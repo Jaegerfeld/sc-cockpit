@@ -613,6 +613,16 @@ function guides(){const g=UE.guides||[], led=read('scha_ledger_v1')||{}, bd=bord
 let EL=null, MORE=false;
 // The project on GitHub (source code, issues, releases), next to the help button.
 const gitLink=()=>`<a class="btn ck-git" href="https://github.com/Jaegerfeld/sc-cockpit" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>${T('Projekt auf GitHub','Project on GitHub')}<span class="ck-sr"> ${T('(öffnet neuen Tab)','(opens a new tab)')}</span></a>`;
+// Tools of other people: name, address, purpose and the key of the picture in UE.ext. The order is the order shown.
+const EXTERN=[
+  {k:'aaron-halo',n:['Aaron-Halo-Rechner','Aaron Halo calculator'],u:'https://scminer.rocks/calculators/aaron-halo',h:'scminer.rocks',
+    d:['Ausstiegspunkte aus dem Quantum-Flug zu den Asteroidenbändern','Quantum drop-out points for the asteroid bands']},
+  {k:'erkul',n:['Erkul','Erkul'],u:'https://www.erkul.games/',h:'erkul.games',
+    d:['Schiffe bestücken, Schaden und Schutz berechnen','Fit ships, calculate damage and defence']},
+  {k:'verseguide',n:['VerseGuide','VerseGuide'],u:'https://ptu.verseguide.com/',h:'ptu.verseguide.com',
+    d:['Orte in Stanton, Pyro und Nyx (PTU-Fassung)','Places in Stanton, Pyro and Nyx (PTU version)']}];
+const extern=()=>`<ul class="ck-ext">${EXTERN.map(x=>{const pic=(UE.ext||{})[x.k];
+  return `<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"${pic?` style="background-image:url(${pic})"`:''}><span class="ck-extt"><span class="ck-extn"><b>${esc(T(...x.n))} <span aria-hidden="true">↗</span></b><small>${esc(x.h)}</small></span><small>${esc(T(...x.d))}<span class="ck-sr"> ${T('(öffnet in neuem Tab)','(opens in a new tab)')}</span></small></span></a></li>`;}).join('')}</ul>`;
 function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_v1')||'null'); if(b) delete b.at; BORDSIG=JSON.stringify(b);}catch(e){}
   const first=!SCData.items().length&&!(window.SCFleet&&SCFleet.read().ships.length)&&!read('scha_ledger_v1')&&!bord();
   const sh=schiff(), open=SCData.open().length;
@@ -636,6 +646,7 @@ function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_
           ${panel('',T('Guide zum Ort','Guide to the place'),guides(),'guides',T('Alle Guides','All guides'))}
         </div>
       </div>
+      ${panel('ck-pext',T('Externe Tools','External tools'),extern())}
       <details class="ck-bmore"${MORE?' open':''}><summary>${T('Mehr: Flotte, Inventar, Karte, Werkstatt','More: fleet, inventory, map, workshop')}</summary>
         <div class="ck-board">
           ${panel('',T('Flotte','Fleet'),flotte(),'flotte',T('Zur Flotte','To the fleet'))}
