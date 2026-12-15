@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.41.2] – 2026-12-16
+
+### Geändert
+
+- **Rekorder einrichten: Hinweis zu Python.** Das Feld „Datenquellen“ sagt jetzt, dass nur der Rekorder Python braucht und nicht das Cockpit, und verlinkt den Download.
+
 ## [0.41.1] – 2026-12-15
 
 ### Behoben
