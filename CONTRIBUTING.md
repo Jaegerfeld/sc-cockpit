@@ -69,7 +69,8 @@ Same standard as situation-report.
   (shown next to the page title). Bump: patch = fixes/wording, minor = features, major = breaking.
 - Keep a **[CHANGELOG.md](CHANGELOG.md)** in the *Keep a Changelog* format; one entry per
   release. It is baked into the page and shown in the "What's new?" dialog, so update it
-  **before** the final build.
+  **before** the final build. The cockpit keeps an English twin, **[CHANGELOG.en.md](CHANGELOG.en.md)**:
+  every release goes into both files; the build stops if they list different releases.
 
 ## Branches & deploy
 

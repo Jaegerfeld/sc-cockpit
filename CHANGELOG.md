@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.41.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **„Was ist neu?“ auf Englisch.** Im englischen Cockpit erscheint das Changelog jetzt auf Englisch, alle Versionen zurück bis 0.1.0. Der Link unten führt zur englischen Datei auf GitHub. Die eingebauten Werkzeuge (Handels-, Schiffskauf-, Bauplan-, Wikelo-Planer, Screenshot-Auswerter) führen ihres weiter auf Deutsch.
+
 ## [0.40.0] – 2026-12-15
 
 ### Hinzugefügt

@@ -129,6 +129,38 @@ def stamps(scripts: dict[str, str]) -> dict[str, str]:
     return {k: hashlib.sha256(js.encode("utf-8")).hexdigest()[:10] for k, js in sorted(scripts.items())}
 
 
+#: Version headings of a changelog ("## [1.2.3] – date").
+RELEASE = re.compile(r"^## \[([^\]]+)\] – (\S+)", re.M)
+
+
+def bilingual_changelog(dialog: str) -> str:
+    """Give the "What's new?" dialog its English text.
+
+    The shared header kit (``kopfzeile.py``, identical in all repos) only knows a German changelog.
+    The cockpit bakes ``CHANGELOG.en.md`` in next to it; ``cockpit_seite.py`` puts the text of the
+    page language in place before the dialog opens.
+
+    Args:
+        dialog: HTML of the dialogs as the header kit builds them.
+
+    Returns:
+        The HTML without the note "German only", with one GitHub link per language and the English text.
+
+    Raises:
+        ValueError: If the two changelogs do not list the same releases, or the header kit's HTML changed.
+    """
+    de, en = (RELEASE.findall((HERE / f).read_text(encoding="utf-8")) for f in ("CHANGELOG.md", "CHANGELOG.en.md"))
+    if de != en:
+        raise ValueError(f"CHANGELOG.md und CHANGELOG.en.md nennen nicht dieselben Versionen: {sorted(set(de) ^ set(en))}")
+    link = re.compile(r'<a (href="[^"]*/CHANGELOG)\.md"([^>]*)>.*?</a>')
+    note = '<p class="fh-ennote fh-en">The changelog is kept in German only.</p>'
+    if dialog.count(note) != 1 or len(link.findall(dialog)) != 1:
+        raise ValueError("Der „Was ist neu?“-Dialog der Kopfzeile sieht anders aus als erwartet")
+    dialog = link.sub(r'<a class="fh-de" \1.md"\2>Vollständiges Changelog auf GitHub ↗</a>'
+                      r'<a class="fh-en" \1.en.md"\2>Full changelog on GitHub ↗</a>', dialog.replace(note, ""))
+    return dialog + f'\n<script id="ckClEn" type="application/json">{kz.changelog_json(HERE / "CHANGELOG.en.md")}</script>'
+
+
 def page(stamp: dict[str, str] | None = None, versions: dict[str, str] | None = None, day: str = "") -> str:
     """Assemble the start page from the template, the shared kits and the cockpit modules.
 
@@ -151,7 +183,7 @@ def page(stamp: dict[str, str] | None = None, versions: dict[str, str] | None = 
     css = sd.CSS + kz.CSS + cs.CSS + cbi.BILDER_CSS + hy_css + "\n.ck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n"
     line, tip, para = built_parts(versions or {}, day or datetime.now(timezone.utc).strftime("%d.%m.%Y"))
     body = '<div class="fh-dbody" id="fhClBody">'
-    dialog = (kz.dialog_html("cockpit", VERSION).replace("https://github.com/Jaegerfeld/blob/", REPO + "/blob/")
+    dialog = (bilingual_changelog(kz.dialog_html("cockpit", VERSION)).replace("https://github.com/Jaegerfeld/blob/", REPO + "/blob/")
               .replace(body, para + body, 1)
               + "\n" + kz.changelog_script(HERE / "CHANGELOG.md") + hy_html)
     settings = kz.lang_seg() + kz.theme_btn() + kz.manual_btn() + kz.news_btn()
