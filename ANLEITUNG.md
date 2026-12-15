@@ -2,7 +2,7 @@
 
 ## Kurzanleitung
 
-Das Cockpit führt die Star-Citizen-Werkzeuge in einer App zusammen. Es ist im Aufbau: Die Bereiche ziehen nach und nach ein.
+Das Cockpit führt die Star-Citizen-Werkzeuge in einer App zusammen.
 
 - **Seitenleiste links:** wechselt zwischen **Übersicht**, **Flotte**, **Fracht**, **Werkstatt**, **Guides** und **Pilot**. Auf schmalen Bildschirmen steht sie als Zeile oben.
 - **Übersicht:** deine Bordanzeige. Oben stehen Kontostand und Gewinn, darunter Zu erledigen, Kontobewegungen, das zuletzt genutzte Schiff, Sitzung und Fracht.

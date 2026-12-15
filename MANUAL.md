@@ -2,7 +2,7 @@
 
 ## Quick guide
 
-The cockpit brings the Star Citizen tools together in one app. It is under construction: the areas move in one by one.
+The cockpit brings the Star Citizen tools together in one app.
 
 - **Sidebar on the left:** switches between **Overview**, **Fleet**, **Cargo**, **Workshop**, **Guides** and **Pilot**. On narrow screens it is a row at the top.
 - **Overview:** your board. At the top are balance and profit, below them to do, balance changes, the ship last used, session and cargo.

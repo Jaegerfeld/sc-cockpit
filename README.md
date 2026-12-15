@@ -8,16 +8,16 @@ One app for my Star Citizen tools: fleet, cargo, workshop, guides and pilot, sha
 
 ## Status
 
-State of version 0.10.1, all six areas have moved in:
+All areas are in place:
 
 - **Sidebar** with the areas Overview, Fleet, Cargo, Workshop, Guides and Pilot. Each area is loaded on first use.
 - **Reminder rail** on the right, always visible: add your own reminders, tick them off, remove them.
 - **Overview as a status board:** "To do" with all open reminders by place (tick them, jump to the place in the ledger), plus fleet, cargo and the last session read.
-- **Fleet has moved in:** component planner with your own fleet; the shopping list can be taken over as reminders, open reminders then follow it by themselves.
-- **Cargo has moved in:** cargo ledger with notes; reminders appear at their place, purchase reminders at the place of their shop.
-- **Pilot has moved in:** reputation per organisation and play sessions from the game logs (read locally only); the reputation is on the status board as well.
-- **Workshop has moved in:** blueprint planner and Wikelo planner as sub-tabs, each in a shielded part of the page.
-- **Guides have moved in:** index of all field handbooks and flyers; a guide opens inside the cockpit in a reader frame.
+- **Fleet:** component planner with your own fleet; the shopping list can be taken over as reminders, open reminders then follow it by themselves.
+- **Cargo:** cargo ledger with notes; reminders appear at their place, purchase reminders at the place of their shop.
+- **Pilot:** reputation per organisation and play sessions from the game logs (read locally only); the reputation is on the status board as well.
+- **Workshop:** blueprint planner and Wikelo planner as sub-tabs, each in a shielded part of the page.
+- **Guides:** index of all field handbooks and flyers; a guide opens inside the cockpit in a reader frame.
 - **As sub-tabs:** routes and commodity lists and the screenshot reader under cargo, ship purchase under fleet. Each is its own file `bereiche/tool_<key>.js`, loaded when first opened.
 
 - **One backup file for everything:** save, load with a before/after comparison, one way back. It carries the data into the offline package or to a second computer.

@@ -8,16 +8,16 @@ Eine App für meine Star-Citizen-Werkzeuge: Flotte, Fracht, Werkstatt, Guides un
 
 ## Stand
 
-Stand Version 0.10.1, alle sechs Bereiche sind eingezogen:
+Alle Bereiche sind da:
 
 - **Seitenleiste** mit den Bereichen Übersicht, Flotte, Fracht, Werkstatt, Guides und Pilot. Jeder Bereich wird beim ersten Öffnen geladen.
 - **Merker-Leiste** rechts, immer sichtbar: eigene Merker anlegen, abhaken, entfernen.
 - **Übersicht als Lagebild:** „Zu erledigen“ mit allen offenen Merkern nach Ort (abhaken, Sprung zum Ort im Logbuch), dazu Flotte, Fracht und die letzte gelesene Sitzung.
-- **Flotte ist eingezogen:** Komponenten-Planer mit eigener Flotte; die Einkaufsliste lässt sich als Merker übernehmen, offene Merker folgen ihr dann von selbst.
-- **Fracht ist eingezogen:** Fracht-Logbuch mit Notizen; Merker erscheinen am Ort, Kaufmerker am Ort ihres Händlers.
-- **Pilot ist eingezogen:** Ruf je Organisation und Spielsitzungen aus den Spiel-Logs (nur lokal gelesen); der Ruf steht auch im Lagebild.
-- **Werkstatt ist eingezogen:** Bauplan-Planer und Wikelo-Planer als Unterreiter, jeder in einem abgeschirmten Bereich der Seite.
-- **Guides sind eingezogen:** Übersicht aller Feldhandbücher und Flyer; ein Guide öffnet sich im Cockpit in einem Leserahmen.
+- **Flotte:** Komponenten-Planer mit eigener Flotte; die Einkaufsliste lässt sich als Merker übernehmen, offene Merker folgen ihr dann von selbst.
+- **Fracht:** Fracht-Logbuch mit Notizen; Merker erscheinen am Ort, Kaufmerker am Ort ihres Händlers.
+- **Pilot:** Ruf je Organisation und Spielsitzungen aus den Spiel-Logs (nur lokal gelesen); der Ruf steht auch im Lagebild.
+- **Werkstatt:** Bauplan-Planer und Wikelo-Planer als Unterreiter, jeder in einem abgeschirmten Bereich der Seite.
+- **Guides:** Übersicht aller Feldhandbücher und Flyer; ein Guide öffnet sich im Cockpit in einem Leserahmen.
 - **Als Unterreiter:** Routen und Warenlisten sowie der Screenshot-Auswerter unter Fracht, der Schiffskauf unter Flotte. Jedes ist eine eigene Datei `bereiche/tool_<schlüssel>.js`, die beim ersten Öffnen lädt.
 
 - **Sicherungsdatei für alles:** speichern, einlesen mit Vergleich vorher/nachher, ein Rückweg. Sie trägt die Daten ins Offline-Paket oder auf einen zweiten Rechner.

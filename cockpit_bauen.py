@@ -167,7 +167,6 @@ def page(stamp: dict[str, str] | None = None, versions: dict[str, str] | None = 
         ("<!--CK_SETSUM-->", "⚙ " + kz.bi("Einstellungen", "Settings")),
         ("<!--CK_FAN-->", kz.bi("This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.",
                                 "This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.")),
-        ("<!--CK_QUELLEN-->", kz.bi("Quellen", "Sources")),
         ("<!--CK_RAILOFF-->", kz.bi("Einklappen", "Collapse")), ("<!--CK_RAILON-->", kz.bi("Merker", "Reminders")), ("<!--FH_DIALOG-->", dialog), ("/*CK_JS*/", js),
     ]:
         if html.count(mark) != 1:

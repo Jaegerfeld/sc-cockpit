@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.38.4] – 2026-12-15
+
+### Geändert
+
+- **Start in der Sprache des Browsers.** Beim ersten Besuch zeigt das Cockpit Deutsch, wenn der Browser auf Deutsch steht, sonst Englisch. Deine Wahl mit DE/EN bleibt gemerkt.
+- **Guides in der Sprache des Cockpits.** Im englischen Cockpit öffnet ein Guide auf Englisch, im deutschen auf Deutsch. Bisher kam immer zuerst die deutsche Fassung.
+- **Englische Ansicht ohne deutsche Reste:** Gilde, Quellenzeile und Auftragstitel unter **Pilot → Ruf** sowie mehrere Hinweise an Knöpfen.
+
+### Behoben
+
+- **Übersicht, Kachel „Schiff“:** „zuletzt genutzt“ brach in schmalen Spalten Buchstabe für Buchstabe um.
+- **Guides:** In der Titelzeile stand der Name zweimal, deutsch und englisch.
+- **Pilot → Ruf:** Die Gilden zählen nur noch Organisationen als abgeglichen, bei denen du wirklich abgeglichen hast, nicht schon aufgeklappte. Alte und übersetzte Auftragstitel stehen nicht mehr doppelt in „Aufträge nach Rang“.
+- **Flotte → Komponenten:** Der Reclaimer zeigt die Energie seines fest verbauten Kraftwerks statt 0.
+
 ## [0.38.3] – 2026-12-15
 
 ### Geändert
