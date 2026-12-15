@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.39.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Kontostand-Rekorder auf Englisch.** Im englischen Cockpit lädst du unter **📡 Datenquellen** und **Pilot → Sitzungen** jetzt ein englisches Paket, mit englischen Startdateien, Meldungen und Anleitung. Es schreibt in dieselben Dateien wie das deutsche. Wer schon aufzeichnet, muss nichts umstellen.
+
 ## [0.38.4] – 2026-12-15
 
 ### Geändert
