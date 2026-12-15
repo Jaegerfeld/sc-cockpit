@@ -917,21 +917,23 @@ PILOT_JS = r"""
 let node=null, X=null, tab='rep', sumTimer=0;
 // The sessions tab looks up its elements in this view (SZ_NODE), also while another area is shown.
 const SZ_NODE=()=>node;
-const HEAD=`${Cockpit.head('Pilot',['Dein Ruf je Organisation und deine Spielsitzungen, gelesen aus deinen Spiel-Logs nur auf deinem Rechner.','Your reputation per organisation and your play sessions, read from your game logs on your computer only.'],['Pilot: Ruf und Sitzungen','Pilot: reputation and sessions'])}
+const HEAD=`${Cockpit.head('Pilot',['Dein Ruf je Organisation und deine Spielsitzungen, gelesen aus deinen Spiel-Logs nur auf deinem Rechner.','Your reputation per organisation and your play sessions, read from your game logs on your computer only.'],['Pilot: Ruf, Sitzungen und Game.log','Pilot: reputation, sessions and Game.log'])}
   <div class="ck-subtabs" role="tablist" aria-label="Pilot">
     <button type="button" role="tab" data-t="rep"><span class="de">Ruf</span><span class="en">Reputation</span></button>
-    <button type="button" role="tab" data-t="sessions"><span class="de">Sitzungen</span><span class="en">Sessions</span></button></div>`;
+    <button type="button" role="tab" data-t="sessions"><span class="de">Sitzungen</span><span class="en">Sessions</span></button>
+    <button type="button" role="tab" data-t="gamelog">Game.log</button></div>`;
 // Stand-in for the cargo ledger of the trade planner page: its places, and "open this place" as a jump to Cargo.
 const LB={places:/*PLACES*/[], openLoc(loc){Cockpit.intent={loc}; Cockpit.go('fracht');}};
 function boot(){
 /*SZ_JS*/
+/*GL_JS*/
 /*RF_JS*/
-return {SZ,RF};
+return {SZ,GL,RF};
 }
-function show(t){tab=t==='sessions'?'sessions':'rep';
-  node.querySelector('#view-rep').classList.toggle('hide',tab!=='rep'); node.querySelector('#view-sessions').classList.toggle('hide',tab!=='sessions');
+function show(t){tab=t==='sessions'||t==='gamelog'?t:'rep';
+  for(const k of ['rep','sessions','gamelog']) node.querySelector('#view-'+k).classList.toggle('hide',tab!==k);
   node.querySelectorAll('.ck-subtabs [data-t]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===tab)));
-  if(tab==='rep') X.RF.render(); else X.SZ.render(); summary();}
+  ({rep:X.RF,sessions:X.SZ,gamelog:X.GL})[tab].render(); summary();}
 // Short reputation state for the status board of the overview (aligned organisations with rank and estimate).
 // Written a moment after every interaction, because reading the logs changes the estimate later.
 function summary(){clearTimeout(sumTimer); sumTimer=setTimeout(()=>{try{const d=X.RF.handyData(); if(d&&d.o) localStorage.setItem('sc_cockpit_ruf',JSON.stringify(d));}catch(e){} lastPlace();},800);}
@@ -969,13 +971,14 @@ Cockpit.register('pilot',{
 """
 
 
-def pilot_script(html: str, css: str, sz_js: str, rf_js: str, places: list) -> str:
-    """Return the pilot area script with the reputation and sessions tabs built in.
+def pilot_script(html: str, css: str, sz_js: str, gl_js: str, rf_js: str, places: list) -> str:
+    """Return the pilot area script with the reputation, sessions and Game.log tabs built in.
 
     Args:
-        html: Markup of both panels (``SZ_HTML`` + ``RF_HTML`` of the Handels-Planer).
+        html: Markup of the panels (``SZ_HTML`` + ``GL_HTML`` + ``RF_HTML`` of the Handels-Planer).
         css: Their styles.
         sz_js: Script of the sessions tab (``SZ_JS``).
+        gl_js: Script of the Game.log tab (``GL_JS``).
         rf_js: Script of the reputation tab with its table already inserted (``RF_JS``).
         places: Places of the cargo ledger, for naming the last place of a session.
 
@@ -988,7 +991,7 @@ def pilot_script(html: str, css: str, sz_js: str, rf_js: str, places: list) -> s
     js = PILOT_JS
     for mark, value in [("/*CSS*/''", json.dumps(css, ensure_ascii=False)), ("/*HTML*/''", json.dumps(html, ensure_ascii=False)),
                         ("/*PLACES*/[]", json.dumps(places, ensure_ascii=False, separators=(",", ":"))),
-                        ("/*SZ_JS*/", sz_js), ("/*RF_JS*/", rf_js)]:
+                        ("/*SZ_JS*/", sz_js), ("/*GL_JS*/", gl_js), ("/*RF_JS*/", rf_js)]:
         if js.count(mark) != 1:
             raise ValueError(f"Marke {mark} fehlt in der Pilot-Vorlage")
         js = js.replace(mark, value)

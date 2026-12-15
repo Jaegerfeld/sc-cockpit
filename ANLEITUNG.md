@@ -91,15 +91,16 @@ Fracht buchst du wie im Handels-Planer: **+ Fracht einbuchen**, Posten anklicken
 4. Willst du ältere Zeilen nicht einzeln abhaken, setzt **⏱ Nullpunkt setzen …** einen Zeitpunkt (Vorgabe: jetzt). Was davor liegt, bietet das Inventar nicht mehr an, ohne es zu übernehmen. **Nullpunkt zurücknehmen** holt es zurück. Ist der Abgleich noch aus, schaltet **Ab jetzt einschalten (Älteres überspringen)** ihn gleich mit Nullpunkt „jetzt“ ein.
 5. **🗑 Inventar: alles löschen …** leert das ganze Inventar, im Logbuch leert **🗑 Fracht: alles löschen …** die ganze Fracht. Ein Dialog fragt vorher nach. **↶ Rückgängig** holt alles zurück, solange die Seite offen bleibt. Sichere vorher mit **Export JSON** oder der **Sicherung**.
 
-## Pilot: Ruf und Sitzungen
+## Pilot: Ruf, Sitzungen und Game.log
 
-1. Öffne **Pilot**. Oben wechselst du zwischen **Ruf** und **Sitzungen**.
+1. Öffne **Pilot**. Oben wechselst du zwischen **Ruf**, **Sitzungen** und **Game.log**.
 2. **Log-Ordner laden …** liest `Game.log` und `logbackups` aus deinem Star-Citizen-Ordner (LIVE oder PTU). Die Dateien bleiben auf deinem Rechner.
 3. **Ruf:** Gleich je Organisation einmal Rang und Balken aus dem mobiGlas ab, von Hand oder mit **Screenshots abgleichen …**. Danach zählt der Reiter die abgeschlossenen Missionen aus den Logs mit und schätzt den Stand.
 4. **Sitzungen:** zeigt je Sitzung Shard, letzten Ort, Schiff und ob das Spiel abgestürzt ist. Ein Klick auf den Ort öffnet ihn im Fracht-Logbuch.
-5. Die **Übersicht** zeigt danach den Ruf (Favoriten zuerst, dann wer dem Aufstieg am nächsten ist) und die letzte gelesene Sitzung.
+5. **Game.log:** zeigt den Inhalt der Spiel-Logs. Du suchst darin, filterst nach Fehlern und Kategorie und liest auf Wunsch live mit (mit gemerktem Ordner).
+6. Die **Übersicht** zeigt danach den Ruf (Favoriten zuerst, dann wer dem Aufstieg am nächsten ist) und die letzte gelesene Sitzung.
 
-Die ausführliche Anleitung zu Ruf und Sitzungen steht im Handels-Planer unter „Anleitung + How-To“; die Reiter sind dieselben.
+Die ausführliche Anleitung zu Ruf, Sitzungen und Game.log steht im Handels-Planer unter „Anleitung + How-To“; die Reiter sind dieselben.
 
 ## Werkstatt: Baupläne und Wikelo
 

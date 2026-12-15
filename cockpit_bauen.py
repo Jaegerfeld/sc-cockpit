@@ -495,7 +495,7 @@ def logbuch_data(use_cache: bool) -> dict:
 
 
 def pilot_js(use_cache: bool) -> str:
-    """Build the pilot area script with the reputation and sessions tabs of the Handels-Planer.
+    """Build the pilot area script with the reputation, sessions and Game.log tabs of the Handels-Planer.
 
     Args:
         use_cache: Passed on to the ledger master data (the places name a session's last place).
@@ -508,6 +508,7 @@ def pilot_js(use_cache: bool) -> str:
     """
     src = handel_dir()
     sz = importlib.import_module("sitzungen_seite")
+    gl = importlib.import_module("gamelog_seite")
     rf = importlib.import_module("ruf_seite")
     table = src / "ruf_tabelle.json"
     ruf_json = table.read_text(encoding="utf-8").replace("</", "<\\/") if table.exists() else "null"
@@ -517,7 +518,7 @@ def pilot_js(use_cache: bool) -> str:
         print(f"  Hinweis: Pilot ohne Ortsnamen aus dem Logbuch ({e}).")
         places = []
     print(f"  Pilot: Ruf-Tabelle {'vorhanden' if ruf_json != 'null' else 'FEHLT'}, {len(places)} Orte.")
-    return cb.pilot_script(sz.SZ_HTML + rf.RF_HTML, sz.SZ_CSS + rf.RF_CSS, sz.SZ_JS,
+    return cb.pilot_script(sz.SZ_HTML + gl.GL_HTML + rf.RF_HTML, sz.SZ_CSS + gl.GL_CSS + rf.RF_CSS, sz.SZ_JS, gl.GL_JS,
                            rf.RF_JS.replace("/*__RUF__*/null", ruf_json), places)
 
 
@@ -722,7 +723,7 @@ def foreign(src: Path, name: str):
 def handel_tool(use_cache: bool) -> dict:
     """Build routes and commodities of the Handels-Planer as a whole tool.
 
-    The parts that already live in the cockpit (cargo ledger, sessions, reputation, phone transfer) are
+    The parts that already live in the cockpit (cargo ledger, sessions, Game.log, reputation, phone transfer) are
     left out. Private screenshot-reader exports (``eigene_daten``) are never read here.
 
     Args:
@@ -740,7 +741,7 @@ def handel_tool(use_cache: bool) -> dict:
     data["lbplaces"] = [{"id": p["id"], "n": p["n"], "sys": p.get("sys", "")} for p in logbuch_data(use_cache)["places"]]
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # The page switches its views by id; the views that moved out keep an empty stand-in.
-    stubs = "".join(f'<div id="view-{k}" class="hide"></div>' for k in ("ledger", "sessions", "rep"))
+    stubs = "".join(f'<div id="view-{k}" class="hide"></div>' for k in ("ledger", "sessions", "gamelog", "rep"))
     html = hb.fill_header(hb.HTML_TEMPLATE)
     for mark, value in [("/*LB_CSS*/", ""), ("<!--LB_TAB-->\n", ""), ("<!--LB_HTML-->", stubs), ("/*LB_JS*/", ""),
                         ("/*SZ_CSS*/", ""), ("<!--SZ_TAB-->\n", ""), ("/*__DATA__*/{}", payload)]:
