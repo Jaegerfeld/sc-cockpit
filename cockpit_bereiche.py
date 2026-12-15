@@ -990,7 +990,8 @@ Cockpit.register('pilot',{
   // Background reader for the overview's data sources: build the view off screen and start reading.
   bg(){if(!node) start(document.createElement('div')); X.SZ.start(); return X.SZ;},
   render(el){if(!node) start(el); else if(node.parentNode!==el) el.replaceChildren(node);
-  const it=Cockpit.intent; if(it&&it.tab){tab=it.tab; Cockpit.intent=null;}
+  // A jump names the tab as {tab}; an address "#/pilot/sessions" (rep, sessions, gamelog) arrives as {pane}.
+  const it=Cockpit.intent; if(it&&(it.tab||it.pane)){tab=it.tab||it.pane; Cockpit.intent=null;}
   // A reputation state sent with "To the phone": the tab shows it as the state from the PC.
   if(it&&it.handy&&it.handy.kind==='ruf'){tab='rep'; Cockpit.intent=null; const bad=()=>Cockpit.toast(Cockpit.T('Der Link ist unvollständig oder beschädigt – bitte am PC neu erzeugen.','The link is incomplete or damaged – please create it again on the PC.'));
     if(typeof HY==='undefined') bad(); else HY._dec(it.handy.code).then(d=>{try{X.RF.fromHandy(d); summary();}catch(e){bad();}},bad);}

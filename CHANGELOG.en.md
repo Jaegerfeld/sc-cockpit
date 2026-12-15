@@ -2,6 +2,12 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.41.1] – 2026-12-15
+
+### Fixed
+
+- **Pilot: links to a sub-tab.** `#/pilot/sessions` now opens “Sessions” and `#/pilot/gamelog` the “Game.log” tab. Until now both ended up at “Reputation”.
+
 ## [0.41.0] – 2026-12-15
 
 ### Added
