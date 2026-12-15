@@ -74,6 +74,18 @@ Reminders marked "automatic" come from the shopping list of a ship (see "Fleet a
 
 Reminders are kept for ships of your fleet only. Add a ship in preview with **+ add to my ships** first.
 
+## Your own pictures
+
+1. Click a ship's picture: in the **Overview** in the ship's panel or under **More → Fleet**, in **Fleet** on the ship shown or in the list under **⚙ Ships …** (there also for ships without a component planner). For the **External tools** the **🖼** button on the tile opens the dialog.
+2. **Choose picture …**, drop a picture or paste a screenshot with **Ctrl+V**. A new picture replaces the old one.
+3. The first time: **📁 Choose picture folder …** and take a folder on your computer, for example under Pictures. The cockpit keeps one file per picture there (`Schiff_Argo MOLE__mole.jpg`). Without a folder the pictures are in this browser only. **Other folder …** changes it at any time; the pictures are written there too.
+
+- The pictures appear by themselves every time you open the cockpit. If the browser asks for the folder again after a restart, click **🔓 Allow folder** in the dialog; that is only needed to write and compare.
+- In the offline copy, another browser or on a second computer choose the same folder (or a copy of it) and the pictures are there.
+- A picture belongs to that one ship. Other ships of the same model without their own picture use it too.
+- **Remove own picture** deletes only the cockpit's copy, also in the picture folder. Your original file stays. The cockpit scales pictures down to 1280 pixels at most.
+- The folder works in Chrome and Edge. In other browsers the pictures stay in the browser. Nothing is sent anywhere.
+
 ## Cargo and reminders at their place
 
 1. Open **Cargo**. On the left are your ships with cargo space, on the right the places, in the middle the selected place or ship.
@@ -138,7 +150,7 @@ The guides need an internet connection, even when you start the cockpit from the
 5. **Take over this state** replaces the state in all areas with the file. What the file does not contain is empty afterwards. Close other tabs with the cockpit or the planners first.
 6. After loading, the same dialog offers **Restore the state before the import**. That is one way back for the last import.
 
-Not in the backup: price data and sessions read (you load those again) and language and light/dark.
+Not in the backup: your own pictures (they are in your picture folder, see "Your own pictures"), price data and sessions read (you load those again) and language and light/dark.
 
 ### Offline use
 

@@ -63,6 +63,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import cockpit_bereiche as cb
+import cockpit_bilder as cbi
 import cockpit_daten as cd
 import cockpit_seite as cs
 import cockpit_sicherung as csi
@@ -142,12 +143,12 @@ def page(stamp: dict[str, str] | None = None, versions: dict[str, str] | None = 
     """
     areas = [{"key": k, "de": de, "en": en} for k, _ico, de, en in cs.AREAS]
     hy_html, hy_css, hy_js = handy_parts()
-    js = (kz.JS + sd.JS + fl.FLOTTE_JS + cd.DATEN_JS + csi.SICHERUNG_JS + hy_js
+    js = (kz.JS + sd.JS + fl.FLOTTE_JS + cd.DATEN_JS + csi.SICHERUNG_JS + cbi.BILDER_JS + hy_js
           + cs.JS.replace("/*CK_VER*/'0'", json.dumps(VERSION))
           .replace("/*CK_AREAS*/[]", json.dumps(areas, ensure_ascii=False))
           .replace("/*CK_STAMP*/{}", json.dumps(stamp or {})))
     # Screen-reader-only text and the bilingual spans of this page use the header kit's classes.
-    css = sd.CSS + kz.CSS + cs.CSS + hy_css + "\n.ck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n"
+    css = sd.CSS + kz.CSS + cs.CSS + cbi.BILDER_CSS + hy_css + "\n.ck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n"
     line, tip, para = built_parts(versions or {}, day or datetime.now(timezone.utc).strftime("%d.%m.%Y"))
     body = '<div class="fh-dbody" id="fhClBody">'
     dialog = (kz.dialog_html("cockpit", VERSION).replace("https://github.com/Jaegerfeld/blob/", REPO + "/blob/")

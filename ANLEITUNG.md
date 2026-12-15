@@ -74,6 +74,18 @@ Merker mit dem Zusatz „automatisch“ kommen aus der Einkaufsliste eines Schif
 
 Merker gibt es nur für Schiffe deiner Flotte. Ein Schiff in der Vorschau fügst du zuerst mit **+ zu meinen Schiffen** hinzu.
 
+## Eigene Bilder
+
+1. Klick auf ein Schiffsbild: in der **Übersicht** im Feld des Schiffs oder unter **Mehr → Flotte**, in der **Flotte** beim gezeigten Schiff oder in der Liste unter **⚙ Schiffe …** (dort auch für Schiffe ohne Komponenten-Planer). Bei den **Externen Tools** öffnet der Knopf **🖼** auf der Kachel den Dialog.
+2. **Bild wählen …**, ein Bild hineinziehen oder einen Screenshot mit **Strg+V** einfügen. Ein neues Bild ersetzt das alte.
+3. Beim ersten Mal: **📁 Bilderordner wählen …** und einen Ordner auf deinem Rechner nehmen, zum Beispiel unter Bilder. Das Cockpit legt dort je Bild eine Datei an (`Schiff_Argo MOLE__mole.jpg`). Ohne Ordner liegen die Bilder nur in diesem Browser. **Anderer Ordner …** wechselt ihn jederzeit, die Bilder werden auch dort abgelegt.
+
+- Die Bilder erscheinen bei jedem Öffnen von selbst. Fragt der Browser nach einem Neustart neu nach dem Ordner, klick im Dialog auf **🔓 Ordner erlauben**; nötig ist das nur zum Ablegen und Abgleichen.
+- In der Offline-Kopie, einem anderen Browser oder auf einem zweiten Rechner wählst du denselben Ordner (oder eine Kopie davon), dann sind die Bilder da.
+- Ein Bild gilt für das eine Schiff. Weitere Schiffe desselben Modells ohne eigenes Bild übernehmen es.
+- **Eigenes Bild entfernen** löscht nur die Kopie des Cockpits, auch im Bilderordner. Deine Originaldatei bleibt. Das Cockpit verkleinert Bilder auf höchstens 1280 Pixel.
+- Den Ordner gibt es in Chrome und Edge. In anderen Browsern bleiben die Bilder nur im Browser. Versendet wird nichts.
+
 ## Fracht und Merker am Ort
 
 1. Öffne **Fracht**. Links stehen deine Schiffe mit Laderaum, rechts die Orte, in der Mitte der gewählte Ort oder das gewählte Schiff.
@@ -138,7 +150,7 @@ Die Guides brauchen eine Internetverbindung, auch wenn du das Cockpit aus dem Of
 5. **Diesen Stand übernehmen** ersetzt den Stand in allen Bereichen durch die Datei. Was die Datei nicht enthält, ist danach leer. Schließ vorher andere Tabs mit dem Cockpit oder den Planern.
 6. Nach dem Einlesen findest du im selben Dialog **Stand vor dem Einlesen wiederherstellen**. Das ist ein Rückweg für das letzte Einlesen.
 
-Nicht in der Sicherung: Preisdaten und gelesene Sitzungen (die lädst du neu) sowie Sprache und Hell/Dunkel.
+Nicht in der Sicherung: eigene Bilder (die liegen in deinem Bilderordner, siehe „Eigene Bilder“), Preisdaten und gelesene Sitzungen (die lädst du neu) sowie Sprache und Hell/Dunkel.
 
 ### Offline nutzen
 
