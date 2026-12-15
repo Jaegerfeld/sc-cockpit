@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.36.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Übersicht: „Externe Tools“.** Drei Kacheln führen zu Seiten anderer Anbieter: Aaron-Halo-Rechner (scminer.rocks), Erkul und VerseGuide (PTU-Fassung). Sie öffnen in einem neuen Tab. Die Bilder stecken in der Seite; erst beim Klick geht eine Verbindung zu den Anbietern auf.
+
 ## [0.35.0] – 2026-12-15
 
 ### Hinzugefügt

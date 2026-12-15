@@ -26,6 +26,7 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas. Oben rechts
 - **Schiff** ist das zuletzt genutzte Schiff aus dem Game.log, mit Draufsicht (falls der Komponenten-Planer es kennt), Standort und Fracht laut Logbuch.
 - **Sitzung & Fahrt** nennt Ort, Shard, Dauer, Ende, verlorene Schiffe und den Gewinn der letzten Fahrt.
 - Alles zur Sitzung entsteht, wenn du unter **Pilot → Sitzungen** deine Logs liest, oder im Handels-Planer im selben Browser.
+- **Externe Tools** führt zu hilfreichen Seiten anderer Anbieter: Aaron-Halo-Rechner (scminer.rocks), Erkul und VerseGuide. Sie öffnen in einem neuen Tab und gehören nicht zum Cockpit.
 - **Mehr** klappt Flotte, Gegenstände, Karte und Werkstatt auf.
 - **📡 Datenquellen** (oben in der Leiste) führt in drei Schritten durch alles, was die Übersicht aus dem Spiel braucht:
   - **① Kontostand-Rekorder (Windows):** Download-Knopf und die vier Schritte: entpacken, `Telemetrie_einrichten.bat`, RSI Launcher über das Infobereich-Symbol neu starten, `Kontostand_aufzeichnen.bat` starten (beim ersten Start mit **j** den Autostart einschalten). Solange keine Daten vom Rekorder ankommen, steht in der Leiste **⬇ Rekorder einrichten …**. Danach schrumpft der Schritt auf „✓ Der Rekorder liefert Daten“.
