@@ -17,6 +17,93 @@ Das Cockpit führt die Star-Citizen-Werkzeuge in einer App zusammen. Es ist im A
 
 Alle Daten liegen in deinem Browser. Es gibt kein Konto und keinen Server.
 
+## Häufige Fragen
+
+### Warum fehlt mein Schiff im Komponenten-Planer?
+
+Der Planer kennt erst einen Teil der Schiffe. Jedes braucht eine eigene Zeichnung und die Einbauorte aus den Spieldaten, deshalb kommen sie nach und nach dazu. Welche schon da sind, siehst du unter **Flotte → ⚙ Schiffe …**.
+
+Hat dein Schiff einen Laderaum, kannst du es trotzdem in deine Flotte aufnehmen: Klick unter **Fracht** links auf **+ Schiff hinzufügen**. Fracht, Inventar, Merker und ein eigenes Bild gehen dann auch ohne Planer. Schiffe ohne Laderaum, die der Planer nicht kennt, kannst du noch nicht aufnehmen.
+
+### Warum zeigt die Übersicht nur einen Umriss oder eine Rakete statt meines Schiffs?
+
+Die Übersicht zeigt von sich aus kein Foto, sondern die Draufsicht aus dem Komponenten-Planer. Findet sie dort keine passende, steht eine Rakete 🚀 an ihrer Stelle.
+
+Beides ersetzt du durch ein eigenes Bild: Klick auf den Umriss oder die Rakete. Die nächste Frage zeigt, wie es weitergeht.
+
+### Wie ordne ich meinen Schiffen eigene Bilder zu?
+
+1. Klick in der **Übersicht** oder der **Flotte** auf das Bild des Schiffs. Alle Schiffe deiner Flotte findest du auch unter **Flotte → ⚙ Schiffe …**; dort klickst du auf das kleine Bild in der Zeile.
+2. Klick auf **Bild wählen …**, zieh ein Bild hinein oder füg einen Screenshot mit **Strg+V** ein.
+3. Klick beim ersten Mal auf **📁 Bilderordner wählen …** und nimm einen Ordner auf deinem Rechner. Das Cockpit legt die Bilder dort ab und lädt sie später wieder.
+
+Ohne Ordner liegen die Bilder nur in diesem Browser. Den Ordner gibt es in Chrome und Edge. Mehr dazu steht unter „Eigene Bilder“.
+
+### Warum werden Gegenstände nicht erkannt, die ich per Frachtaufzug eingelagert habe?
+
+Beim Einlagern über den Frachtaufzug schreibt das Spiel nur eine Anzahl ins Log, aber nicht, was du eingelagert hast. Das Cockpit kann die Gegenstände deshalb nicht erkennen. So kommen sie trotzdem ins Inventar:
+
+- **Kleine Gegenstände:** Leg sie am Lagerterminal aus dem Rucksack ins Stationslager.
+- **Größere Teile:** Leg sie in einen SCU-Container und zieh sie von dort einzeln ins Stationslager.
+- **Teile, die in keinen Container passen** (zum Beispiel VariPuck S3): Trag sie unter **Fracht → Inventar** von Hand ein.
+
+Holst du Gegenstände mit dem Frachtaufzug heraus, bemerkt das Cockpit es. Die Namen kennt es, sobald du sie aus dem Aufzug aufhebst.
+
+### Warum werden Gegenstände nicht erkannt, die ich per Container eingelagert habe?
+
+Es kommt darauf an, wie sie aus dem Container ins Lager kommen:
+
+- **Einzeln gezogen:** Das Cockpit erkennt sie.
+- **Mit „Alles übernehmen“ im Spiel:** Nach unserer Beobachtung erkennt das Cockpit sie nicht.
+- **Container nur eingelagert:** Auch das meldet das Spiel nicht. Öffne den Container einmal am Lagerterminal. Was du vorher hineingelegt hast, bietet dir das Cockpit dann für dieses Lager an.
+
+Fehlt auch einzeln Gezogenes? Dann prüf unter **Fracht → Inventar**:
+
+1. Ist der Abgleich eingeschaltet und unter **📡 Datenquellen** der Ordner `StarCitizen` verbunden?
+2. Ist die Art des Gegenstands ausgewählt? **Nur Wichtiges** lässt zum Beispiel Essen, Medizin und Magazine weg. Das änderst du mit **Auswahl ändern**.
+3. Liegt die Bewegung vor deinem **Nullpunkt**? Dann bietet das Cockpit sie nicht mehr an.
+
+### Warum zeigt „Sitzungen“ nur Adresse und Kennung des Servers, aber keinen Shard-Namen?
+
+Den Namen, den du beim Beitritt siehst (zum Beispiel „brave_intergalactic“), schreibt das Spiel nicht ins Log. Dort stehen nur die Adresse des Servers und eine Kennung wie `pub_euw1b_13165946_090`.
+
+Die Namen kommen deshalb aus einer Tabelle, die wir aus Screenshots zusammentragen. Fehlt dein Shard darin, siehst du nur die Kennung. Sie enthält die Versionsnummer des Spiels: Nach einem Patch passen die alten Einträge nicht mehr, und die Tabelle beginnt von vorn.
+
+### Warum stimmt mein Ruf bei einer Fraktion nicht genau?
+
+Der Ruf ist eine Schätzung. Im Log steht, welchen Auftrag du abgeschlossen hast, aber nicht, wie viel Ruf er gebracht hat. Den Betrag nimmt das Cockpit aus den Spieldaten. Abweichungen entstehen zum Beispiel so:
+
+- **Geteilte Aufträge:** Wie viel Ruf du bekommst, ist nicht immer gleich. Das Cockpit rechnet mit einer Spanne.
+- **Fehlende Logs:** Gezählt wird nur, was in den gelesenen Logs steht. Aufträge, die du an einem anderen PC geflogen bist, fehlen.
+- **Zwei Leitern:** Manche Organisationen haben im mobiGlas zwei Balken untereinander. Jeden gleichst du für sich ab.
+
+So stimmt er wieder: Übernimm unter **Pilot → Ruf** Rang und Balken neu aus dem mobiGlas, von Hand oder mit **Screenshots abgleichen …**. Ab dem zweiten Abgleich kann das Cockpit lernen, wie viel Ruf ein Auftrag dort wirklich bringt.
+
+### Ich spiele mit demselben Account auf mehreren PCs. Was muss ich beachten?
+
+Das Cockpit hat kein Konto und gleicht sich zwischen PCs nicht von selbst ab. Jeder PC hat seine eigenen Cockpit-Daten und seine eigenen Spiel-Logs.
+
+- **Alles mitnehmen:** Klick am ersten PC auf **Sicherung …** und **Sicherung speichern**, am zweiten auf **Sicherung einlesen …**. Das ersetzt den Stand am zweiten PC, es führt nichts zusammen. Arbeite also immer mit dem neuesten Stand weiter.
+- **Nur Fracht und Inventar:** Leg unter **Fracht** mit **Speicherort …** eine Datei in einen Ordner, den beide PCs sehen, zum Beispiel in OneDrive. Am zweiten PC nimmst du **Vorhandene Datei öffnen …**. Das geht in Chrome und Edge. Öffne das Cockpit nicht an beiden PCs gleichzeitig.
+- **Abgleich mit dem Log:** Jeder PC erkennt nur, was du an ihm gespielt hast. Übernimm Käufe und Bewegungen dort, bevor du wechselst.
+- **Ruf:** Gleich ihn nach einem Wechsel neu mit dem mobiGlas ab. Aufträge vom anderen PC stehen nicht in den Logs.
+- **An jedem PC einrichten:** den Ordner `StarCitizen` unter **📡 Datenquellen** und den Kontostand-Rekorder.
+- **Eigene Bilder:** Sie sind nicht in der Sicherung. Leg den Bilderordner dorthin, wo beide PCs ihn sehen, oder kopier ihn.
+
+### Brauche ich eine Internetverbindung, und wozu?
+
+Mit dem **Offline-Paket** (unten in der Seitenleiste) startet das Cockpit ohne Internet. Flotte, Fracht, Inventar, Merker, Ruf und Logs gehen dann ohne Verbindung.
+
+Internet brauchst du für:
+
+- die **Online-Fassung** und neue Versionen,
+- **aktuelle Preise:** Die Online-Fassung wird täglich neu gebaut, das Offline-Paket bleibt auf dem Stand deines Downloads,
+- die **Guides**, die **externen Tools** und einzelne Bilder in der **Werkstatt**,
+- die **Texterkennung** für Screenshots und den **QR-Code** fürs Handy; beides lädt das Cockpit beim ersten Gebrauch nach,
+- die **Schriften**. Ohne Verbindung nimmt das Cockpit eine Schrift deines Systems.
+
+Deine Logs, Flotte, Fracht und Bilder bleiben auf deinem Rechner. Das Cockpit verschickt sie nicht.
+
 ## Übersicht
 
 Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas. Oben rechts führt **Projekt auf GitHub** zum Quelltext und zu den Versionen des Cockpits.
@@ -26,6 +113,7 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas. Oben rechts
 - **Schiff** ist das zuletzt genutzte Schiff aus dem Game.log, mit Draufsicht (falls der Komponenten-Planer es kennt), Standort und Fracht laut Logbuch.
 - **Sitzung & Fahrt** nennt Ort, Shard, Dauer, Ende, verlorene Schiffe und den Gewinn der letzten Fahrt.
 - Alles zur Sitzung entsteht, wenn du unter **Pilot → Sitzungen** deine Logs liest, oder im Handels-Planer im selben Browser.
+- **Häufige Fragen** öffnet mit einem Klick die Antwort, oben rechts der Knopf alle auf einmal.
 - **Externe Tools** führt zu hilfreichen Seiten anderer Anbieter: Aaron-Halo-Rechner (scminer.rocks), Erkul und VerseGuide. Sie öffnen in einem neuen Tab und gehören nicht zum Cockpit.
 - **Mehr** klappt Flotte, Gegenstände, Karte und Werkstatt auf.
 - **📡 Datenquellen** (oben in der Leiste) führt in drei Schritten durch alles, was die Übersicht aus dem Spiel braucht:

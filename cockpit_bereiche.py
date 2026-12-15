@@ -628,10 +628,18 @@ const EXTERN=[
     d:['Orte in Stanton, Pyro und Nyx (PTU-Fassung)','Places in Stanton, Pyro and Nyx (PTU version)']}];
 const extern=()=>`<ul class="ck-ext">${EXTERN.map(x=>{const ref={kind:'Kachel',id:x.k,model:x.n[0],name:T(...x.n)}, pic=SCBilder.url(ref)||(UE.ext||{})[x.k];
   return `<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"${pic?` style="background-image:url(${pic})"`:''}><span class="ck-extt"><span class="ck-extn"><b>${esc(T(...x.n))} <span aria-hidden="true">↗</span></b><small>${esc(x.h)}</small></span><small>${esc(T(...x.d))}<span class="ck-sr"> ${T('(öffnet in neuem Tab)','(opens in a new tab)')}</span></small></span></a><button type="button" class="ck-extpic" ${SCBilder.attr(ref)} aria-label="${esc(T('Bild ändern:','Change picture:')+' '+T(...x.n))}" title="${T('Bild ändern','Change picture')}">🖼</button></li>`;}).join('')}</ul>`;
+// Frequently asked questions: the "###" headings of that section in the built-in manual (one source, both languages).
+// A click opens the manual at the answer (data-help/data-q, see Cockpit.head).
+const FAQ=['Häufige Fragen','Frequently asked questions'];
+function faqList(){let md=''; try{md=JSON.parse(document.getElementById(T('fhManDe','fhManEn')).textContent)||'';}catch(e){}
+  const sec=md.split(/^## /m).find(s=>s.startsWith(T(...FAQ)))||'';
+  return [...sec.matchAll(/^### (.+)$/gm)].map(m=>m[1].trim());}
+const faq=()=>`<ul class="ck-faq">${faqList().map((q,i)=>`<li><button type="button" class="ck-help" data-help="${FAQ.join('|')}" data-q="${i}" aria-haspopup="dialog">${esc(q)}</button></li>`).join('')}</ul>`;
+const faqBtn=()=>`<button type="button" class="btn ck-help ck-faqbtn" data-help="${FAQ.join('|')}" aria-haspopup="dialog">💬 ${esc(T(...FAQ))}</button>`;
 function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_v1')||'null'); if(b) delete b.at; BORDSIG=JSON.stringify(b);}catch(e){}
   const first=!SCData.items().length&&!(window.SCFleet&&SCFleet.read().ships.length)&&!read('scha_ledger_v1')&&!bord();
   const sh=schiff(), open=SCData.open().length;
-  el.innerHTML=`${Cockpit.head(['Übersicht','Overview'],['Dein Stand auf einen Blick: Konto, Schiff, Fracht, Ruf und was zu erledigen ist.','Your state at a glance: balance, ship, cargo, reputation and what there is to do.'],['Übersicht','Overview'],gitLink())}
+  el.innerHTML=`${Cockpit.head(['Übersicht','Overview'],['Dein Stand auf einen Blick: Konto, Schiff, Fracht, Ruf und was zu erledigen ist.','Your state at a glance: balance, ship, cargo, reputation and what there is to do.'],['Übersicht','Overview'],faqBtn()+gitLink())}
     ${first?`<p class="ck-note">${T('Hier steht noch nichts von dir. Wähl unter „Flotte“ deine Schiffe, lies unter „Pilot → Sitzungen“ deine Spiel-Logs oder leg rechts einen ersten Merker an.','Nothing of yours is here yet. Pick your ships under “Fleet”, read your game logs under “Pilot → Sessions” or add a first reminder on the right.')}</p>`:''}
     <div class="ck-bord">
       ${strip()}
@@ -651,6 +659,7 @@ function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_
           ${panel('',T('Guide zum Ort','Guide to the place'),guides(),'guides',T('Alle Guides','All guides'))}
         </div>
       </div>
+      ${panel('ck-pfaq',T(...FAQ),faq())}
       ${panel('ck-pext',T('Externe Tools','External tools'),extern())}
       <details class="ck-bmore"${MORE?' open':''}><summary>${T('Mehr: Flotte, Inventar, Karte, Werkstatt','More: fleet, inventory, map, workshop')}</summary>
         <div class="ck-board">
