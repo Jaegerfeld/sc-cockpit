@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.35.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Übersicht: „Projekt auf GitHub“.** Ein Knopf oben rechts neben „❓ So geht’s“ öffnet das Projekt mit Quelltext und Versionen auf GitHub.
+
 ## [0.34.0] – 2026-12-15
 
 ### Hinzugefügt

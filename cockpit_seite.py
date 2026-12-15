@@ -138,7 +138,8 @@ CSS = r"""
 #ck-main input[type=checkbox],#ck-main input[type=radio]{width:20px;height:20px}
 @media (max-width:719px){#fhManTabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin} #fhManTabs [role=tab]{flex:none;white-space:nowrap}}
 .ck-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;justify-content:space-between}
-.ck-headt{flex:1 1 320px;min-width:0} .ck-head .ck-help{flex:none;min-height:40px;margin:4px 0 14px;white-space:nowrap}
+.ck-headt{flex:1 1 320px;min-width:0} .ck-head .ck-help,.ck-head .ck-git{flex:none;min-height:40px;margin:4px 0 14px;white-space:nowrap}
+.ck-heada{flex:none;display:flex;flex-wrap:wrap;gap:0 8px;max-width:100%} .ck-head .ck-git{display:inline-flex;align-items:center;gap:8px;text-decoration:none} .ck-git svg{width:20px;height:20px;fill:currentColor;flex:none}
 .ck-state{padding:30px 4px;color:var(--muted)}
 .ck-state .btn{margin-top:10px;min-height:44px}
 .ck-rail{position:sticky;top:0;height:calc(100vh - 5px);overflow:auto;padding:16px 14px;border-left:1px solid var(--line);background:var(--panel)}
@@ -439,9 +440,10 @@ $('ck-nav').addEventListener('click',e=>{if(e.target.closest('.ck-tomerker')){e.
 // Head of every area (UX audit #2/#3): title, one sentence of purpose, and "How it works", which opens the
 // manual at the area's own section (help = [German heading, English heading] of ANLEITUNG.md / MANUAL.md).
 const biS=x=>Array.isArray(x)?`<span class="de">${x[0]}</span><span class="en">${x[1]}</span>`:x;
-function head(title,lede,help){
+// extra: further controls of this area, left of the help button (HTML).
+function head(title,lede,help,extra=''){
   return `<div class="ck-head"><div class="ck-headt"><h1>${biS(title)}</h1><p class="ck-lede">${biS(lede)}</p></div>
-    <button type="button" class="btn ck-help" data-help="${esc(help[0])}|${esc(help[1])}" aria-haspopup="dialog">❓ <span class="de">So geht’s</span><span class="en">How it works</span></button></div>`;}
+    <div class="ck-heada">${extra}<button type="button" class="btn ck-help" data-help="${esc(help[0])}|${esc(help[1])}" aria-haspopup="dialog">❓ <span class="de">So geht’s</span><span class="en">How it works</span></button></div></div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest('.ck-help'); if(!b) return; const [de,en]=b.dataset.help.split('|'), man=$('fhMan'); if(!man) return;
   man.click(); setTimeout(()=>{const t=[...document.querySelectorAll('#fhManTabs [role="tab"]')].find(x=>{const s=x.textContent.trim(); return s===de||s===en;}); if(t) t.click();},0);});
 // Page of an area that has not moved in yet: what is known from the shared data, and the tools that do the job today.
