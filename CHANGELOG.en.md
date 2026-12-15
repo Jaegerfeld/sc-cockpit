@@ -2,6 +2,12 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.41.2] – 2026-12-16
+
+### Changed
+
+- **Setting up the recorder: note on Python.** The “Data sources” panel now says that only the recorder needs Python, not the cockpit, and links to the download.
+
 ## [0.41.1] – 2026-12-15
 
 ### Fixed
