@@ -475,6 +475,11 @@ const biS=x=>Array.isArray(x)?`<span class="de">${x[0]}</span><span class="en">$
 function head(title,lede,help,extra=''){
   return `<div class="ck-head"><div class="ck-headt"><h1>${biS(title)}</h1><p class="ck-lede">${biS(lede)}</p></div>
     <div class="ck-heada">${extra}<button type="button" class="btn ck-help" data-help="${esc(help[0])}|${esc(help[1])}" aria-haspopup="dialog">❓ <span class="de">So geht’s</span><span class="en">How it works</span></button></div></div>`;}
+// "What's new?": the header kit renders #fhClMd; put the text of the page language there before its own click handler runs.
+let clDe=null;
+document.addEventListener('click',e=>{if(!e.target.closest('#fhNews')) return;
+  const md=$('fhClMd'), en=$('ckClEn'); if(!md||!en) return; if(clDe===null) clDe=md.textContent;
+  md.textContent=document.documentElement.lang==='en'?en.textContent:clDe;},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.ck-help'); if(!b) return; const [de,en]=b.dataset.help.split('|'), man=$('fhMan'); if(!man) return;
   man.click(); setTimeout(()=>{const t=[...document.querySelectorAll('#fhManTabs [role="tab"]')].find(x=>{const s=x.textContent.trim(); return s===de||s===en;}); if(!t) return; t.click(); t.scrollIntoView({block:'nearest',inline:'nearest'});
     // data-q = number of a question (### heading) in that section: show it at the top, marked, and move the focus there.
