@@ -496,8 +496,9 @@ function konto(){const b=bord(); if(!b) return noSession(); const v=view(), k=b.
 // Ship in use: the last ship of the newest session, matched to the fleet; with the component planner's top view.
 // The top view whose name (without the maker) lies wholly in the ship's name; the longest such name wins
 // ("Argo MOLE" for "ARGO_MOLE_Teach", "Anvil F7C Hornet Mk II" for "Hornet F7C Mk2").
+// The maker is dropped as one word; only Consolidated Outland has two (UEX: "C.O. Nomad", game: "CNOU_Nomad").
 const silOf=name=>{const want=new Set(shipWords(name)); if(!want.size||!UE.sil) return null; let best=null, n=0;
-  for(const s of UE.sil){const w=shipWords(s.n).slice(1); if(w.length>n&&w.every(x=>want.has(x))){best=s; n=w.length;}}
+  for(const s of UE.sil){const w=shipWords(s.n.replace(/^Consolidated Outland /,'CO ')).slice(1); if(w.length>n&&w.every(x=>want.has(x))){best=s; n=w.length;}}
   return best;};
 function schiff(){const b=bord(), lc=liveFresh()?lg(LM.ship):null; LIVE.shipShown=lc;
   // The ship in use: live from the telemetry while it reports one, else the last ship of the game log.
