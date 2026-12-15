@@ -1156,14 +1156,17 @@ function follow(){if(!el) return; el.setAttribute('data-theme',html.getAttribute
   for(const a of el.querySelectorAll('a[data-en]')){if(!a.dataset.de) a.dataset.de=a.getAttribute('href');
     a.setAttribute('href',C.lang()==='en'?a.dataset.en:a.dataset.de);}}
 // Reader: the chosen guide in a frame, with the way back and the way out next to its title.
+// The address carries the language: every guide remembers its own and would open in German otherwise.
+const inLang=u=>/^https:\/\/jaegerfeld\.github\.io\/sc-guides\/[^?#]+$/.test(u)?u+'?lang='+C.lang():u;
 function reader(){const r=node.querySelector('.ck-reader'), idx=node.querySelector('[data-idx]');
   idx.hidden=!!open; r.hidden=!open; if(!open){r.innerHTML=''; return;}
-  if(r.dataset.url!==open.url){r.dataset.url=open.url;
+  const url=inLang(open.url), title=Array.isArray(open.title)?T(...open.title):open.title;
+  if(r.dataset.url!==url){r.dataset.url=url;
     r.innerHTML=`<div class="ck-readbar"><button type="button" class="btn" data-back>← <span class="de">Alle Guides</span><span class="en">All guides</span></button>
       <b></b><a class="btn" target="_blank" rel="noopener"><span class="de">In neuem Tab</span><span class="en">In a new tab</span> <span aria-hidden="true">↗</span></a></div>
       <iframe referrerpolicy="no-referrer"></iframe>`;
-    r.querySelector('b').textContent=open.title; r.querySelector('a').href=open.url;
-    const f=r.querySelector('iframe'); f.title=open.title; f.src=open.url;}}
+    r.querySelector('b').textContent=title; r.querySelector('a').href=url;
+    const f=r.querySelector('iframe'); f.title=title; f.src=url;}}
 function start(host){
   node=document.createElement('div'); node.className='ck-guides';
   node.innerHTML=`${Cockpit.head('Guides',['Feldhandbücher und Flyer; ein Klick auf eine Karte öffnet den Guide.','Field handbooks and flyers; a click on a card opens the guide.'],['Guides','Guides'])}
@@ -1178,7 +1181,7 @@ function start(host){
   // Guide pages open in the reader; everything else (flyers, PDFs, other sites) leaves in a new tab.
   root.addEventListener('click',e=>{const a=e.target.closest('a[href]'); if(!a) return;
     const u=a.href; if(/^https:\/\/jaegerfeld\.github\.io\/sc-guides\/[^/?#]+\.html$/.test(u)){e.preventDefault();
-      open={url:u,title:(a.querySelector('h3')||a).textContent.trim()}; reader(); node.querySelector('[data-back]').focus(); window.scrollTo({top:0});}
+      const h=a.querySelector('h3')||a, part=k=>(h.querySelector(k)||h).textContent.trim(); open={url:u,title:[part('.de'),part('.en')]}; reader(); node.querySelector('[data-back]').focus(); window.scrollTo({top:0});}
     else {a.target='_blank'; a.rel='noopener';}});
   node.querySelector('.ck-reader').addEventListener('click',e=>{if(e.target.closest('[data-back]')){open=null; reader(); window.scrollTo({top:0});}});
   new MutationObserver(follow).observe(html,{attributes:true,attributeFilter:['data-theme']});

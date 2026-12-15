@@ -56,10 +56,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="theme-color" content="#0a0e14">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="description" content="Star Citizen Cockpit: Flotte, Fracht, Werkstatt, Guides und Pilot in einer App mit gemeinsamen Daten.">
-<script>/* Language and theme before the first paint. */
-(function(){try{var u=JSON.parse(localStorage.getItem('sc_cockpit_ui')||'null')||{},r=document.documentElement;
-  if(u.theme==='light'||u.theme==='dark')r.setAttribute('data-theme',u.theme);
-  if(u.lang==='en'||u.lang==='de'){r.setAttribute('lang',u.lang);r.setAttribute('data-lang',u.lang);}}catch(e){}})();</script>
+<script>/* Language and theme before the first paint: the stored choice, else the browser's language. */
+(function(){var u={},r=document.documentElement; try{u=JSON.parse(localStorage.getItem('sc_cockpit_ui')||'null')||{};
+  if(u.theme==='light'||u.theme==='dark')r.setAttribute('data-theme',u.theme);}catch(e){}
+  var l=u&&(u.lang==='en'||u.lang==='de')?u.lang:/^de/i.test(navigator.language||'')?'de':'en'; r.setAttribute('lang',l); r.setAttribute('data-lang',l);})();</script>
 <!--SD_FONTS-->
 <style>
 /*CK_CSS*/
@@ -77,7 +77,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button class="btn fh-btn" id="ck-backup" type="button" aria-haspopup="dialog">💾 <!--CK_BACKUP--></button>
       <a class="btn fh-btn" id="ck-offline" href="https://jaegerfeld.github.io/sc-cockpit/SC_Cockpit_Offline.zip">⬇ <!--CK_OFFLINE--></a>
     </div></details>
-    <p class="ck-fan"><!--CK_FAN--> · <a href="https://github.com/Jaegerfeld/sc-cockpit/blob/main/QUELLEN.md" target="_blank" rel="noopener"><!--CK_QUELLEN--></a></p>
+    <p class="ck-fan"><!--CK_FAN--> · <a class="de" href="https://github.com/Jaegerfeld/sc-cockpit/blob/main/QUELLEN.md" target="_blank" rel="noopener">Quellen</a><a class="en" href="https://github.com/Jaegerfeld/sc-cockpit/blob/main/QUELLEN.md#english" target="_blank" rel="noopener">Sources</a></p>
   </aside>
   <main class="ck-main" id="ck-main" aria-live="polite"></main>
   <aside class="ck-rail" id="ck-rail" aria-labelledby="ck-mh">
@@ -242,7 +242,7 @@ body.ck-norail #ck-railbody{display:none}
 .ck-bseg button+button{border-left:1px solid var(--line)}
 .ck-bseg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink)}
 .ck-bseg button:focus-visible{outline:2px solid var(--accent2);outline-offset:-2px}
-.ck-bship{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.4fr);gap:12px;align-items:center}
+.ck-bship{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.4fr);gap:12px;align-items:center} .ck-bship .ck-plist li{display:flex;flex-wrap:wrap;justify-content:space-between} .ck-bship .ck-plist span{margin-left:auto}
 .ck-bsil{width:100%;max-height:230px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}
 .ck-bsil path{fill:color-mix(in srgb,var(--accent) 10%,var(--panel2));stroke:var(--accent);stroke-width:6;stroke-linejoin:round}
 .ck-bnosil{display:flex;align-items:center;justify-content:center;min-height:140px;font-size:40px}
