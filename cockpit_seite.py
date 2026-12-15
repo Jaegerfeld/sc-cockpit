@@ -216,7 +216,7 @@ body.ck-norail #ck-railbody{display:none}
 .ck-pmore{margin:0;color:var(--muted);font-size:12.5px}
 .ck-big{margin:0;font-family:var(--disp);font-size:26px;font-weight:700} .ck-big small{font-family:var(--body);font-size:13.5px;font-weight:400;color:var(--muted)}
 .ck-plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.ck-plist li{display:grid;grid-template-columns:minmax(36%,1fr) auto;gap:0 10px;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
+.ck-plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}
 .ck-plist li:first-child{border-top:0}
 .ck-plist b{overflow-wrap:anywhere} .ck-plist small{grid-column:1;color:var(--muted);font-size:12.5px}
 .ck-plist span{grid-column:2;grid-row:1;color:var(--muted);font-size:13.5px;text-align:right}
@@ -242,7 +242,7 @@ body.ck-norail #ck-railbody{display:none}
 .ck-bseg button+button{border-left:1px solid var(--line)}
 .ck-bseg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink)}
 .ck-bseg button:focus-visible{outline:2px solid var(--accent2);outline-offset:-2px}
-.ck-bship{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.4fr);gap:12px;align-items:center}
+.ck-bship{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.4fr);gap:12px;align-items:center} .ck-bship .ck-plist li{display:flex;flex-wrap:wrap;justify-content:space-between} .ck-bship .ck-plist span{margin-left:auto}
 .ck-bsil{width:100%;max-height:230px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px}
 .ck-bsil path{fill:color-mix(in srgb,var(--accent) 10%,var(--panel2));stroke:var(--accent);stroke-width:6;stroke-linejoin:round}
 .ck-bnosil{display:flex;align-items:center;justify-content:center;min-height:140px;font-size:40px}

@@ -9,6 +9,7 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog]
 - **Start in der Sprache des Browsers.** Beim ersten Besuch zeigt das Cockpit Deutsch, wenn der Browser auf Deutsch steht, sonst Englisch. Deine Wahl mit DE/EN bleibt gemerkt.
 - **Guides in der Sprache des Cockpits.** Im englischen Cockpit öffnet ein Guide auf Englisch, im deutschen auf Deutsch. Bisher kam immer zuerst die deutsche Fassung.
 - **Englische Ansicht ohne deutsche Reste:** Gilde, Quellenzeile und Auftragstitel unter **Pilot → Ruf** sowie mehrere Hinweise an Knöpfen.
+- **Quellen auf Englisch:** Die Quellenliste gibt es jetzt vollständig auch auf Englisch; der Link „Sources“ führt direkt dorthin.
 
 ### Behoben
 

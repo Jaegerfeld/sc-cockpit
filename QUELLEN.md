@@ -1,5 +1,7 @@
 # Quellen und Drittanbieter · Sources and third parties
 
+[English version below](#english)
+
 Stand 06.12.2026. Das Cockpit holt fremde Daten **beim Bau** (Python-Skripte, `urllib`) und legt sie in die Seite. Im Browser lädt es zur Laufzeit nur Schriften, Bilder und zwei Bibliotheken nach (Tabelle 3).
 
 **Belegstufe der Spalte „Bedingungen“:** „gelesen“ = selbst nachgesehen am 06.12.2026; „nicht geprüft“ = keine Nutzungsbedingungen gefunden oder nicht gelesen.
@@ -52,4 +54,50 @@ Kostenlos, ohne Werbung, ohne Gebühren. Die Tools nutzen kein Material aus dem 
 
 ## English
 
-The cockpit fetches third-party data **at build time** and bakes it into the page; at run time it only loads fonts, images and two libraries. The tables above apply as they are: star-head.de, UEX, the Star Citizen Wiki API, seeknd (Wikelo), sc-market.space, Star Citizen game data (© CIG; numbers, IDs and names, plus the English mission descriptions verbatim – we know of no explicit permission for these), the German community translation of `global.ini`, and own screenshots. Images come from the Star Citizen Wiki (starcitizen.tools and the German star-citizen.wiki); images and game content © CIG. Many of these files are labelled CC BY-SA or CC0 “own work” on the wiki; we assume a bare screenshot or cut-out gives the uploader no rights of their own (assessment, not legal advice). Run-time downloads: Google Fonts (OFL), tesseract.js 5.1.1 (Apache-2.0) and qrcode-generator 1.4.4 (MIT) from jsDelivr with SRI. Terms of use of the data APIs were not checked unless marked “gelesen”. This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved. Free, no ads, no fees; no Fankit material is used.
+As of 6 December 2026, added to on 15 December 2026. The cockpit fetches third-party data **at build time** (Python scripts) and puts it into the page. In the browser it only loads fonts, images and two libraries (table 3).
+
+**Column “Terms”:** “not checked” means no terms of use were found or they were not read.
+
+### 1. Data
+
+| Source | What | Used for | Way | Terms |
+|---|---|---|---|---|
+| [star-head.de](https://star-head.de) (API `api.star-head.de`) | Commodities, shops, prices, places, blueprints with recipes | Routes & commodities, workshop (blueprints, Wikelo ore prices) | via the trade, blueprint and Wikelo planners | not checked |
+| [UEX](https://uexcorp.space) (API 2.0) | Ships with cargo hold, purchase and rental prices, terminals, commodities | Fleet, ship purchase, cargo ledger, stock value (offers) | `cockpit_bauen.py` (`vehicles`), ship purchase and trade planners | not checked |
+| [Star Citizen Wiki API](https://api.star-citizen.wiki) | Components with stats and UEX offers, item prices | Fleet / components, stock value | ship purchase and trade planners | not checked |
+| [seeknd – Wikelo](https://seeknd.github.io/Wikelo/) | Wikelo offers, recipes, exchange rates | Workshop / Wikelo | via the Wikelo planner | not checked |
+| [sc-market.space](https://sc-market.space) (API `game-data`) | Reputation ladders (only as an addition now) | Pilot / reputation | via the trade planner (`ruf_daten.py --sc-market`) | not checked |
+| Star Citizen game data (`Data.p4k` → `Game2.dcb`, `global.ini`) | Contracts, reputation amounts and ladders, blueprint pools, names and categories of the blueprints, commodity IDs, item catalogue, planets and moons of the map, cargo hold corrections | Pilot / reputation, workshop (origin), cargo / inventory, map | scripts in the trade, blueprint and ship purchase planners and `werkzeuge/spieldaten/karte_bauen.py` (→ `karte_spiel.json`), from our own game folder | © Cloud Imperium Games; we took numbers, IDs and names, plus the English mission descriptions verbatim (Pilot / reputation, text © CIG; we know of no explicit permission for these) |
+| German community translation of `global.ini` (SC-Deutsch, installed by the player) | Notes “# Ruf: … XP”, German rank names | Pilot / reputation (rank names, which ladder belongs to which organisation) | `ruf_daten.py` in the trade planner | not checked |
+| Own screenshots | mobiGlas reputation, trade consoles, menus | Reputation alignment, prices (screenshot reader), top views | by hand | own captures; game content © CIG |
+
+The page reads your own data (Game.log, balance recorder, ledger) in your browser only; none of it is sent anywhere (see README).
+
+### 2. Images
+
+| Source | What |
+|---|---|
+| [Star Citizen Wiki](https://starcitizen.tools) (`media.starcitizen.tools`) | Tile images of the workshop (about 1,000 files) |
+| [German Star Citizen Wiki](https://star-citizen.wiki) (`cdn.star-citizen.wiki`) | 78 tile images of the workshop |
+| Own captures | Tile images, top views |
+| [scminer.rocks](https://scminer.rocks), [erkul.games](https://www.erkul.games/), [verseguide.com](https://verseguide.com/) | Crops of the start pages as tile images of the links under “External tools” (captured 15 December 2026, VerseGuide from its PTU version of the same design, `bilder/extern/`); design and logos belong to the operators, terms of use not checked |
+
+**Images and game content © CIG, taken from the Star Citizen Wiki.** The images show items from the game (screenshots and cut-outs) and load from the wiki when you view them (linked, not copied).
+
+The wiki labels many of these files “own work” under CC BY-SA 4.0 or CC0 (all files queried on 6 December 2026: 606 × CC BY-SA, 236 × CC0, 205 × CIG/RSI, 24 without a label). We assume that a bare screenshot or cut-out gives the uploader no rights of their own and that the rights are with Cloud Imperium Games (assessment, not legal advice). If you made an image and want to be named, please open an issue in this repository.
+
+### 3. Loaded at run time
+
+| What | From | Licence | Used for |
+|---|---|---|---|
+| Fonts | Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | Exo 2 and Rajdhani, SIL Open Font License | Type; system fonts without a connection. Google sees your IP address. |
+| tesseract.js 5.1.1 | cdn.jsdelivr.net (with SRI checksum) | Apache-2.0 | Text recognition (reputation alignment, screenshot reader), on first use only. The library loads its core and language data by its own defaults (presumably from jsDelivr too, not checked) |
+| qrcode-generator 1.4.4 | cdn.jsdelivr.net (with SRI checksum) | MIT | QR code for the phone view, on first use only |
+
+### 4. Trademark and fan notice
+
+Wording that CIG prescribes for fan works (Fankit Agreement, section 2.7):
+
+> This site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights reserved.
+
+Free, no ads, no fees. The tools use no Fankit material; CIG tolerates game images, but there is no explicit permission for them (assessment, see RSI Terms of Service, section XIII).
