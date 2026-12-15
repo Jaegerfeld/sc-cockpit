@@ -74,6 +74,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <details class="ck-setd" id="ck-setd" open><summary><!--CK_SETSUM--></summary>
     <div class="fh ck-set">
       <!--CK_SETTINGS-->
+      <button class="btn fh-btn" id="ck-stream" type="button" aria-pressed="false"></button>
       <button class="btn fh-btn" id="ck-backup" type="button" aria-haspopup="dialog">💾 <!--CK_BACKUP--></button>
       <a class="btn fh-btn" id="ck-offline" href="https://jaegerfeld.github.io/sc-cockpit/SC_Cockpit_Offline.zip">⬇ <!--CK_OFFLINE--></a>
     </div></details>
@@ -129,7 +130,7 @@ CSS = r"""
 .ck-nav .ck-tomerker{display:none}
 .ck-setd{margin-top:auto} .ck-setd>summary{display:none}
 .ck-set{padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ck-set .fh-btn{flex:1 1 100%;text-align:left}
+.ck-set .fh-btn{flex:1 1 100%;text-align:left} .ck-set .fh-btn[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
 .ck-main{padding:22px 26px 60px;min-width:0}
 .ck-fan{margin:auto 0 0;font-size:12px;line-height:1.4;color:var(--muted)} .ck-fan a{color:inherit}
 .ck-main h1{font-family:var(--disp);font-size:30px;line-height:1.15;margin:0 0 6px}
@@ -403,6 +404,18 @@ $('langBtn').addEventListener('click',e=>{const b=e.target.closest('[data-lang]'
   root.setAttribute('lang',b.dataset.lang); root.setAttribute('data-lang',b.dataset.lang); ui({lang:b.dataset.lang}); redraw();});
 $('themeBtn').addEventListener('click',()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark'; root.setAttribute('data-theme',n); ui({theme:n});});
 
+/* ---------- streamer mode: the same switch as in Pilot → Sessions and Game.log (Handels-Planer) ---------- */
+// State: data-streamer on <html>; storage key sc_streamer. Whoever draws server, shard or names asks streamer().
+const SKEY='sc_streamer', streamer=()=>root.hasAttribute('data-streamer');
+try{if(localStorage.getItem(SKEY)==='1') root.setAttribute('data-streamer','');}catch(e){}
+function streamBtn(){const b=$('ck-stream'); b.setAttribute('aria-pressed',String(streamer())); b.textContent='🎥 '+T('Streamer-Modus: ','Streamer mode: ')+(streamer()?T('an','on'):T('aus','off'));
+  b.title=T('Verbirgt Server-Adresse, Shard, Spielernamen und Kennungen.','Hides server address, shard, player names and ids.');}
+function streamPut(v){root.toggleAttribute('data-streamer',v); document.dispatchEvent(new CustomEvent('sc:streamer'));}
+$('ck-stream').addEventListener('click',()=>{const v=!streamer(); try{if(v) localStorage.setItem(SKEY,'1'); else localStorage.removeItem(SKEY);}catch(e){} streamPut(v);});
+// Another window (or the trade planner online) switched: follow.
+addEventListener('storage',e=>{if(e.key===SKEY&&(e.newValue==='1')!==streamer()) streamPut(e.newValue==='1');});
+document.addEventListener('sc:streamer',()=>redraw());
+
 /* ---------- areas: registered by their own script file, loaded on first use ---------- */
 const REG={}, PEND={};
 let cur=null;
@@ -577,7 +590,7 @@ $('ck-bkfile').addEventListener('change',e=>{const f=e.target.files[0]; e.target
 
 /* ---------- redraw on changes ---------- */
 // Language switch or data change: static placeholder text, current area and rail follow.
-function redraw(){if($('ck-bk').open) bkDraw(); $('ck-mtext').placeholder=T('z. B. Hull B bei Area18 abholen','e.g. fetch the Hull B at Area18');
+function redraw(){streamBtn(); if($('ck-bk').open) bkDraw(); $('ck-mtext').placeholder=T('z. B. Hull B bei Area18 abholen','e.g. fetch the Hull B at Area18');
   const a=area(cur); if(a) document.title=`${T(a.de,a.en)} · SC Cockpit`; draw(); drawRail();}
 SCData.onChange(()=>{draw(); drawRail();});
 // Fleet changes made in this page (component planner) do not raise a storage event; pass them on.
