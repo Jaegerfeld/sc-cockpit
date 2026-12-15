@@ -91,15 +91,16 @@ You book cargo as in the trade planner: **+ Book cargo in**, click or drag a pos
 4. If you do not want to tick older rows one by one, **⏱ Set zero point …** sets a point in time (default: now). The inventory no longer offers what lies before it, without taking it over. **Take back zero point** brings it back. If the matching is still off, **Turn on from now (skip older)** turns it on with the zero point "now" right away.
 5. **🗑 Inventory: delete all …** empties the whole inventory; in the ledger **🗑 Cargo: delete all …** empties all cargo. A dialog asks first. **↶ Undo** brings everything back while the page stays open. Back up first with **Export JSON** or the **Backup**.
 
-## Pilot: reputation and sessions
+## Pilot: reputation, sessions and Game.log
 
-1. Open **Pilot**. At the top you switch between **Reputation** and **Sessions**.
+1. Open **Pilot**. At the top you switch between **Reputation**, **Sessions** and **Game.log**.
 2. **Load log folder …** reads `Game.log` and `logbackups` from your Star Citizen folder (LIVE or PTU). The files stay on your computer.
 3. **Reputation:** align rank and bar from the mobiGlas once per organisation, by hand or with **Align screenshots …**. After that the tab adds the completed missions from the logs and estimates the state.
 4. **Sessions:** shows shard, last place, ship and whether the game crashed, per session. A click on the place opens it in the cargo ledger.
-5. The **Overview** then shows the reputation (favourites first, then whoever is closest to the next rank) and the last session read.
+5. **Game.log:** shows the content of the game logs. Search in it, filter by errors and category, and follow it live if you like (with a remembered folder).
+6. The **Overview** then shows the reputation (favourites first, then whoever is closest to the next rank) and the last session read.
 
-The detailed manual for reputation and sessions is in the trade planner under "Manual + How-To"; the tabs are the same.
+The detailed manual for reputation, sessions and Game.log is in the trade planner under "Manual + How-To"; the tabs are the same.
 
 ## Workshop: blueprints and Wikelo
 

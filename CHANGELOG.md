@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.34.0] – 2026-12-15
+
+### Hinzugefügt
+
+- **Pilot: Reiter „Game.log“.** Zeigt den Inhalt der Spiel-Logs (aktuelles Log und Sicherungen): suchen, nach Fehlern und Kategorie filtern, eine Zeile im Zusammenhang ansehen, live mitlesen (Handels-Planer 1.70.0). Die Logs bleiben auf deinem Rechner.
+- **Flotte → Komponenten: Teile aus deinem Inventar.** Auswahl, Karten und Einkaufsliste zeigen, was du schon besitzt und wo es liegt; die Einkaufsliste und die Merker zählen nur noch, was fehlt. Dazu die **Lackierung** als eigener Steckplatz (Schiffskauf-Planer 1.25.0).
+
 ## [0.33.17] – 2026-12-10
 
 ### Behoben
