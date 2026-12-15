@@ -412,13 +412,15 @@ async function srcAct(k){const say=t=>{const s=document.getElementById('ck-live-
     else if(k==='lfolder'){LIVE.h=null; LIVE.perm=false; LIVE.d=null; await liveSet(null);}
   }catch(e){if(e&&e.name!=='AbortError') say(T('⚠ Das hat nicht geklappt. Liegt der Ordner unter C:\\Programme, sperrt Chrome ihn; dann die Dateien einzeln wählen.','⚠ That did not work. If the folder is under C:\\Program Files, Chrome blocks it; then pick the files on their own.'));}
   liveRead();}
+// Shard of a session; streamer mode hides it, because viewers could join the same server by it.
+const shardTxt=s=>s.shard&&document.documentElement.hasAttribute('data-streamer')?'🎥 '+T('verborgen','hidden'):esc(s.sname||s.shard||'–');
 function strip(){const b=bord(), k=b&&b.k;
   const cell=(v,l)=>`<div class="ck-bcell"><b>${v}</b><small>${l}</small></div>`;
   const bal=`<div id="ck-live-bal">${balCell()}</div>`, ctl=`<div class="ck-livectl" id="ck-live-ctl">${liveCtl()}</div>`, body=`<div id="ck-src">${srcBody()}</div>`;
   if(!k) return `<div class="ck-bstrip">${bal}<p class="ck-pempty">${T('Gewinn heute und je Sitzung zeigt die Kontostand-Aufzeichnung: den Kontostand-Rekorder einrichten und unter „📡 Datenquellen“ verbinden.','Profit today and per session comes from the balance recording: set up the balance recorder and connect it under “📡 Data sources”.')}</p>${ctl}${body}</div>`;
   return `<div class="ck-bstrip">${bal}
     ${cell(sgn(k.today),T('heute','today'))}${k.sess?cell(sgn(k.sess.d),T('diese Sitzung','this session')):''}
-    ${b.s.shard?cell(esc(b.s.sname||b.s.shard),'Shard'+(b.s.reg?' · '+esc(T(b.s.reg[0],b.s.reg[1])):'')):''}${ctl}${body}</div>`;}
+    ${b.s.shard?cell(shardTxt(b.s),'Shard'+(b.s.reg?' · '+esc(T(b.s.reg[0],b.s.reg[1])):'')):''}${ctl}${body}</div>`;}
 
 // Live rows of the ship panel: fuel, weapons, decoys. Older than STALE: grey with the time.
 const prettyItem=s=>String(s||'').replace(/_[A-Z]$/,'').replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').trim();
@@ -536,7 +538,7 @@ function sitzung(){const b=bord(); if(!b) return noSession(); const s=b.s;
   const tile=(v,l,cls)=>`<div class="ck-btile${cls?' '+cls:''}"><b>${v}</b><small>${l}</small></div>`;
   return `<div class="ck-btiles">
     ${tile(s.loc?(s.loc.id?C.jump('loc',s.loc.id,s.loc.n):esc(s.loc.n)):'–',T('letzter Ort','last place'))}
-    ${tile(esc(s.sname||s.shard||'–'),'Shard')}
+    ${tile(shardTxt(s),'Shard')}
     ${tile(s.end?dur(s.start,s.end):'–',T('Dauer','Duration'))}
     ${tile(`<span class="${end[1]}">${end[0]}</span>`,T('Ende','End'))}
     ${tile(lost.length?`<span class="ck-neg">💥 ${nf(lost.length)}</span>`:'0',T(lost.length===1?'Schiff verloren':'Schiffe verloren',lost.length===1?'ship lost':'ships lost'),lost.length?'warn':'')}

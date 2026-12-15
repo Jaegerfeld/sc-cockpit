@@ -90,6 +90,15 @@ Das Cockpit hat kein Konto und gleicht sich zwischen PCs nicht von selbst ab. Je
 - **An jedem PC einrichten:** den Ordner `StarCitizen` unter **📡 Datenquellen** und den Kontostand-Rekorder.
 - **Eigene Bilder:** Sie sind nicht in der Sicherung. Leg den Bilderordner dorthin, wo beide PCs ihn sehen, oder kopier ihn.
 
+### Was verbirgt der Streamer-Modus?
+
+Klick in der Seitenleiste auf **🎥 Streamer-Modus**. Er gilt im ganzen Cockpit. Er ersetzt Server-Adresse, Shard, Spielernamen, PC- und Windows-Namen sowie Kennungen durch „verborgen“ oder Platzhalter wie ‹Name›. Beim Kopieren einer Zeile aus dem Game.log gilt das auch.
+
+- **Sichtbar bleiben** Region, letzter Ort, Schiff und Kontostand.
+- **Namen anderer Spieler** erkennt der Modus nur dort, wo das Log sie als Spielernamen kennzeichnet. Sieh kurz nach, bevor du das Game.log auf Sendung zeigst.
+- **Die Dateien bleiben unverändert.** Wer dein `Game.log` bekommt, sieht alles.
+- Die Wahl gilt je Browser. Im Offline-Paket schaltest du ihn einmal eigens ein.
+
 ### Brauche ich eine Internetverbindung, und wozu?
 
 Mit dem **Offline-Paket** (unten in der Seitenleiste) startet das Cockpit ohne Internet. Flotte, Fracht, Inventar, Merker, Ruf und Logs gehen dann ohne Verbindung.
@@ -198,7 +207,7 @@ Fracht buchst du wie im Handels-Planer: **+ Fracht einbuchen**, Posten anklicken
 2. **Log-Ordner laden …** liest `Game.log` und `logbackups` aus deinem Star-Citizen-Ordner (LIVE oder PTU). Die Dateien bleiben auf deinem Rechner.
 3. **Ruf:** Gleich je Organisation einmal Rang und Balken aus dem mobiGlas ab, von Hand oder mit **Screenshots abgleichen …**. Danach zählt der Reiter die abgeschlossenen Missionen aus den Logs mit und schätzt den Stand.
 4. **Sitzungen:** zeigt je Sitzung Shard, letzten Ort, Schiff und ob das Spiel abgestürzt ist. Ein Klick auf den Ort öffnet ihn im Fracht-Logbuch.
-5. **Game.log:** zeigt den Inhalt der Spiel-Logs. Du suchst darin, filterst nach Fehlern und Kategorie und liest auf Wunsch live mit (mit gemerktem Ordner).
+5. **Game.log:** zeigt den Inhalt der Spiel-Logs. Du suchst darin, filterst nach Fehlern und Kategorie und liest auf Wunsch live mit (mit gemerktem Ordner). **🎥 Streamer-Modus** verbirgt hier und in den Sitzungen Server und Namen.
 6. Die **Übersicht** zeigt danach den Ruf (Favoriten zuerst, dann wer dem Aufstieg am nächsten ist) und die letzte gelesene Sitzung.
 
 Die ausführliche Anleitung zu Ruf, Sitzungen und Game.log steht im Handels-Planer unter „Anleitung + How-To“; die Reiter sind dieselben.

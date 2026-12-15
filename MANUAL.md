@@ -90,6 +90,15 @@ The cockpit has no account and does not sync between PCs by itself. Every PC has
 - **Set up on each PC:** the `StarCitizen` folder under **📡 Data sources** and the balance recorder.
 - **Your own pictures:** they are not in the backup. Keep the picture folder where both PCs can see it, or copy it.
 
+### What does streamer mode hide?
+
+Click **🎥 Streamer mode** in the sidebar. It applies to the whole cockpit. It replaces server address, shard, player names, PC and Windows name and ids with “hidden” or placeholders such as ‹name›. This also applies when you copy a line from the Game.log.
+
+- **Still visible:** region, last place, ship and balance.
+- **Names of other players** are recognised only where the log marks them as player names. Take a quick look before you show the Game.log on air.
+- **The files stay unchanged.** Anyone who gets your `Game.log` sees everything.
+- The choice applies per browser. In the offline package you switch it on once separately.
+
 ### Do I need an internet connection, and what for?
 
 With the **offline package** (at the bottom of the sidebar) the cockpit starts without internet. Fleet, cargo, inventory, reminders, reputation and logs then work without a connection.
@@ -198,7 +207,7 @@ You book cargo as in the trade planner: **+ Book cargo in**, click or drag a pos
 2. **Load log folder …** reads `Game.log` and `logbackups` from your Star Citizen folder (LIVE or PTU). The files stay on your computer.
 3. **Reputation:** align rank and bar from the mobiGlas once per organisation, by hand or with **Align screenshots …**. After that the tab adds the completed missions from the logs and estimates the state.
 4. **Sessions:** shows shard, last place, ship and whether the game crashed, per session. A click on the place opens it in the cargo ledger.
-5. **Game.log:** shows the content of the game logs. Search in it, filter by errors and category, and follow it live if you like (with a remembered folder).
+5. **Game.log:** shows the content of the game logs. Search in it, filter by errors and category, and follow it live if you like (with a remembered folder). **🎥 Streamer mode** hides server and names here and in the sessions.
 6. The **Overview** then shows the reputation (favourites first, then whoever is closest to the next rank) and the last session read.
 
 The detailed manual for reputation, sessions and Game.log is in the trade planner under "Manual + How-To"; the tabs are the same.
