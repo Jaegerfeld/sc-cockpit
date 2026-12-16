@@ -2,6 +2,24 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.44.0] – 2026-12-16
+
+### Hinzugefügt
+
+- **Gecraftete Schiffsteile verwalten.** Unter Fracht → Inventar trägst du mit „🛠 Gecraftet“ die grünen Werte aus dem Spiel ein; das Cockpit rechnet daraus die Materialqualität (Handels-Planer 1.82.0).
+- **Stücke den Schiffen zuweisen.** Unter Flotte → Komponenten stehen deine gecrafteten Teile oben in der Auswahl. Ein Klick setzt das Stück ein, und vor einem Umzug aus einem anderen Schiff fragt der Planer nach (Schiffskauf-Planer 1.34.0). Das Inventar zeigt, wo es steckt.
+
+### Geändert
+
+- **Inventar-Filter nach Art und Unterart,** mit denselben Arten wie in der Auswahl, was aus dem Log übernommen wird. Mehrere gelten zugleich (Handels-Planer 1.83.0).
+- **Karte und Guides** zählen gecraftete Teile, die eingebaut sind oder die du dabeihast, nicht mehr als Gegenstand am Ort.
+
+## [0.43.1] – 2026-12-16
+
+### Behoben
+
+- **Komponenten: Qualität rechnet jetzt wie das Spiel.** Heben zwei Materialplätze denselben Wert, zählen ihre Änderungen zusammen, statt sich zu multiplizieren. Die Werte lagen bei hoher Qualität etwas zu hoch (Schiffskauf-Planer 1.33.1).
+
 ## [0.43.0] – 2026-12-16
 
 ### Hinzugefügt

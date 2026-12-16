@@ -2,6 +2,24 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.44.0] – 2026-12-16
+
+### Added
+
+- **Managing crafted ship parts.** Under Cargo → Inventory, “🛠 Crafted” takes the green values from the game; the cockpit works out the material quality (Trade Planner 1.82.0).
+- **Assigning pieces to ships.** Under Fleet → Components your crafted parts are at the top of the selection. A click fits the piece, and the planner asks before moving it from another ship (Ship Purchase Planner 1.34.0). The inventory shows where it is.
+
+### Changed
+
+- **Inventory filters by kind and sub-kind,** the same kinds as in the selection of what is taken over from the log. Several apply at once (Trade Planner 1.83.0).
+- **Map and guides** no longer count crafted parts that are fitted or carried as an item at the place.
+
+## [0.43.1] – 2026-12-16
+
+### Fixed
+
+- **Components: quality now calculates like the game.** Where two material slots raise the same value, their changes add up instead of being multiplied. The values were slightly too high at high quality (Ship Purchase Planner 1.33.1).
+
 ## [0.43.0] – 2026-12-16
 
 ### Added
