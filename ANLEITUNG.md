@@ -169,7 +169,9 @@ Merker mit dem Zusatz „automatisch“ kommen aus der Einkaufsliste eines Schif
 4. Änderst du die Bestückung danach, passen sich die offenen Merker von selbst an. Abgehakte Merker bleiben, auch wenn du das Teil wieder ausbaust.
 5. **Merker nicht mehr führen** beendet das für dieses Schiff und nimmt dessen offene Merker aus der Liste.
 
-**Gecraftete Teile:** Stell in der Auswahl **Rechnen mit Qualität** auf die Qualität deines Materials; 500 ist normal, also wie gekauft. Ein Klick baut das Teil mit dieser Qualität ein. **Qualitätsstufen** unter einem Teil zeigt alle Stufen, das Material je Platz und was es bewirkt. Solche Teile stehen unter **Selbst craften** statt auf der Einkaufsliste, und der Merker dazu trägt den Zusatz „craften“. Gerechnet wird mit derselben Qualität auf jedem Materialplatz.
+**Gecraftete Teile:** Stell in der Auswahl **Rechnen mit Qualität** auf die Qualität deines Materials; 500 ist normal, also wie gekauft. Ein Klick baut das Teil mit dieser Qualität ein. **Qualitätsstufen** unter einem Teil zeigt alle Stufen, das Material je Platz und was es bewirkt. Solche Teile stehen unter **Selbst craften** statt auf der Einkaufsliste, und der Merker dazu trägt den Zusatz „craften“. Gerechnet wird dabei mit derselben Qualität auf jedem Materialplatz.
+
+**Deine gecrafteten Teile:** Klick unter **Fracht → Inventar** beim Teil auf **🛠 Gecraftet** und tipp die grünen Zahlen ab, die das Spiel unten am Teil zeigt. Das Cockpit rechnet daraus die Qualität je Materialplatz. Danach steht das Stück in der Komponenten-Auswahl ganz oben. Ein Klick weist es dem Platz zu; steckt es schon in einem anderen Schiff, fragt der Planer vor dem Umzug. Das Inventar zeigt unter **eingesetzt in**, wo es ist.
 
 Merker gibt es nur für Schiffe deiner Flotte. Ein Schiff in der Vorschau fügst du zuerst mit **+ zu meinen Schiffen** hinzu.
 

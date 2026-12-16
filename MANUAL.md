@@ -169,7 +169,9 @@ Reminders marked "automatic" come from the shopping list of a ship (see "Fleet a
 4. If you change the loadout afterwards, the open reminders follow by themselves. Ticked reminders stay, even if you remove the part again.
 5. **Stop keeping reminders** ends this for the ship and takes its open reminders off the list.
 
-**Crafted parts:** in the selection, set **Calculate with quality** to the quality of your material; 500 is normal, as bought. A click fits the part with that quality. **Quality levels** below a part shows all levels, the material per slot and what it does. Such parts appear under **To craft yourself** instead of on the shopping list, and their reminder is marked “craft”. The calculation uses the same quality in every material slot.
+**Crafted parts:** in the selection, set **Calculate with quality** to the quality of your material; 500 is normal, as bought. A click fits the part with that quality. **Quality levels** below a part shows all levels, the material per slot and what it does. Such parts appear under **To craft yourself** instead of on the shopping list, and their reminder is marked “craft”. This calculation uses the same quality in every material slot.
+
+**Your crafted parts:** under **Cargo → Inventory** click **🛠 Crafted** at the part and type the green numbers the game shows at the bottom of the part. The cockpit works out the quality per material slot. The piece then appears at the very top of the component selection. A click assigns it to the slot; if it already sits in another ship, the planner asks before moving it. The inventory shows under **fitted in** where it is.
 
 Reminders are kept for ships of your fleet only. Add a ship in preview with **+ add to my ships** first.
 

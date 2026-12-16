@@ -85,7 +85,7 @@ const bodyOf=p=>p.pl?(KD.alias[p.sys+'|'+norm(p.pl)]||p.pl):(p.orb&&!/gateway|la
 // What lies where, from the shared browser data (cargo ledger, items, parked ships, reminders, last session).
 function state(){const led=read('scha_ledger_v1')||{}, by={}, add=(loc,k,v)=>{if(!loc) return; const e=by[loc]||(by[loc]={scu:0,it:0,sh:0,mk:0}); e[k]+=v;};
   for(const p of led.stock||[]) if(p&&p.l&&p.n>0) add(p.l,'scu',(+p.z||0)*(+p.n||0));
-  for(const x of led.items||[]) if(x&&x.l) add(x.l,'it',1);
+  for(const x of led.items||[]) if(x&&x.l&&!x.o) add(x.l,'it',1);  // o: crafted part out of the storage (fitted or carried)
   for(const k in led.at||{}) if(led.at[k]&&led.at[k].l) add(led.at[k].l,'sh',1);
   // A reminder belongs to its ledger place, or to the place whose name ends its shop text ("… - Area 18 (Stanton)").
   const byName={}; for(const p of KD.places) byName[norm(p.n)]='p:'+p.id;
@@ -194,7 +194,7 @@ function todo(){const open=SCData.open(), fleet=window.SCFleet?SCFleet.read().sh
         const meta=[f?'🚀 '+C.jump('ship',f.id,f.name||f.model):'',m.shop?esc(String(m.shop).split(' - ')[0]):'',m.price?`${nf(m.price*(m.n||1))} aUEC`:''].filter(Boolean).join(' · ');
         return `<li><label><input type="checkbox" data-id="${esc(m.id)}"> <span>${m.n>1?esc(m.n)+' × ':''}${esc(m.text)}</span></label>${meta?`<small>${meta}</small>`:''}</li>`;}).join('')}</ul></div>`;}).join('');}
 
-// Swapped parts of a loadout the player does not have yet: [to buy, to craft]. "uuid.900" is a part crafted with quality 900.
+// Swapped parts of a loadout the player does not have yet: [to buy, to craft]. "uuid.900" is a part crafted with quality 900, "uuid.664.616.616" one with a quality per material slot.
 const missing=(ff,hv)=>{const t=Object.keys(ff).filter(k=>hv[k]!==ff[k]), c=t.filter(k=>String(ff[k]).includes('.')).length; return [t.length-c,c];};
 // Fleet: every ship with what is known about it across the areas.
 function flotte(){const fleet=window.SCFleet?SCFleet.read().ships:[], led=read('scha_ledger_v1'), kp=read('scsk_kp'), open=SCData.open();
@@ -608,7 +608,7 @@ const panel=(cls,title,body,key,linkTxt)=>`<section class="ck-panel ${cls}"><h2>
 // Map: in which systems something of yours lies (places with cargo, items or parked ships).
 function karte(){const led=read('scha_ledger_v1')||{}, locs=new Set();
   for(const p of led.stock||[]) if(p&&p.l&&p.l[0]==='p'&&p.n>0) locs.add(p.l);
-  for(const x of led.items||[]) if(x&&x.l&&x.l[0]==='p') locs.add(x.l);
+  for(const x of led.items||[]) if(x&&x.l&&!x.o&&x.l[0]==='p') locs.add(x.l);
   for(const k in led.at||{}) if(led.at[k]&&led.at[k].l) locs.add(led.at[k].l);
   if(!locs.size) return `<p class="ck-pempty">${T('Die Karte zeigt je System, wo deine Fracht, Gegenstände und Schiffe liegen.','The map shows per system where your cargo, items and ships are.')}</p>`;
   const by={}; for(const l of locs){const s=l.slice(2).split('|')[0]; by[s]=(by[s]||0)+1;}
@@ -647,7 +647,7 @@ function guides(){const g=UE.guides||[], led=read('scha_ledger_v1')||{}, bd=bord
   if(led.home) src.push([nm(led.home),T('Homebase','home base')]);
   for(const f of led.fav||[]) src.push([nm(f),T('Favorit','favourite')]);
   for(const p of (led.stock||[]).filter(p=>p&&p.l&&p.l[0]==='p'&&p.n>0)) src.push([nm(p.l),T('Fracht','cargo')]);
-  for(const x of led.items||[]) if(x.l&&x.l[0]==='p') src.push([nm(x.l),T('Gegenstände','items')]);
+  for(const x of led.items||[]) if(x.l&&!x.o&&x.l[0]==='p') src.push([nm(x.l),T('Gegenstände','items')]);
   for(const k in led.at||{}) src.push([nm(led.at[k].l),T('Schiff','ship')]);
   if(sess&&sess.loc) src.push([sess.loc.n,T('letzte Sitzung','last session')]);
   const hits=[]; for(const x of g){const m=src.find(([n])=>x.k.some(k=>n.toLowerCase().includes(k.toLowerCase()))); if(m) hits.push({...x,place:m[0],why:m[1]});}
