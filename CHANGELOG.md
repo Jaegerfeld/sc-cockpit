@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.43.1] – 2026-12-16
+
+### Behoben
+
+- **Komponenten: Qualität rechnet jetzt wie das Spiel.** Heben zwei Materialplätze denselben Wert, zählen ihre Änderungen zusammen, statt sich zu multiplizieren. Die Werte lagen bei hoher Qualität etwas zu hoch (Schiffskauf-Planer 1.33.1).
+
 ## [0.43.0] – 2026-12-16
 
 ### Hinzugefügt

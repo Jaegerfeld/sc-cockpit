@@ -2,6 +2,12 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.43.1] – 2026-12-16
+
+### Fixed
+
+- **Components: quality now calculates like the game.** Where two material slots raise the same value, their changes add up instead of being multiplied. The values were slightly too high at high quality (Ship Purchase Planner 1.33.1).
+
 ## [0.43.0] – 2026-12-16
 
 ### Added
