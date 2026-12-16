@@ -299,6 +299,21 @@ def handel_dir() -> Path:
     return src
 
 
+def recorder_version() -> dict | None:
+    """Newest version of the balance recorder for the note on the overview; None without the file.
+
+    Returns:
+        ``{"v", "ab", "de", "en"}``: version, oldest version that may be put off, what is new.
+    """
+    try:
+        d = json.loads((handel_dir() / "werkzeuge" / "rekorder_version.json").read_text(encoding="utf-8"))
+        return {"v": d["version"], "ab": d["noetig_ab"], "de": d["neu"]["de"], "en": d["neu"]["en"]}
+    except (ImportError, OSError, ValueError, KeyError) as e:
+        print(f"  Hinweis: Rekorder-Fassung nicht gelesen ({e}); die Übersicht zeigt keinen Update-Hinweis.",
+              file=sys.stderr)
+        return None
+
+
 #: Published data of the workshop planners; ``--cache`` reads the local clones instead.
 BAUPLAN_DATA = "https://jaegerfeld.github.io/StarCitizen-Bauplan-Planer/data.json"
 WIKELO_DATA = "https://jaegerfeld.github.io/StarCitizen-Wikelo-Planer/data.json"
@@ -341,6 +356,7 @@ def overview_data(use_cache: bool) -> dict:
         The data as a dict for the overview script.
     """
     out: dict = {"prices": None, "route": None, "bp": None, "wk": None, "sil": None,
+                 "rek": recorder_version(),
                  "guides": [{"k": k, "f": f, "n": n} for k, f, n in GUIDE_PLACES],
                  "ext": {p.stem: "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
                          for p in sorted((HERE / "bilder" / "extern").glob("*.jpg"))}}
