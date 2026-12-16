@@ -11,6 +11,7 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog]
 
 ### Geändert
 
+- **Inventar-Filter nach Art und Unterart,** mit denselben Arten wie in der Auswahl, was aus dem Log übernommen wird. Mehrere gelten zugleich (Handels-Planer 1.83.0).
 - **Karte und Guides** zählen gecraftete Teile, die eingebaut sind oder die du dabeihast, nicht mehr als Gegenstand am Ort.
 
 ## [0.43.1] – 2026-12-16

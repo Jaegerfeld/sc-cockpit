@@ -11,6 +11,7 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 
 ### Changed
 
+- **Inventory filters by kind and sub-kind,** the same kinds as in the selection of what is taken over from the log. Several apply at once (Trade Planner 1.83.0).
 - **Map and guides** no longer count crafted parts that are fitted or carried as an item at the place.
 
 ## [0.43.1] – 2026-12-16
