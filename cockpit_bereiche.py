@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       26.11.2026
+# Geändert:       16.12.2026
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -194,14 +194,16 @@ function todo(){const open=SCData.open(), fleet=window.SCFleet?SCFleet.read().sh
         const meta=[f?'🚀 '+C.jump('ship',f.id,f.name||f.model):'',m.shop?esc(String(m.shop).split(' - ')[0]):'',m.price?`${nf(m.price*(m.n||1))} aUEC`:''].filter(Boolean).join(' · ');
         return `<li><label><input type="checkbox" data-id="${esc(m.id)}"> <span>${m.n>1?esc(m.n)+' × ':''}${esc(m.text)}</span></label>${meta?`<small>${meta}</small>`:''}</li>`;}).join('')}</ul></div>`;}).join('');}
 
+// Swapped parts of a loadout the player does not have yet: [to buy, to craft]. "uuid.900" is a part crafted with quality 900.
+const missing=(ff,hv)=>{const t=Object.keys(ff).filter(k=>hv[k]!==ff[k]), c=t.filter(k=>String(ff[k]).includes('.')).length; return [t.length-c,c];};
 // Fleet: every ship with what is known about it across the areas.
 function flotte(){const fleet=window.SCFleet?SCFleet.read().ships:[], led=read('scha_ledger_v1'), kp=read('scsk_kp'), open=SCData.open();
   if(!fleet.length) return `<p class="ck-pempty">${T('Noch kein Schiff. Unter „Flotte“ wählst du deine Schiffe.','No ship yet. Pick your ships under “Fleet”.')}</p>`;
   const rows=fleet.slice(0,6).map(f=>{const scu=(led&&Array.isArray(led.stock)?led.stock:[]).filter(p=>p&&p.l==='s:'+f.id).reduce((a,p)=>a+(+p.z||0)*(+p.n||0),0);
-    const ff=kp&&kp.fit&&kp.fit[f.id]||{}, hv=kp&&kp.have&&kp.have[f.id]||{}, fit=Object.keys(ff).length, buy=Object.keys(ff).filter(k=>hv[k]!==ff[k]).length, mk=open.filter(m=>m.ship===f.id).length;
+    const ff=kp&&kp.fit&&kp.fit[f.id]||{}, hv=kp&&kp.have&&kp.have[f.id]||{}, fit=Object.keys(ff).length, [buy,craft]=missing(ff,hv), mk=open.filter(m=>m.ship===f.id).length;
     // Where the ship stands, as the cargo ledger knows it (scha_ledger_v1.at).
     const at=led&&led.at&&led.at[f.id]&&typeof led.at[f.id].l==='string'?led.at[f.id].l:null, pl=at?at.slice(2).split('|').pop():'';
-    const bits=[at?'📍 '+C.jump('loc',at,pl):'',fit?(buy?T(`🛒 ${buy} ${buy===1?'Teil':'Teile'} zu kaufen`,`🛒 ${buy} ${buy===1?'part':'parts'} to buy`):T(`${fit} ${fit===1?'Teil':'Teile'} getauscht, alles vorhanden`,`${fit} ${fit===1?'part':'parts'} swapped, all owned`)):'',scu?`${nf(scu)} SCU ${T('an Bord','aboard')}`:'',mk?`☑ ${mk} ${T('Merker',mk===1?'reminder':'reminders')}`:''].filter(Boolean);
+    const bits=[at?'📍 '+C.jump('loc',at,pl):'',fit?(buy||craft?[buy?T(`🛒 ${buy} ${buy===1?'Teil':'Teile'} zu kaufen`,`🛒 ${buy} ${buy===1?'part':'parts'} to buy`):'',craft?T(`🛠 ${craft} zu craften`,`🛠 ${craft} to craft`):''].filter(Boolean).join(' · '):T(`${fit} ${fit===1?'Teil':'Teile'} getauscht, alles vorhanden`,`${fit} ${fit===1?'part':'parts'} swapped, all owned`)):'',scu?`${nf(scu)} SCU ${T('an Bord','aboard')}`:'',mk?`☑ ${mk} ${T('Merker',mk===1?'reminder':'reminders')}`:''].filter(Boolean);
     const ref={kind:'Schiff',id:f.id,model:f.model,name:f.name}, own=SCBilder.url(ref);
     return `<li class="ck-fli"><button type="button" class="ck-fpic" ${SCBilder.attr(ref)} aria-label="${esc(T('Bild zuordnen:','Assign picture:')+' '+(f.name||f.model))}">${own?`<img src="${own}" alt="">`:'🖼'}</button><b>${C.jump('ship',f.id,f.name||f.model)}</b>${f.name?`<small>${esc(f.model)}</small>`:''}<span>${bits.length?bits.join(' · '):T('Standard, leer','stock, empty')}</span></li>`;}).join('');
   return `<ul class="ck-plist">${rows}</ul>${fleet.length>6?`<p class="ck-pmore">${T(`und ${fleet.length-6} weitere`,`and ${fleet.length-6} more`)}</p>`:''}`;}
@@ -548,11 +550,11 @@ function schiff(){const b=bord(), lc=liveFresh()?lg(LM.ship):null; LIVE.shipShow
     :`<li><b>${T('zuletzt genutzt','last used')}</b><span>${tOnly(sh.t)}${b.s.ended==='open'?'':' · '+T('Sitzung beendet','session ended')}</span></li>`];
   if(f){const at=led&&led.at&&led.at[f.id]&&typeof led.at[f.id].l==='string'?led.at[f.id].l:null;
     const scu=(led&&Array.isArray(led.stock)?led.stock:[]).filter(p=>p&&p.l==='s:'+f.id).reduce((a,p)=>a+(+p.z||0)*(+p.n||0),0);
-    const ff=kp&&kp.fit&&kp.fit[f.id]||{}, hv=kp&&kp.have&&kp.have[f.id]||{}, buy=Object.keys(ff).filter(x=>hv[x]!==ff[x]).length, mk=SCData.open().filter(m=>m.ship===f.id).length;
+    const ff=kp&&kp.fit&&kp.fit[f.id]||{}, hv=kp&&kp.have&&kp.have[f.id]||{}, [buy,craft]=missing(ff,hv), mk=SCData.open().filter(m=>m.ship===f.id).length;
     rows.push(`<li><b>${T('In der Flotte','In the fleet')}</b><span>${C.jump('ship',f.id,f.name||f.model)}</span></li>`);
     rows.push(`<li><b>${T('Standort laut Logbuch','Place per the ledger')}</b><span>${at?C.jump('loc',at,at.slice(2).split('|').pop()):'–'}</span></li>`);
     rows.push(`<li><b>${T('Fracht laut Logbuch','Cargo per the ledger')}</b><span>${scu?C.jump('loc','s:'+f.id,nf(scu)+' SCU'):T('leer','empty')}</span></li>`);
-    rows.push(`<li><b>${T('Bestückung','Loadout')}</b><span>${Object.keys(ff).length?(buy?T(`${buy} ${buy===1?'Teil':'Teile'} zu kaufen`,`${buy} ${buy===1?'part':'parts'} to buy`):T('alles vorhanden','all in place')):T('Standard','stock')}</span></li>`);
+    rows.push(`<li><b>${T('Bestückung','Loadout')}</b><span>${Object.keys(ff).length?(buy||craft?[buy?T(`${buy} ${buy===1?'Teil':'Teile'} zu kaufen`,`${buy} ${buy===1?'part':'parts'} to buy`):'',craft?T(`${craft} zu craften`,`${craft} to craft`):''].filter(Boolean).join(' · '):T('alles vorhanden','all in place')):T('Standard','stock')}</span></li>`);
     if(mk) rows.push(`<li><b>${T('Offene Merker','Open reminders')}</b><span>${nf(mk)}</span></li>`);}
   else rows.push(`<li><b>${T('Nicht in deiner Flotte','Not in your fleet')}</b><span><a class="ck-jump" href="#/flotte">${T('Flotte','Fleet')}</a></span></li>`);
   // Own picture of the ship (SCBilder), else the top view; a click on it assigns another one.
