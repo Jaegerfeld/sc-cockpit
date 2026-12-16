@@ -2,6 +2,13 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.43.0] – 2026-12-16
+
+### Added
+
+- **Components: calculate with quality.** In the selection of a slot you set the quality a part is crafted with. Values, totals and link follow, and below each part you can unfold all quality levels (Ship Purchase Planner 1.33.0).
+- **“To craft yourself”** below the shopping list names the planned parts with quality and material. The overview counts them separately from the parts to buy.
+
 ## [0.42.0] – 2026-12-16
 
 ### Added

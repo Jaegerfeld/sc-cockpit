@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.43.0] – 2026-12-16
+
+### Hinzugefügt
+
+- **Komponenten: Rechnen mit Qualität.** In der Auswahl eines Steckplatzes stellst du ein, mit welcher Qualität ein Teil gecraftet ist. Werte, Summen und Link rechnen mit, und unter jedem Teil lassen sich alle Qualitätsstufen aufklappen (Schiffskauf-Planer 1.33.0).
+- **„Selbst craften“** unter der Einkaufsliste nennt die geplanten Teile mit Qualität und Material. Die Übersicht zählt sie getrennt von den Teilen, die zu kaufen sind.
+
 ## [0.42.0] – 2026-12-16
 
 ### Hinzugefügt
