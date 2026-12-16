@@ -2,6 +2,13 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.42.0] – 2026-12-16
+
+### Added
+
+- **Note on a new version of the recorder.** If your balance recorder is outdated, the top of the overview now says so: what is new, the download and the three steps. “Later” hides the note until the next version.
+- **Version of the recorder** under “📡 Data sources”, from recorder 2.0.0 on.
+
 ## [0.41.2] – 2026-12-16
 
 ### Changed

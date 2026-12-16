@@ -277,7 +277,9 @@ async function liveInit(){LIVE.started=true; if(!LOK) return liveDraw(); const h
   await szGet(); livePoll();}
 // Own file first (chosen on its own), else zustand.json in the Star Citizen folder.
 async function liveRead(){let h=LIVE.h&&LIVE.perm?LIVE.h:null;
-  if(!h&&!LIVE.h){LIVE.fh=SZ&&SZ.folderFile?await SZ.folderFile('zustand.json'):null; h=LIVE.fh;}
+  if(!h&&!LIVE.h){LIVE.fh=SZ&&SZ.folderFile?await SZ.folderFile('zustand.json'):null; h=LIVE.fh;
+    // No zustand.json: the date of the balance file tells whether a recorder from before 1.46.0 is in use (recOld).
+    if(!h&&!LIVE.kt&&SZ&&SZ.folderFile){const k=await SZ.folderFile('kontostand.jsonl'); if(k) try{LIVE.kt=(await k.getFile()).lastModified;}catch(e){}}}
   if(!h){liveDraw(); return;}
   try{const j=JSON.parse(await (await h.getFile()).text()); if(j&&typeof j==='object'){LIVE.d=j; LIVE.err='';}}
   catch(e){LIVE.err=e&&e.name==='NotFoundError'?T('Datei nicht gefunden (verschoben?). „Andere Datei …“ wählt sie neu.','File not found (moved?). “Other file …” picks it again.')
@@ -316,6 +318,32 @@ const liveTxt=()=>!LIVE.d?T('noch keine Daten','no data yet')
   :LIVE.d.verbunden===false?T(`Spiel getrennt · Stand ${tSec(LIVE.d.t)}`,`game disconnected · as of ${tSec(LIVE.d.t)}`)
   :liveFresh()?`<span class="ck-livedot" aria-hidden="true"></span>live · ${tSec(LIVE.d.t)}`
   :T(`Stand ${tSec(LIVE.d.t)} – läuft der Rekorder?`,`as of ${tSec(LIVE.d.t)} – is the recorder running?`);
+// ---------- new version of the recorder ----------
+// UE.rek: newest version at the time of the build. The recorder writes its own into zustand.json since 2.0.0;
+// without it (or without zustand.json next to the balance file, before 1.46.0) it is an older one. Only players
+// whose recorder wrote within the last 30 days are told. "Later" hides the note until the next version, except
+// when the installed one is older than UE.rek.ab (it no longer works properly).
+const RLATER='sc_rekorder_spaeter', RDAYS=30*864e5;
+const vcmp=(a,b)=>{const x=String(a).split('.'), y=String(b).split('.'); for(let i=0;i<3;i++){const d=(+x[i]||0)-(+y[i]||0); if(d) return d;} return 0;};
+// {have: installed version or '' when older than 2.0.0, must} if there is a newer one, else null.
+function recOld(){const R=UE.rek; if(!R) return null;
+  let have='', t=LIVE.kt; if(LIVE.d){have=LIVE.d.rekorder||''; t=Date.parse(LIVE.d.t);} else if(LIVE.h||LIVE.fh) return null;
+  if(!(Date.now()-t<RDAYS)||vcmp(have||0,R.v)>=0) return null;
+  return {have,must:vcmp(have||0,R.ab)<0};}
+let RHOW=false;
+function recNote(){const o=recOld(), R=UE.rek; if(!o) return '';
+  if(!o.must){try{if(localStorage.getItem(RLATER)===R.v) return '';}catch(e){}}
+  const bat=T('Aktualisieren.bat','Update.bat');
+  return `<section class="ck-recnew${o.must?' must':''}" aria-labelledby="ck-recnewh">
+    <h2 id="ck-recnewh">⬆ ${o.must?T(`Dein Kontostand-Rekorder braucht ein Update auf ${esc(R.v)}`,`Your balance recorder needs an update to ${esc(R.v)}`):T(`Neue Fassung deines Kontostand-Rekorders: ${esc(R.v)}`,`New version of your balance recorder: ${esc(R.v)}`)}</h2>
+    <p>${esc(T(R.de,R.en))} <small>${o.have?T(`Du hast ${esc(o.have)}.`,`You have ${esc(o.have)}.`):T('Du hast eine ältere Fassung.','You have an older version.')}</small></p>
+    <div class="ck-recacts"><a class="btn pri ck-livebtn" href="${recZip()}" download data-src="recget">⬇ ${T('Herunterladen (ZIP)','Download (ZIP)')}</a>
+      <button type="button" class="btn ck-livebtn" data-src="rechow" aria-expanded="${RHOW}" aria-controls="ck-rechow">${T('So geht’s','How it works')} <span aria-hidden="true">${RHOW?'▴':'▾'}</span></button>
+      ${o.must?'':`<button type="button" class="ck-quiet" data-src="reclater">${T('Später','Later')}</button>`}</div>
+    <ol id="ck-rechow"${RHOW?'':' hidden'}>
+      <li>${T('Entpack das ZIP, egal wohin.','Unzip the file, anywhere you like.')}</li>
+      <li>${T(`Doppelklick darin auf <code>${bat}</code>. Es findet deinen bisherigen Rekorder und fragt, bevor es ihn schließt.`,`Double-click <code>${bat}</code> in it. It finds your installed recorder and asks before closing it.`)}</li>
+      <li>${T('Fertig. Kontostand, Einstellungen und Autostart bleiben. Den entpackten Ordner kannst du löschen. Dieser Hinweis verschwindet, sobald der neue Rekorder läuft.','Done. Balance history, settings and autostart stay. You can delete the unzipped folder. This note disappears once the new recorder runs.')}</li></ol></section>`;}
 // Strip: one line with the state; the details fold out (by themselves while something needs doing).
 function liveCtl(){
   if(!LOK) return `<small class="ck-livest">${T('Spieldaten verbinden geht nur in Chrome oder Edge.','Connecting game data only works in Chrome or Edge.')}</small>`;
@@ -329,7 +357,8 @@ function liveCtl(){
 const recZip=()=>'https://jaegerfeld.github.io/StarCitizen-Handels-Planer/'+T('SC_Kontostand_Rekorder','SC_Balance_Recorder')+'.zip';
 function recBox(ok){
   const guide=`<a href="https://jaegerfeld.github.io/sc-guides/SC_Telemetrie_Fracht_Logbuch_Guide.html${C.lang()==='en'?'?lang=en':''}#s03" target="_blank" rel="noopener">${T('Kurzanleitung','Quick guide')}</a> · <a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/${T('TELEMETRIE.md','TELEMETRY.md')}" target="_blank" rel="noopener">${T('ausführliche Anleitung','full guide')}</a>`;
-  if(ok) return `<p id="ck-rec">✓ ${T('Der Rekorder liefert Daten.','The recorder delivers data.')} <small class="ck-livest">${T('Neue Fassung:','New version:')} <a href="${recZip()}" download>⬇ ZIP</a> · ${guide}</small></p>`;
+  if(ok){const o=recOld(), v=LIVE.d&&LIVE.d.rekorder;
+    return `<p id="ck-rec">✓ ${T('Der Rekorder liefert Daten.','The recorder delivers data.')} <small class="ck-livest">${v?T(`Fassung ${esc(v)}`,`Version ${esc(v)}`)+(o?'':' · '+T('aktuell','up to date'))+' · ':''}${o?T(`neue Fassung ${esc(UE.rek.v)}:`,`new version ${esc(UE.rek.v)}:`)+' ':''}<a href="${recZip()}" download>⬇ ZIP</a> · ${guide}</small></p>`;}
   const steps=[T('<b>Herunterladen</b> und den Ordner <code>SC-Kontostand-Rekorder</code> an einen festen Platz entpacken, zum Beispiel unter Dokumente.','<b>Download</b> and unzip the folder <code>SC-Balance-Recorder</code> to a fixed place, for example under Documents.'),
     T('<b>Einmal einrichten:</b> <code>Telemetrie_einrichten.bat</code> doppelklicken. Dafür braucht der Rekorder <b>Python 3.10 oder neuer</b>. Fehlt es, sagt das Fenster Bescheid: Python von <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> installieren, dabei „Add python.exe to PATH“ anhaken, dann die Datei noch einmal starten.','<b>Set up once:</b> double-click <code>Set_up_telemetry.bat</code>. For this the recorder needs <b>Python 3.10 or newer</b>. If it is missing, the window tells you: install Python from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>, tick “Add python.exe to PATH”, then start the file again.'),
     T('<b>RSI Launcher neu starten</b> über das Symbol im Infobereich der Taskleiste (Rechtsklick → Quit), dann neu öffnen. Nur das Spiel neu zu starten reicht nicht.','<b>Restart the RSI Launcher</b> from its icon in the taskbar notification area (right-click → Quit), then open it again. Restarting only the game is not enough.'),
@@ -392,6 +421,11 @@ function srcBody(){if(!LOK) return '';
     ${appBox()}</div>`;}
 // Actions of the panel; each starts from a click (pickers and permission prompts need one).
 async function srcAct(k){const say=t=>{const s=document.getElementById('ck-live-say'); if(s) s.textContent=t;};
+  // Note on a new recorder: the download also opens the steps; "Later" hides it until the next version.
+  if(k==='recget'){RHOW=true; setTimeout(liveDraw,0); return;}
+  if(k==='rechow'){RHOW=!RHOW; liveDraw(); return;}
+  if(k==='reclater'){try{localStorage.setItem(RLATER,UE.rek.v);}catch(e){} RHOW=false; liveDraw(); document.querySelector('#ck-main h1')?.focus?.({preventScroll:true});
+    C.toast(T('Ausgeblendet bis zur nächsten Fassung. Den Download findest du weiter unter „📡 Datenquellen“.','Hidden until the next version. The download stays under “📡 Data sources”.')); return;}
   if(k==='toggle'){const st=srcState(); SRCOPEN=!(SRCOPEN==null?(st.dir!=='ok'||st.perm):SRCOPEN); liveDraw(); return;}
   // "Set up the recorder …" in the strip: open the panel at step 1.
   if(k==='rec'){SRCOPEN=true; liveDraw(); const h=document.getElementById('ck-rech'); if(h){h.scrollIntoView({block:'start',behavior:'smooth'}); h.focus({preventScroll:true});} return;}
@@ -455,6 +489,8 @@ function liveVital(){
 function liveDraw(){const set=(id,h)=>{const e=document.getElementById(id); if(e&&e.innerHTML!==h) e.innerHTML=h;};
   // The sources panel only when its content changes, so focus on its buttons survives the updates.
   {const s=document.getElementById('ck-src'), h=srcBody(); if(s&&s.dataset.k!==h){const f=s.contains(document.activeElement)?document.activeElement.dataset.src:null; s.innerHTML=h; s.dataset.k=h; if(f) s.querySelector(`[data-src="${f}"]`)?.focus();}}
+  // The note on a new recorder, with the same care for the focus.
+  {const s=document.getElementById('ck-recnew'), h=recNote(); if(s&&s.dataset.k!==h){const f=s.contains(document.activeElement)?document.activeElement.dataset.src:null; s.innerHTML=h; s.dataset.k=h; if(f) s.querySelector(`[data-src="${f}"]`)?.focus();}}
   set('ck-live-bal',balCell()); set('ck-live-ship',liveShip()); set('ck-live-vital',liveVital());
   // The control only when its state changes, so keyboard focus on its buttons survives the updates.
   const c=document.getElementById('ck-live-ctl'), h=liveCtl(); if(c&&c.dataset.k!==h){const f=c.contains(document.activeElement)?document.activeElement.dataset.live:null; c.innerHTML=h; c.dataset.k=h; if(f) c.querySelector(`[data-live="${f}"]`)?.focus();}}
@@ -645,6 +681,7 @@ function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_
   el.innerHTML=`${Cockpit.head(['Übersicht','Overview'],['Dein Stand auf einen Blick: Konto, Schiff, Fracht, Ruf und was zu erledigen ist.','Your state at a glance: balance, ship, cargo, reputation and what there is to do.'],['Übersicht','Overview'],faqBtn()+gitLink())}
     ${first?`<p class="ck-note">${T('Hier steht noch nichts von dir. Wähl unter „Flotte“ deine Schiffe, lies unter „Pilot → Sitzungen“ deine Spiel-Logs oder leg rechts einen ersten Merker an.','Nothing of yours is here yet. Pick your ships under “Fleet”, read your game logs under “Pilot → Sessions” or add a first reminder on the right.')}</p>`:''}
     <div class="ck-bord">
+      <div id="ck-recnew"></div>
       ${strip()}
       <div class="ck-bgrid">
         <div class="ck-bcol ck-bleft">

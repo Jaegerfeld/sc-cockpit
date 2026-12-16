@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.42.0] – 2026-12-16
+
+### Hinzugefügt
+
+- **Hinweis auf eine neue Fassung des Rekorders.** Ist dein Kontostand-Rekorder veraltet, steht das jetzt oben auf der Übersicht: was neu ist, Download und die drei Schritte. „Später“ blendet den Hinweis bis zur nächsten Fassung aus.
+- **Fassung des Rekorders** unter „📡 Datenquellen“, ab Rekorder 2.0.0.
+
 ## [0.41.2] – 2026-12-16
 
 ### Geändert

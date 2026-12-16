@@ -253,6 +253,10 @@ body.ck-norail #ck-railbody{display:none}
 .ck-btile.warn{border-color:var(--bad)}
 .ck-livectl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-left:auto}
 #ck-src{flex-basis:100%} #ck-src:empty{display:none}
+#ck-recnew:empty{display:none}
+.ck-recnew{background:var(--panel);border:1px solid var(--accent2);border-left-width:3px;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.ck-recnew h2{font-size:17px;margin:0 0 6px;color:var(--accent2)} .ck-recnew p{margin:0 0 10px;max-width:75ch} .ck-recnew small{color:var(--muted)}
+.ck-recnew ol{margin:12px 0 0;padding-left:20px;max-width:75ch} .ck-recnew li{margin:4px 0} .ck-recacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ck-srcsum{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 13.5px var(--body);padding:6px 12px;min-height:44px;cursor:pointer}
 .ck-srcsum.todo{border-color:var(--accent2);color:var(--accent2)}
 .ck-srcsum:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
