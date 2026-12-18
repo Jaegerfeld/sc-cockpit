@@ -2,6 +2,12 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.44.1] – 2026-12-18
+
+### Added
+
+- **Components: Drake Corsair and Aegis Avenger Titan, plus Avenger Stalker, Warlock and Titan Renegade**, 47 ships in all. Top view from own top screenshots, mount positions from the game data (Ship Purchase Planner 1.35.0).
+
 ## [0.44.0] – 2026-12-16
 
 ### Added
