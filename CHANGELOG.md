@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.46.1] – 2026-12-19
+
+### Behoben
+- **Ruf: Screenshot der falschen Leiter.** „Screenshot auswerten …“ im Abgleich einer Leiter prüft jetzt die Überschrift über den Kacheln. Ein Bild der anderen Leiter (etwa Foxwells „Security“ im Formular für „Standing“) wird nicht mehr eingetragen; bisher ergab es einen viel zu niedrigen Rang (Handels-Planer 1.86.1).
+
 ## [0.46.0] – 2026-12-19
 
 ### Hinzugefügt
