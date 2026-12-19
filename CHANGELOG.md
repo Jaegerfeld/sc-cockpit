@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.46.0] – 2026-12-19
+
+### Hinzugefügt
+- **Ruf: Security-Leiter bei Foxwell Enforcement.** Die Foxwell-Karte zeigt unter „Standing“ die zweite Leiter „Security“, wie im mobiGlas. Kein Auftrag zahlt laut Spieldaten darauf ein; ihren Stand bringt ein Abgleich, von Hand oder per Screenshot (Handels-Planer 1.86.0).
+
 ## [0.45.1] – 2026-12-19
 
 ### Geändert
