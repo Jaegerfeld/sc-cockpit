@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.45.1] – 2026-12-19
+
+### Geändert
+- **Karte: Spieldaten von Star Citizen 5.0.** Die Karte ist aus Patch 5.0.0 neu gebaut. Planeten und Monde sind gegenüber 4.10.3 unverändert, auf der Karte ändert sich also nichts. Die Warnung beim Bau, die Karte passe nicht zum Spielstand der Handelsdaten, entfällt.
+
 ## [0.45.0] – 2026-12-19
 
 ### Geändert

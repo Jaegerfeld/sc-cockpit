@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.45.1] – 2026-12-19
+
+### Changed
+- **Map: game data of Star Citizen 5.0.** The map is rebuilt from patch 5.0.0. Planets and moons are unchanged from 4.10.3, so nothing changes on the map. The build warning that the map does not match the game version of the trade data is gone.
+
 ## [0.45.0] – 2026-12-19
 
 ### Changed
