@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.47.0] – 2026-12-19
+
+### Added
+- **Reputation: the guilds of Star Citizen 5.0.** Mercenary Guild, Interstellar Transport Guild, United Resource Workers and Academy of Science have a card with their “Standing” ladder (six ranks up to Head Contractor); their contracts count and the screenshot alignment recognises them (Trade Planner 1.87.0).
+
 ## [0.46.1] – 2026-12-19
 
 ### Fixed
