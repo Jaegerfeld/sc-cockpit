@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.46.1] – 2026-12-19
+
+### Fixed
+- **Reputation: screenshot of the wrong ladder.** “Read screenshot …” in a ladder's alignment now checks the heading above the tiles. An image of the other ladder (such as Foxwell's “Security” in the “Standing” form) is no longer filled in; until now it gave a far too low rank (Trade Planner 1.86.1).
+
 ## [0.46.0] – 2026-12-19
 
 ### Added
