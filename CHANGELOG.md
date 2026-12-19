@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.47.1] – 2026-12-19
+
+### Behoben
+- **Ruf: Screenshot-Abgleich bei leicht verschobenem mobiGlas.** Gefüllte Balken wurden manchmal als leer gelesen (Adagio, Eckhart Security, Northrock), und Screenshots mit höher sitzenden Kacheln (Red Wind) wurden abgelehnt. Beides wird jetzt erkannt (Handels-Planer 1.87.1).
+
 ## [0.47.0] – 2026-12-19
 
 ### Hinzugefügt
