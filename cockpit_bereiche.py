@@ -316,8 +316,14 @@ function srcState(){const s=szs(), dirOk=!!(s&&s.dir&&s.dir.perm);
   const k=s&&s.k?(s.k.perm?'ok':'perm'):dirOk?'missing':'none';
   const live=LIVE.h?(LIVE.perm?'ok':'perm'):LIVE.fh?'ok':dirOk?'missing':'none';
   return {s,dir,k,live,n:[dir,k,live].filter(x=>x==='ok').length,perm:[dir,k,live].includes('perm')};}
+// Why the recorder gets no data (zustand.json "grund", recorder 3.0.0+): passphrase missing or refused, or the game
+// runs without telemetry turned on (Star Citizen 5.0). Without a reason: game closed or stream lost.
+const liveWhy=()=>{const g=LIVE.d&&LIVE.d.grund;
+  return g==='passphrase'?T('Passphrase fehlt oder falsch – im Fenster des Rekorders einfügen','passphrase missing or wrong – paste it into the recorder window')
+    :g==='spiel_ohne_passphrase'?T('Telemetrie im Spiel aus – Options → Comms, FOIP, VR & Head Tracking → Game Telemetry: Yes','telemetry off in the game – Options → Comms, FOIP, VR & Head Tracking → Game Telemetry: Yes')
+    :'';};
 const liveTxt=()=>!LIVE.d?T('noch keine Daten','no data yet')
-  :LIVE.d.verbunden===false?T(`Spiel getrennt · Stand ${tSec(LIVE.d.t)}`,`game disconnected · as of ${tSec(LIVE.d.t)}`)
+  :LIVE.d.verbunden===false?(liveWhy()?`⚠ ${liveWhy()} · ${tSec(LIVE.d.t)}`:T(`Spiel getrennt · Stand ${tSec(LIVE.d.t)}`,`game disconnected · as of ${tSec(LIVE.d.t)}`))
   :liveFresh()?`<span class="ck-livedot" aria-hidden="true"></span>live · ${tSec(LIVE.d.t)}`
   :T(`Stand ${tSec(LIVE.d.t)} – läuft der Rekorder?`,`as of ${tSec(LIVE.d.t)} – is the recorder running?`);
 // ---------- new version of the recorder ----------
@@ -364,6 +370,7 @@ function recBox(ok){
   const steps=[T('<b>Herunterladen</b> und den Ordner <code>SC-Kontostand-Rekorder</code> an einen festen Platz entpacken, zum Beispiel unter Dokumente.','<b>Download</b> and unzip the folder <code>SC-Balance-Recorder</code> to a fixed place, for example under Documents.'),
     T('<b>Einmal einrichten:</b> <code>Telemetrie_einrichten.bat</code> doppelklicken. Dafür braucht der Rekorder <b>Python 3.10 oder neuer</b>. Fehlt es, sagt das Fenster Bescheid: Python von <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> installieren, dabei „Add python.exe to PATH“ anhaken, dann die Datei noch einmal starten.','<b>Set up once:</b> double-click <code>Set_up_telemetry.bat</code>. For this the recorder needs <b>Python 3.10 or newer</b>. If it is missing, the window tells you: install Python from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>, tick “Add python.exe to PATH”, then start the file again.'),
     T('<b>RSI Launcher neu starten</b> über das Symbol im Infobereich der Taskleiste (Rechtsklick → Quit), dann neu öffnen. Nur das Spiel neu zu starten reicht nicht.','<b>Restart the RSI Launcher</b> from its icon in the taskbar notification area (right-click → Quit), then open it again. Restarting only the game is not enough.'),
+    T('<b>Im Spiel einschalten</b> (ab Star Citizen 5.0): Options → Comms, FOIP, VR &amp; Head Tracking → <b>Game Telemetry</b> auf Yes, dann die <b>Game Telemetry Passphrase</b> kopieren. Der Rekorder fragt beim ersten Start danach.','<b>Turn it on in the game</b> (from Star Citizen 5.0): Options → Comms, FOIP, VR &amp; Head Tracking → set <b>Game Telemetry</b> to Yes, then copy the <b>Game Telemetry Passphrase</b>. The recorder asks for it at its first start.'),
     T('<b>Aufzeichnen:</b> <code>Kontostand_aufzeichnen.bat</code> starten. Beim ersten Start mit <kbd>j</kbd> den Autostart einschalten, dann läuft er künftig mit Windows. Er schreibt nach <code>StarCitizen\\SC-Cockpit</code>, das deckt Schritt ② ab.','<b>Record:</b> start <code>Record_balance.bat</code>. At the first start answer <kbd>y</kbd> to turn on the autostart; from then on it runs with Windows. It writes to <code>StarCitizen\\SC-Cockpit</code>, which step ② covers.')];
   return `<div id="ck-rec"><p>${T('Er liest Kontostand, Schiff und Vitalwerte aus dem Spiel und legt sie neben den LIVE-Ordner. Ohne ihn zeigt die Übersicht nur, was in den Logs steht. Nur der Rekorder braucht Python, das Cockpit selbst nicht.','It reads balance, ship and vitals from the game and puts them next to the LIVE folder. Without it the overview only shows what is in the logs. Only the recorder needs Python, the cockpit itself does not.')}</p>
     <p><a class="btn pri ck-livebtn" href="${recZip()}" download>⬇ ${T('Rekorder herunterladen (ZIP, Windows)','Download the recorder (ZIP, Windows)')}</a></p>
@@ -472,6 +479,7 @@ function liveShip(){if(!LIVE.d) return '';
 // Vitals and surroundings (D3: own panel on the right).
 function liveVital(){
   if(!LIVE.d) return `<p class="ck-pempty">${T('Gesundheit, Sauerstoff, Hunger, Durst, Körpertemperatur und Puls kommen live vom Kontostand-Rekorder (ab Version 1.46.0). Oben „Live-Daten verbinden …“ wählen und die Datei zustand.json neben kontostand.jsonl nehmen.','Health, oxygen, hunger, thirst, body temperature and pulse come live from the balance recorder (version 1.46.0 or later). Choose “Connect live data …” at the top and take the file zustand.json next to kontostand.jsonl.')}</p>`;
+  if(LIVE.d.verbunden===false&&liveWhy()) return `<p class="ck-pempty">⚠ ${liveWhy()}. ${T('Die Vitalwerte kommen, sobald der Rekorder verbunden ist.','The vitals come once the recorder is connected.')}</p>`;
   if(LIVE.d.verbunden===false) return `<p class="ck-pempty">${T(`Spiel getrennt (Stand ${tSec(LIVE.d.t)}). Die Vitalwerte kommen wieder, sobald das Spiel läuft.`,`Game disconnected (as of ${tSec(LIVE.d.t)}). The vitals return once the game runs.`)}</p>`;
   const fresh=liveFresh(), h=frac(lg(LM.health)), o=frac(lg(LM.o2)), hu=frac(lg(LM.hunger)), th=frac(lg(LM.thirst)), bt=val(lg(LM.body)), pu=val(lg(LM.pulse));
   const g=val(lg(LM.grav)), out=val(lg(LM.out)), air=val(lg(LM.air)), pose=val(lg(LM.pose));

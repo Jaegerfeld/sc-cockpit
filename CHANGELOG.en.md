@@ -2,6 +2,12 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.45.0] – 2026-12-19
+
+### Changed
+
+- **Star Citizen 5.0: telemetry with a passphrase.** The overview now says why no live data comes: "passphrase missing or wrong" or "telemetry off in the game", instead of only "game disconnected". The recorder setup names the new step in the game (Options → Comms, FOIP, VR & Head Tracking → Game Telemetry). This goes with balance recorder 3.0.0 (Trade Planner 1.84.0); older recorders get no data in 5.0, and the overview points to the required update.
+
 ## [0.44.1] – 2026-12-18
 
 ### Added
