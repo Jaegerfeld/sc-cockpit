@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.47.0] – 2026-12-19
+
+### Hinzugefügt
+- **Ruf: die Gilden von Star Citizen 5.0.** Mercenary Guild, Interstellar Transport Guild, United Resource Workers und Academy of Science haben eine Karte mit ihrer Leiter „Standing“ (sechs Ränge bis Head Contractor); ihre Aufträge zählen, der Screenshot-Abgleich erkennt sie (Handels-Planer 1.87.0).
+
 ## [0.46.1] – 2026-12-19
 
 ### Behoben
