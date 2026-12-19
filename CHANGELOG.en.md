@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.47.1] – 2026-12-19
+
+### Fixed
+- **Reputation: screenshot alignment when the mobiGlas sits slightly apart.** Filled bars were sometimes read as empty (Adagio, Eckhart Security, Northrock), and screenshots with higher tiles (Red Wind) were rejected. Both are recognised now (Trade Planner 1.87.1).
+
 ## [0.47.0] – 2026-12-19
 
 ### Added
