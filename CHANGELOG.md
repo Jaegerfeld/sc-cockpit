@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.45.0] – 2026-12-19
+
+### Geändert
+
+- **Star Citizen 5.0: Telemetrie mit Passphrase.** Die Übersicht sagt jetzt, warum keine Live-Daten kommen: „Passphrase fehlt oder falsch“ oder „Telemetrie im Spiel aus“, statt nur „Spiel getrennt“. Die Einrichtung des Rekorders nennt den neuen Schritt im Spiel (Options → Comms, FOIP, VR & Head Tracking → Game Telemetry). Dazu gehört Kontostand-Rekorder 3.0.0 (Handels-Planer 1.84.0); ältere Rekorder bekommen in 5.0 keine Daten mehr, die Übersicht weist auf das Pflicht-Update hin.
+
 ## [0.44.1] – 2026-12-18
 
 ### Hinzugefügt
