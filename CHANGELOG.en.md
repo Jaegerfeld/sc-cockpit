@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.46.0] – 2026-12-19
+
+### Added
+- **Reputation: Security ladder for Foxwell Enforcement.** The Foxwell card shows the second ladder “Security” below “Standing”, as in the mobiGlas. According to the game data no contract pays into it; an alignment gives its standing, by hand or from a screenshot (Trade Planner 1.86.0).
+
 ## [0.45.1] – 2026-12-19
 
 ### Changed
