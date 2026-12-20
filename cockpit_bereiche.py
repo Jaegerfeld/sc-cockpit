@@ -531,14 +531,16 @@ const tDay=s=>new Date(s).toDateString()===new Date().toDateString()?tOnly(s):wh
 function messSt(){const m=messGet(); if(!m) return '';
   const run=!m.b, end=run?nowBal():m.bb, d=m.ab!=null&&end!=null?end-m.ab:null;
   const span=run?T(`läuft seit ${tDay(m.a)}`,`running since ${tDay(m.a)}`):T(`Messung ${tDay(m.a)}–${tOnly(m.b)}`,`Measurement ${tDay(m.a)}–${tOnly(m.b)}`);
-  return `${span}${d!=null?` · ${sgn(d)} aUEC`:''} · <a class="ck-tosess" href="#/pilot">${T('Details unter Pilot','details under Pilot')}</a>`;}
+  // A finished measurement can be discarded here as under Pilot (same word, no confirmation there either).
+  const del=run?'':` · <button type="button" class="ck-messdel" data-mess="clear">${T('Verwerfen','Discard')}</button>`;
+  return `${span}${d!=null?` · ${sgn(d)} aUEC`:''} · <a class="ck-tosess" href="#/pilot">${T('Details unter Pilot','details under Pilot')}</a>${del}`;}
 // Long label where the tile is wide; in a narrow tile a short one (CSS container query); the full name stays in the tooltip.
 function messBtn(){const m=messGet(), run=!!(m&&!m.b), full=run?T('Messung beenden','Stop measuring'):T('Messung ab jetzt','Measure from now');
-  return `<button type="button" class="ck-messbtn" data-mess="${run?'stop':'start'}" title="${full}">${run?'■':'▶'} <span class="ck-ml">${full}</span><span class="ck-ms">${run?T('Ende','Stop'):'Start'}</span></button>`
+  return `<button type="button" class="ck-messbtn" data-mess="${run?'stop':'start'}" title="${full}">${run?'■':'▶'} <span class="ck-msl">${full}</span><span class="ck-mss">${run?T('Ende','Stop'):'Start'}</span></button>`
     +`<small class="ck-messst" id="ck-mess-st" aria-live="polite">${messSt()}</small>`;}
 function messAct(k){let m=messGet(); const now=new Date().toISOString();
-  if(k==='start') m={a:now,b:null,ab:nowBal()}; else if(k==='stop'&&m){m.b=now; m.bb=nowBal();}
-  try{localStorage.setItem(MESSK,JSON.stringify(m));}catch(e){}
+  if(k==='start') m={a:now,b:null,ab:nowBal()}; else if(k==='stop'&&m){m.b=now; m.bb=nowBal();} else if(k==='clear') m=null;
+  try{if(m) localStorage.setItem(MESSK,JSON.stringify(m)); else localStorage.removeItem(MESSK);}catch(e){}
   try{dispatchEvent(new CustomEvent('sc-messung'));}catch(e){}}
 
 const VIEW='sc_bord_ansicht';

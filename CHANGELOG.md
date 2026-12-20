@@ -2,6 +2,14 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.49.1] – 2026-12-20
+
+### Hinzugefügt
+- **Messung verwerfen in der Übersicht.** Nach dem Beenden steht in der Kachel „Kontobewegungen“ hinter dem Ergebnis **„Verwerfen“**. Es löscht die beendete Messung, wie „Messung verwerfen“ unter Pilot → Sitzungen.
+
+### Behoben
+- Der Knopf „▶ Messung ab jetzt“ brach in breiten Kacheln in zwei Zeilen um. Er übernahm versehentlich den Stil der Merkliste.
+
 ## [0.49.0] – 2026-12-20
 
 ### Hinzugefügt

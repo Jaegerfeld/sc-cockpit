@@ -2,6 +2,14 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.49.1] – 2026-12-20
+
+### Added
+- **Discard a measurement in the overview.** After stopping, the “Balance changes” tile shows **“Discard”** after the result. It deletes the finished measurement, like “Discard measurement” under Pilot → Sessions.
+
+### Fixed
+- The “▶ Measure from now” button broke onto two lines in wide tiles. It took over the style of the watch list by mistake.
+
 ## [0.49.0] – 2026-12-20
 
 ### Added
