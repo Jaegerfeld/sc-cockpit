@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.49.2] – 2026-12-20
+
+### Changed
+- In the “Balance changes” tile the total now reads **“Profit of the game session (since 11:23)”** instead of “Profit this session”. This makes clear it covers the whole game session, not the measurement.
+
 ## [0.49.1] – 2026-12-20
 
 ### Added

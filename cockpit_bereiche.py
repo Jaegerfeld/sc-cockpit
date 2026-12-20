@@ -562,7 +562,7 @@ function konto(){const b=bord(); if(!b) return noSession(); const v=view(), k=b.
       const rest=x.bs>x.ss?(x.ss?T(`noch ${nf(x.bs-x.ss)} SCU`,`${nf(x.bs-x.ss)} SCU left`):T(`${nf(x.bs)} SCU gekauft, noch nicht verkauft`,`${nf(x.bs)} SCU bought, not sold yet`)):'';
       return `<li><b>${esc(comName(x.n)||T('Ware unbekannt','unknown commodity'))} ${nf(Math.max(x.bs,x.ss))} SCU</b><small>${esc(route)}${rest?' · '+rest:''}</small><span>${g!=null?sgn(g):x.pre?sgn(x.sv):'–'}</span></li>`;}).join('')}</ul>`
       :`<p class="ck-pempty">${T('In dieser Sitzung gab es keinen Warenhandel.','No commodity trade in this session.')}</p>`;}
-  const sum=v==='buchungen'?(k&&k.sess?`<p class="ck-bsum">${T('Gewinn dieser Sitzung','Profit this session')} <b>${sgn(k.sess.d)} aUEC</b></p>`:'')
+  const sum=v==='buchungen'?(k&&k.sess?`<p class="ck-bsum">${(st=>T(`Gewinn der Spielsitzung${st?` (seit ${st})`:''}`,`Profit of the game session${st?` (since ${st})`:''}`))(b.s&&b.s.start?tDay(b.s.start):'')} <b>${sgn(k.sess.d)} aUEC</b></p>`:'')
     :(()=>{const g=trips(b.tr||[]).map(tripGain).filter(x=>x!=null); return g.length?`<p class="ck-bsum">${T('Gewinn der Fahrten','Profit of the trips')} <b>${sgn(g.reduce((a,c)=>a+c,0))} aUEC</b></p>`:'';})();
   return `<div class="ck-brow">${sw}${k?messBtn():''}</div>`+body+sum+`<p class="ck-pmore">${T(`Sitzung vom ${when(b.s.start)}`,`Session of ${when(b.s.start)}`)}</p>`;}
 

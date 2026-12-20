@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.49.2] – 2026-12-20
+
+### Geändert
+- In der Kachel „Kontobewegungen“ heißt die Summe jetzt **„Gewinn der Spielsitzung (seit 11:23)“** statt „Gewinn dieser Sitzung“. So ist klar, dass sie die ganze Spielsitzung meint und nicht die Messung.
+
 ## [0.49.1] – 2026-12-20
 
 ### Hinzugefügt
