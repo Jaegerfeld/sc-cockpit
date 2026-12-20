@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.48.0] – 2026-12-20
+
+### Hinzugefügt
+- **Blueprint Tracker in der Werkstatt.** Neben „Baupläne“ und „Wikelo“ gibt es den Unterreiter **„Blueprint Tracker“** (Bauplan-Planer 1.20.0). Er zeigt, welche Mission welchen Bauplan geben kann. Baupläne und Missionen merkst du dir auf einer Merkliste und hakst sie von Hand oder aus dem Game.log ab.
+- **Übersicht:** Sind Missionen gemerkt, zeigt das Feld Werkstatt die Zeile „🎯 Blueprint Tracker“, mit gemerkten Missionen, erworbenen Wunsch-Bauplänen und einem Sprung in den Tracker.
+- **Sicherung:** Die Merkliste des Trackers ist jetzt mit drin, als eigener Abschnitt „Blueprint Tracker (Merkliste)“.
+
 ## [0.47.1] – 2026-12-19
 
 ### Behoben

@@ -9,7 +9,7 @@ The cockpit brings the Star Citizen tools together in one app.
 - **Fleet:** your ships and the component planner. Here you swap parts and take the shopping list over as reminders.
 - **Cargo:** the cargo ledger with notes and the reminders at their place, and next to it the **Inventory**: where your items are (weapons, armour, food, tools, ship components, paints, resources with a quality band, medals), with suggestions from the game's catalogue and the same place selection. A place can be set as your **home base**; it then leads all place lists.
 - **Pilot:** your reputation per organisation and your play sessions.
-- **Workshop:** the blueprint planner and the Wikelo planner.
+- **Workshop:** the blueprint planner, the Blueprint Tracker and the Wikelo planner.
 - **Guides:** all field handbooks and flyers; a guide opens right inside the cockpit.
 - **As sub-tabs:** routes and commodity lists and the screenshot reader under "Cargo", ship purchase under "Fleet". They load when first opened.
 - **Reminders on the right:** your list to tick off. It stays visible in every area. **Collapse »** turns it into a narrow strip; a click on it opens it again.
@@ -218,11 +218,12 @@ The detailed manual for reputation, sessions and Game.log is in the trade planne
 
 ## Workshop: blueprints and Wikelo
 
-1. Open **Workshop**. At the top you switch between **Blueprints** and **Wikelo**.
+1. Open **Workshop**. At the top you switch between **Blueprints**, **Blueprint Tracker** and **Wikelo**.
 2. **Blueprints:** search the catalogue, add blueprints with **+** and enter under "Available resources" what you already have. The procurement list shows what is missing.
-3. **Wikelo:** enter your stock; the offers sort by how much you still lack.
-4. Each planner has its own row with **Manual + How-To** and **What's new?**. That is where the planner's detailed manual is.
-5. Language and light/dark are set in the cockpit; both planners follow.
+3. **Blueprint Tracker:** shows which mission can give which blueprint. With **"☆ I want this"** you keep a blueprint and every mission that gives it; in the **"My list"** tab you tick them off, by hand or with **"📜 Read Game.log"**. The log folder is the same as in the Pilot area. Once missions are kept, the **Overview** shows the line **🎯 Blueprint Tracker** in the Workshop panel, with a jump here.
+4. **Wikelo:** enter your stock; the offers sort by how much you still lack.
+5. Each tool has its own row with **Manual + How-To** and **What's new?**. That is where its detailed manual is.
+6. Language and light/dark are set in the cockpit; all three follow.
 
 ## Guides
 

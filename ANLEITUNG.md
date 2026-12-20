@@ -9,7 +9,7 @@ Das Cockpit führt die Star-Citizen-Werkzeuge in einer App zusammen.
 - **Flotte:** deine Schiffe und der Komponenten-Planer. Hier tauschst du Teile und übernimmst die Einkaufsliste als Merker.
 - **Fracht:** das Fracht-Logbuch mit Notizen und den Merkern am Ort, daneben das **Inventar**: wo deine Gegenstände liegen (Waffen, Rüstung, Essen, Werkzeuge, Schiffskomponenten, Paints, Ressourcen mit Qualitätsband, Medaillen), mit Vorschlägen aus dem Katalog des Spiels und derselben Ortsauswahl. Ein Ort lässt sich als **Homebase** merken; er steht dann in allen Ortslisten vorn.
 - **Pilot:** dein Ruf je Organisation und deine Spielsitzungen.
-- **Werkstatt:** der Bauplan-Planer und der Wikelo-Planer.
+- **Werkstatt:** der Bauplan-Planer, der Blueprint Tracker und der Wikelo-Planer.
 - **Guides:** alle Feldhandbücher und Flyer; ein Guide öffnet sich direkt im Cockpit.
 - **Als Unterreiter:** Routen und Warenlisten sowie der Screenshot-Auswerter unter „Fracht“, der Schiffskauf unter „Flotte“. Sie laden beim ersten Öffnen.
 - **Merker rechts:** deine Liste zum Abhaken. Sie bleibt in jedem Bereich sichtbar. **Einklappen »** macht sie zum schmalen Streifen, ein Klick darauf öffnet sie wieder.
@@ -218,11 +218,12 @@ Die ausführliche Anleitung zu Ruf, Sitzungen und Game.log steht im Handels-Plan
 
 ## Werkstatt: Baupläne und Wikelo
 
-1. Öffne **Werkstatt**. Oben wechselst du zwischen **Baupläne** und **Wikelo**.
+1. Öffne **Werkstatt**. Oben wechselst du zwischen **Baupläne**, **Blueprint Tracker** und **Wikelo**.
 2. **Baupläne:** Such im Katalog, füg Baupläne mit **+** hinzu und trag unter „Verfügbare Ressourcen“ ein, was du schon hast. Die Beschaffungsliste zeigt, was fehlt.
-3. **Wikelo:** Trag deinen Bestand ein; die Angebote sortieren sich danach, wie viel dir noch fehlt.
-4. Jeder Planer hat seine eigene Zeile mit **Anleitung + How-To** und **Was ist neu?**. Dort steht die ausführliche Anleitung des Planers.
-5. Sprache und Hell/Dunkel stellst du im Cockpit ein; beide Planer folgen.
+3. **Blueprint Tracker:** zeigt, welche Mission welchen Bauplan geben kann. Mit **„☆ Will ich“** merkst du einen Bauplan und alle Missionen, die ihn geben; im Reiter **„Merkliste“** hakst du sie ab, von Hand oder mit **„📜 Aus Game.log lesen“**. Der Log-Ordner ist derselbe wie im Pilot-Bereich. Sind Missionen gemerkt, zeigt die **Übersicht** im Feld Werkstatt die Zeile **🎯 Blueprint Tracker** mit Sprung hierher.
+4. **Wikelo:** Trag deinen Bestand ein; die Angebote sortieren sich danach, wie viel dir noch fehlt.
+5. Jedes Werkzeug hat seine eigene Zeile mit **Anleitung + How-To** und **Was ist neu?**. Dort steht seine ausführliche Anleitung.
+6. Sprache und Hell/Dunkel stellst du im Cockpit ein; alle drei folgen.
 
 ## Guides
 

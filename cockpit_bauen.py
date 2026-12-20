@@ -579,6 +579,8 @@ def pilot_js(use_cache: bool) -> str:
 WERKZEUGE = {
     "bauplan": ("StarCitizen-Bauplan-Planer", "SC_Bauplan_Planer.html",
                 "https://jaegerfeld.github.io/StarCitizen-Bauplan-Planer/", "SC_BAUPLAN", "_bauplan"),
+    "tracker": ("StarCitizen-Bauplan-Planer", "SC_Blueprint_Tracker.html",
+                "https://jaegerfeld.github.io/StarCitizen-Bauplan-Planer/", "SC_BAUPLAN", "_bauplan"),
     "wikelo": ("StarCitizen-Wikelo-Planer", "SC_Wikelo_Planer.html",
                "https://jaegerfeld.github.io/StarCitizen-Wikelo-Planer/", "SC_WIKELO", "_wikelo"),
     "auswerter": ("StarCitizen-Screenshot-Auswerter", "SC_Screenshot_Auswerter.html",
@@ -586,10 +588,12 @@ WERKZEUGE = {
 }
 #: Name of a tool's own page next to its plain address (which forwards to the cockpit).
 PAGE = "app.html"
+#: Tools whose page in the workshop has another name than ``PAGE`` (the Blueprint Tracker of the blueprint planner).
+PAGES = {"tracker": "tracker.html"}
 #: A fetched tool page is at least this long; anything shorter is a forwarding or error page.
 MIN_PAGE = 20000
-#: The two whole pages of the workshop.
-WERKSTATT = ("bauplan", "wikelo")
+#: The whole pages of the workshop, in the order of its sub-tabs.
+WERKSTATT = ("bauplan", "tracker", "wikelo")
 #: Modules every tool repo has under the same name (byte-identical helpers, and each tool's own version).
 SHARED = ("version", "kopfzeile", "sc_design", "flotte")
 
@@ -613,7 +617,7 @@ def tool_page(key: str, use_cache: bool) -> str:
         try:
             # The tool's own page is app.html; the plain address forwards to the cockpit. Until a tool has
             # published app.html, its plain address still is the page.
-            for address in (url + PAGE, url):
+            for address in (url + PAGES.get(key, PAGE), url):
                 try:
                     req = urllib.request.Request(address, headers={"User-Agent": "Mozilla/5.0 sc-cockpit"})
                     with urllib.request.urlopen(req, timeout=60) as r:
@@ -731,7 +735,7 @@ def guides_js(use_cache: bool) -> str:
 
 
 def werkstatt_js(use_cache: bool) -> str:
-    """Build the workshop area script from the finished pages of Bauplan- and Wikelo-Planer.
+    """Build the workshop area script from the finished pages of Bauplan-Planer, Blueprint Tracker and Wikelo-Planer.
 
     Args:
         use_cache: Take the built files from the repos next to this one.
@@ -742,7 +746,7 @@ def werkstatt_js(use_cache: bool) -> str:
     Raises:
         OSError, ValueError: If a page is unavailable or cannot be split.
     """
-    tools = {key: split_page(tool_page(key, use_cache), WERKZEUGE[key][2] + PAGE) for key in WERKSTATT}
+    tools = {key: split_page(tool_page(key, use_cache), WERKZEUGE[key][2] + PAGES.get(key, PAGE)) for key in WERKSTATT}
     sizes = ", ".join(f"{k} {len(v['js']) // 1024} KB Skript" for k, v in tools.items())
     print(f"  Werkstatt: {sizes}.")
     return cb.werkstatt_script(tools)
