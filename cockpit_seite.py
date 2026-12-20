@@ -238,6 +238,15 @@ body.ck-norail #ck-railbody{display:none}
 :root:not([data-theme="dark"]) .ck-pos,:root:not([data-theme="dark"]) .ck-bord .ck-plist .ck-pos{color:var(--oktx)}
 .ck-bmoney span{font-variant-numeric:tabular-nums}
 .ck-bsum{margin:2px 0 0;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.ck-brow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;align-self:stretch;container-type:inline-size}
+.ck-messbtn{margin-left:auto;white-space:nowrap;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;font:600 13.5px var(--body);padding:4px 12px;min-height:32px;cursor:pointer}
+.ck-messbtn[data-mess="stop"]{border-color:var(--accent2);color:var(--accent2)}
+.ck-messbtn:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ck-messbtn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.ck-messst{flex:1 0 100%;text-align:right;color:var(--muted);font-size:12.5px}
+.ck-messst:empty{display:none}
+.ck-messst a{color:var(--accent2)}
+.ck-ms{display:none}
 .ck-bseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start}
 .ck-bseg button{background:transparent;border:0;color:var(--muted);font:600 13.5px var(--body);padding:4px 12px;min-height:32px;cursor:pointer}
 .ck-bseg button+button{border-left:1px solid var(--line)}
@@ -309,7 +318,9 @@ body.ck-norail #ck-railbody{display:none}
 @media (max-width:1100px){.ck-bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .ck-bmid{grid-column:1/-1;order:-1}}
 @media (max-width:700px){.ck-bgrid{grid-template-columns:minmax(0,1fr)} .ck-bleft,.ck-bright{display:contents} .ck-bmid{display:contents}
   .ck-bgrid .ck-panel{order:9} .ck-bgrid .ck-pship{order:1} .ck-bgrid .ck-pkonto{order:2} .ck-bgrid .ck-ptodo{order:3} .ck-bgrid .ck-psess{order:4} .ck-bship{grid-template-columns:minmax(0,1fr)} .ck-bsil{max-height:180px} .ck-btiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (pointer:coarse){.ck-bseg button{min-height:44px}}
+/* Narrow tile: short label on the measurement button, tighter switches, so all stay on one row. */
+@container (max-width:360px){.ck-bseg button{padding:4px 6px}.ck-messbtn{padding:4px 8px}.ck-ml{display:none}.ck-ms{display:inline}}
+@media (pointer:coarse){.ck-bseg button,.ck-messbtn{min-height:44px}}
 /* map */
 .ck-ksys{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px} .ck-ksys .btn{min-height:40px}
 .ck-ksys .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
