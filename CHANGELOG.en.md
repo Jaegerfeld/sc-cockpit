@@ -2,6 +2,13 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.49.0] – 2026-12-20
+
+### Added
+- **Measurement in the overview.** The “Balance changes” tile has a button **“▶ Measure from now”** or **“■ Stop measuring”** to the right of Entries and Trips; in a narrow tile it reads just “Start” and “Stop”. It is the same measurement as under Pilot → Sessions (from Trade Planner 1.87.2 the sessions view shows a measurement started here at once).
+- Below the button you see since when the measurement runs and how the balance has changed since, live with the recorder. After stopping, the result is shown, with a link to the details under Pilot.
+- The button appears once a balance recording is connected.
+
 ## [0.48.0] – 2026-12-20
 
 ### Added

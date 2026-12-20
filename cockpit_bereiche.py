@@ -20,6 +20,8 @@
 #   mit Treibstoff, Waffen, Täuschkörpern, Vitalwerte, Kontostand. Sie liest nur den Browser-Speicher
 #   der Bereiche und lädt deren große Dateien nicht. Namen von Waren und der
 #   Lagerwert stehen deshalb nur im Logbuch selbst.
+#   Seit 0.49.0 startet und beendet die Kachel Kontobewegungen die Messung des
+#   Reiters Sitzungen (scha_messung_v1, dazu Kontostand bei Start/Ende ab/bb).
 #
 #   Kann der Bau eine Quelle nicht erreichen, zeigt der Bereich, was das
 #   Cockpit schon weiß, und führt in das bisherige Tool. So ist kein Bereich
@@ -502,7 +504,7 @@ function liveDraw(){const set=(id,h)=>{const e=document.getElementById(id); if(e
   {const s=document.getElementById('ck-src'), h=srcBody(); if(s&&s.dataset.k!==h){const f=s.contains(document.activeElement)?document.activeElement.dataset.src:null; s.innerHTML=h; s.dataset.k=h; if(f) s.querySelector(`[data-src="${f}"]`)?.focus();}}
   // The note on a new recorder, with the same care for the focus.
   {const s=document.getElementById('ck-recnew'), h=recNote(); if(s&&s.dataset.k!==h){const f=s.contains(document.activeElement)?document.activeElement.dataset.src:null; s.innerHTML=h; s.dataset.k=h; if(f) s.querySelector(`[data-src="${f}"]`)?.focus();}}
-  set('ck-live-bal',balCell()); set('ck-live-ship',liveShip()); set('ck-live-vital',liveVital());
+  set('ck-live-bal',balCell()); set('ck-live-ship',liveShip()); set('ck-live-vital',liveVital()); set('ck-mess-st',messSt());
   // The control only when its state changes, so keyboard focus on its buttons survives the updates.
   const c=document.getElementById('ck-live-ctl'), h=liveCtl(); if(c&&c.dataset.k!==h){const f=c.contains(document.activeElement)?document.activeElement.dataset.live:null; c.innerHTML=h; c.dataset.k=h; if(f) c.querySelector(`[data-live="${f}"]`)?.focus();}}
 
@@ -518,6 +520,26 @@ function trips(tr){const open={}, done=[];
   return done.concat(Object.values(open)).sort((a,b)=>String(b.t).localeCompare(String(a.t)));}
 // Profit of a trip: sold value minus the bought value of the sold part; null while nothing (or nothing bought) is sold.
 const tripGain=t=>t.ss&&t.bs?Math.round(t.sv-t.bv*Math.min(1,t.ss/t.bs)):null;
+
+/* Measurement: the same one as under Pilot → Sessions (scha_messung_v1, start and end time). The overview
+   also keeps the balance at start and end (ab, bb), so it shows the delta live; the sessions box measures
+   exactly from the balance file and reads the state anew on the event "sc-messung". */
+const MESSK='scha_messung_v1';
+const messGet=()=>{try{return JSON.parse(localStorage.getItem(MESSK)||'null');}catch(e){return null;}};
+const nowBal=()=>{const lb=liveFresh()?val(lg(LM.bal)):null; if(lb!=null) return lb; const b=bord(); return b&&b.k?b.k.bal:null;};
+const tDay=s=>new Date(s).toDateString()===new Date().toDateString()?tOnly(s):when(s);
+function messSt(){const m=messGet(); if(!m) return '';
+  const run=!m.b, end=run?nowBal():m.bb, d=m.ab!=null&&end!=null?end-m.ab:null;
+  const span=run?T(`läuft seit ${tDay(m.a)}`,`running since ${tDay(m.a)}`):T(`Messung ${tDay(m.a)}–${tOnly(m.b)}`,`Measurement ${tDay(m.a)}–${tOnly(m.b)}`);
+  return `${span}${d!=null?` · ${sgn(d)} aUEC`:''} · <a class="ck-tosess" href="#/pilot">${T('Details unter Pilot','details under Pilot')}</a>`;}
+// Long label where the tile is wide; in a narrow tile a short one (CSS container query); the full name stays in the tooltip.
+function messBtn(){const m=messGet(), run=!!(m&&!m.b), full=run?T('Messung beenden','Stop measuring'):T('Messung ab jetzt','Measure from now');
+  return `<button type="button" class="ck-messbtn" data-mess="${run?'stop':'start'}" title="${full}">${run?'■':'▶'} <span class="ck-ml">${full}</span><span class="ck-ms">${run?T('Ende','Stop'):'Start'}</span></button>`
+    +`<small class="ck-messst" id="ck-mess-st" aria-live="polite">${messSt()}</small>`;}
+function messAct(k){let m=messGet(); const now=new Date().toISOString();
+  if(k==='start') m={a:now,b:null,ab:nowBal()}; else if(k==='stop'&&m){m.b=now; m.bb=nowBal();}
+  try{localStorage.setItem(MESSK,JSON.stringify(m));}catch(e){}
+  try{dispatchEvent(new CustomEvent('sc-messung'));}catch(e){}}
 
 const VIEW='sc_bord_ansicht';
 const view=()=>{try{return localStorage.getItem(VIEW)==='fahrten'?'fahrten':'buchungen';}catch(e){return 'buchungen';}};
@@ -540,7 +562,7 @@ function konto(){const b=bord(); if(!b) return noSession(); const v=view(), k=b.
       :`<p class="ck-pempty">${T('In dieser Sitzung gab es keinen Warenhandel.','No commodity trade in this session.')}</p>`;}
   const sum=v==='buchungen'?(k&&k.sess?`<p class="ck-bsum">${T('Gewinn dieser Sitzung','Profit this session')} <b>${sgn(k.sess.d)} aUEC</b></p>`:'')
     :(()=>{const g=trips(b.tr||[]).map(tripGain).filter(x=>x!=null); return g.length?`<p class="ck-bsum">${T('Gewinn der Fahrten','Profit of the trips')} <b>${sgn(g.reduce((a,c)=>a+c,0))} aUEC</b></p>`:'';})();
-  return sw+body+sum+`<p class="ck-pmore">${T(`Sitzung vom ${when(b.s.start)}`,`Session of ${when(b.s.start)}`)}</p>`;}
+  return `<div class="ck-brow">${sw}${k?messBtn():''}</div>`+body+sum+`<p class="ck-pmore">${T(`Sitzung vom ${when(b.s.start)}`,`Session of ${when(b.s.start)}`)}</p>`;}
 
 // Ship in use: the last ship of the newest session, matched to the fleet; with the component planner's top view.
 // The top view whose name (without the maker) lies wholly in the ship's name; the longest such name wins
@@ -735,6 +757,7 @@ function render(el){EL=el; try{const b=JSON.parse(localStorage.getItem('sc_bord_
     SCData.toggle(c.dataset.id,true); (document.querySelector('#ck-main .ck-ptodo input[data-id]')||document.querySelector('#ck-main h1'))?.focus({preventScroll:true});});
   root.addEventListener('click',e=>{
     const sv=e.target.closest('[data-src]'); if(sv){srcAct(sv.dataset.src); return;}
+    const ms=e.target.closest('[data-mess]'); if(ms){messAct(ms.dataset.mess); render(el); el.querySelector('[data-mess]')?.focus(); return;}
     const v=e.target.closest('[data-bview]'); if(v){try{localStorage.setItem(VIEW,v.dataset.bview);}catch(x){} render(el); el.querySelector(`[data-bview="${v.dataset.bview}"]`)?.focus(); return;}
     // Links to the sessions open the sessions tab of the pilot. Names are jump points (Cockpit.jump).
     if(e.target.closest('.ck-tosess')) C.intent={tab:'sessions'};

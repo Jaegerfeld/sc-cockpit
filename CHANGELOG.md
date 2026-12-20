@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.49.0] – 2026-12-20
+
+### Hinzugefügt
+- **Messung in der Übersicht.** In der Kachel „Kontobewegungen“ steht rechts neben Buchungen und Fahrten ein Knopf **„▶ Messung ab jetzt“** bzw. **„■ Messung beenden“**; in einer schmalen Kachel heißt er kurz „Start“ und „Ende“. Es ist dieselbe Messung wie unter Pilot → Sitzungen (ab Handels-Planer 1.87.2 zeigt die Sitzungen-Ansicht eine hier gestartete Messung sofort).
+- Unter dem Knopf steht, seit wann die Messung läuft und wie sich der Kontostand seitdem geändert hat, live mit dem Rekorder. Nach dem Beenden steht das Ergebnis da, mit Link zu den Einzelheiten unter Pilot.
+- Der Knopf erscheint, sobald eine Kontostand-Aufzeichnung verbunden ist.
+
 ## [0.48.0] – 2026-12-20
 
 ### Hinzugefügt

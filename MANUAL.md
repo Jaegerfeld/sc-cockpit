@@ -119,6 +119,7 @@ The overview is a board like the mobiGlas start page. At the top right, **Projec
 
 - **At the top** are balance, profit today, profit this session and shard. They need the balance recording (Pilot → Sessions → balance recorder).
 - **Balance changes** show the latest entries with their reason, such as “Buy 40 SCU Taranite · Samson”. Switched to **Trips** they show buy → sale per commodity with the profit. Trips work without the balance too, because they come from the log.
+  - To the right, **▶ Measure from now** starts a measurement and **■ Stop measuring** ends it (in a narrow tile just “Start” and “Stop”). It is the same measurement as under Pilot → Sessions: below it you see since when it runs and how the balance has changed since, after stopping the result. The list of all entries of the measurement is under Pilot.
 - **Ship** is the ship last used according to the game log, with its top view (if the component planner knows it), place and cargo per the ledger.
 - **Session & trip** gives place, shard, duration, end, ships lost and the profit of the last trip.
 - Everything about the session appears once you read your logs under **Pilot → Sessions**, or in the trade planner in the same browser.

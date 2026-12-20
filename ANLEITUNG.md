@@ -119,6 +119,7 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas. Oben rechts
 
 - **Oben** stehen Kontostand, Gewinn heute, Gewinn der Sitzung und Shard. Dafür braucht es die Kontostand-Aufzeichnung (Pilot → Sitzungen → Kontostand-Rekorder).
 - **Kontobewegungen** zeigen die letzten Buchungen mit Grund, etwa „Kauf 40 SCU Taranite · Samson“. Umgeschaltet auf **Fahrten** zeigen sie je Ware Kauf → Verkauf mit Gewinn. Fahrten gehen auch ohne Kontostand, weil sie aus dem Log kommen.
+  - Rechts daneben startest du mit **▶ Messung ab jetzt** eine Messung und beendest sie mit **■ Messung beenden** (in einer schmalen Kachel kurz „Start“ und „Ende“). Es ist dieselbe Messung wie unter Pilot → Sitzungen: Darunter steht, seit wann sie läuft und wie sich der Kontostand seitdem geändert hat, nach dem Beenden das Ergebnis. Die Liste aller Buchungen der Messung steht unter Pilot.
 - **Schiff** ist das zuletzt genutzte Schiff aus dem Game.log, mit Draufsicht (falls der Komponenten-Planer es kennt), Standort und Fracht laut Logbuch.
 - **Sitzung & Fahrt** nennt Ort, Shard, Dauer, Ende, verlorene Schiffe und den Gewinn der letzten Fahrt.
 - Alles zur Sitzung entsteht, wenn du unter **Pilot → Sitzungen** deine Logs liest, oder im Handels-Planer im selben Browser.
