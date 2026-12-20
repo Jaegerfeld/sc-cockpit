@@ -63,6 +63,7 @@ URL = {
     "handel": "https://jaegerfeld.github.io/StarCitizen-Handels-Planer/app.html",
     "auswerter": "https://jaegerfeld.github.io/StarCitizen-Screenshot-Auswerter/app.html",
     "bauplan": "https://jaegerfeld.github.io/StarCitizen-Bauplan-Planer/app.html",
+    "tracker": "https://jaegerfeld.github.io/StarCitizen-Bauplan-Planer/tracker.html",
     "wikelo": "https://jaegerfeld.github.io/StarCitizen-Wikelo-Planer/app.html",
     "guides": "https://jaegerfeld.github.io/sc-guides/",
 }
@@ -638,6 +639,13 @@ function werkstatt(){const sel=read('scbp_sel')||{}, stock=read('scbp_stock')||{
     const rows=Object.values(agg), done=rows.filter(r=>(stock[r.n]||0)>=r.q).length, pcs=names.reduce((a,n)=>a+sel[n],0), any=rows.some(r=>(stock[r.n]||0)>0);
     bp=`<ul class="ck-plist"><li><b><a class="ck-jump" href="#/werkstatt/bauplan">${T('Baupläne','Blueprints')}</a></b><small>${nf(names.length)} ${T('ausgewählt','selected')}${pcs!==names.length?` · ${nf(pcs)} ${T('Stück','pieces')}`:''}</small>
       <span>${any?T(`Material ${done} / ${rows.length} gedeckt`,`material ${done} / ${rows.length} covered`):T(`${rows.length} Materialien, Bestand noch leer`,`${rows.length} materials, stock still empty`)}</span></li></ul>`;}
+  // Blueprint Tracker: kept missions and wanted blueprints. Whether a mission is done the tracker knows from the
+  // game data, so the overview says "kept"; owned = ticked in the planner or received in the logs read by the tracker.
+  let tr='';
+  {const l=read('scbt_list_v1')||{}, km=Object.keys(l.mis||{}).length, ws=Object.keys(l.want||{});
+    if(km||ws.length){const own=read('scbp_owned')||{}, lg=read('scbt_log_v1')||{}, bpl=lg.bp||{}, got=ws.filter(n=>own[n]||bpl[n]).length;
+      tr=`<ul class="ck-plist"><li><b><a class="ck-jump" href="#/werkstatt/tracker">🎯 Blueprint Tracker</a></b><small>${nf(km)} ${km===1?T('Mission gemerkt','mission kept'):T('Missionen gemerkt','missions kept')}</small>
+        <span>${ws.length?T(`${got} von ${ws.length} Wunsch-Bauplänen erworben`,`${got} of ${ws.length} wanted blueprints owned`):T('keine Wunsch-Baupläne','no wanted blueprints')}</span></li></ul>`;}}
   let wk;
   if(!UE.wk) wk=na('Wikelo');
   else {const inv=read('sc_wikelo_inv_v1')||{}, acq=read('sc_wikelo_acq_v1')||{};
@@ -646,7 +654,7 @@ function werkstatt(){const sel=read('scbp_sel')||{}, stock=read('scbp_stock')||{
       wk=`<ul class="ck-plist"><li><b><a class="ck-jump" href="#/werkstatt/wikelo">Wikelo</a></b><small>${nf(Object.keys(inv).length)} ${T('Zutaten im Bestand','ingredients in stock')}</small>
         <span>${ready.length?T(`${ready.length} ${ready.length===1?'Tausch':'Tausche'} bereit`,`${ready.length} ${ready.length===1?'trade':'trades'} ready`):T('noch kein Tausch bereit','no trade ready yet')}</span></li>
         ${ready.slice(0,3).map(([rw])=>`<li><b>✓ ${esc(rw)}</b></li>`).join('')}</ul>`;}}
-  return bp+wk;}
+  return bp+tr+wk;}
 
 // Guide to a place: the guides whose places match the home base, the favourites, places with cargo, items or ships,
 // and the last session's place. The table comes from the build (hand-made).
@@ -766,10 +774,11 @@ Cockpit.register('fracht',{render(el){const C=Cockpit, s=SCData.summary();
     note:['Die Daten des Fracht-Logbuchs waren beim letzten Bau nicht erreichbar; der nächste Bau holt sie neu. Bis dahin führst du das Logbuch im Handels-Planer.','The cargo ledger data was unavailable at the last build; the next build fetches it again. Until then keep the ledger in the trade planner.']});}});
 """,
     "werkstatt": r"""
-/* ---------- workshop: fallback when the two planners could not be built ---------- */
+/* ---------- workshop: fallback when the planners could not be built ---------- */
 Cockpit.register('werkstatt',{render(el){Cockpit.placeholder(el,{title:['Werkstatt','Workshop'],
-    lede:['Baupläne und der Tauschhandel bei Wikelo: was du brauchst, was du hast, was noch fehlt.','Blueprints and the trade with Wikelo: what you need, what you have, what is still missing.'],
+    lede:['Baupläne, welche Mission sie gibt, und der Tauschhandel bei Wikelo: was du brauchst, was du hast, was noch fehlt.','Blueprints, which mission gives them, and the trade with Wikelo: what you need, what you have, what is still missing.'],
     tools:[{ico:'🛠️',name:['Bauplan-Planer','Blueprint planner'],what:['Baupläne wählen, Material und Bestand gegenrechnen.','Pick blueprints, set material against stock.'],url:'__bauplan__'},
+      {ico:'🎯',name:['Blueprint Tracker','Blueprint Tracker'],what:['Welche Mission gibt welchen Bauplan; Missionen merken und abhaken.','Which mission gives which blueprint; keep and tick off missions.'],url:'__tracker__'},
       {ico:'🧮',name:['Wikelo-Planer','Wikelo planner'],what:['Wikelo-Tauschgeschäfte planen und den Fortschritt verfolgen.','Plan Wikelo trades and track the progress.'],url:'__wikelo__'}]});}});
 """,
     "guides": r"""
@@ -1082,7 +1091,7 @@ def pilot_script(html: str, css: str, sz_js: str, gl_js: str, rf_js: str, places
 #: its finished page into its own shadow root: styles and ids stay inside, and the page script runs with
 #: a stand-in ``document`` that points at that root. Nothing in the two tools has to change for this.
 WERKSTATT_JS = r"""
-/* ---------- workshop: blueprint planner and Wikelo planner, each in its own shadow root ---------- */
+/* ---------- workshop: blueprint planner, Blueprint Tracker and Wikelo planner, each in its own shadow root ---------- */
 (function(){
 const C=Cockpit;
 // Per tool: styles (with :root/html/body mapped to .sc-root), body markup, attributes of its <html>, and
@@ -1099,6 +1108,7 @@ const EXTRA=`
   .qbtn{min-width:28px!important;min-height:28px!important} input[type=checkbox],input[type=radio]{width:20px;height:20px}
   .wrap,.fhwrap,main{max-width:none!important;padding-left:0!important;padding-right:0!important}`;
 let node=null, tab='bauplan';
+const NAMES={bauplan:{de:'Baupläne',en:'Blueprints'},tracker:{de:'Blueprint Tracker',en:'Blueprint Tracker'},wikelo:{de:'Wikelo',en:'Wikelo'}};
 const M={};
 const html=document.documentElement;
 // Stand-in for `document` inside a tool: lookups and listeners go to the shadow root, <html> and <body>
@@ -1122,7 +1132,7 @@ function mount(key){const t=TOOLS[key], host=node.querySelector(`[data-tool="${k
   const el=document.createElement('div'); el.className='sc-root'; for(const k in t.attrs) el.setAttribute(k,t.attrs[k]);
   el.setAttribute('data-theme',html.getAttribute('data-theme')||'dark'); el.innerHTML=t.html; root.appendChild(el);
   M[key]={root,el};
-  try{t.boot(standIn(root,el)); C.toolNames(root,key,key==='wikelo'?{de:'Wikelo',en:'Wikelo'}:{de:'Baupläne',en:'Blueprints'});}
+  try{t.boot(standIn(root,el)); C.toolNames(root,key,NAMES[key]);}
   catch(e){M[key].failed=true; console.error(e);
     el.innerHTML=`<p style="color:var(--muted);padding:20px 4px">${C.esc(C.T('Dieses Werkzeug ließ sich hier nicht starten:','This tool could not be started here:'))} ${C.esc(e.message)}. <a href="${C.esc(t.url)}" target="_blank" rel="noopener" style="color:var(--accent2)">${C.esc(C.T('Im bisherigen Tool öffnen ↗','Open in the existing tool ↗'))}</a></p>`;}
   follow(key);}
@@ -1132,11 +1142,12 @@ function show(k){tab=TOOLS[k]?k:'bauplan';
   if(!M[tab]) mount(tab); else follow(tab);}
 function start(el){
   node=document.createElement('div'); node.className='ck-werk';
-  node.innerHTML=`${Cockpit.head(['Werkstatt','Workshop'],['Baupläne und der Tauschhandel bei Wikelo: was du brauchst, was du hast, was noch fehlt.','Blueprints and the trade with Wikelo: what you need, what you have, what is still missing.'],['Werkstatt: Baupläne und Wikelo','Workshop: blueprints and Wikelo'])}
+  node.innerHTML=`${Cockpit.head(['Werkstatt','Workshop'],['Baupläne, welche Mission sie gibt, und der Tauschhandel bei Wikelo: was du brauchst, was du hast, was noch fehlt.','Blueprints, which mission gives them, and the trade with Wikelo: what you need, what you have, what is still missing.'],['Werkstatt: Baupläne und Wikelo','Workshop: blueprints and Wikelo'])}
     <div class="ck-subtabs" role="tablist" aria-label="Werkstatt / Workshop">
       <button type="button" role="tab" data-t="bauplan"><span class="de">Baupläne</span><span class="en">Blueprints</span></button>
+      <button type="button" role="tab" data-t="tracker">Blueprint Tracker</button>
       <button type="button" role="tab" data-t="wikelo">Wikelo</button></div>
-    <div data-tool="bauplan"></div><div data-tool="wikelo" hidden></div>`;
+    <div data-tool="bauplan"></div><div data-tool="tracker" hidden></div><div data-tool="wikelo" hidden></div>`;
   el.replaceChildren(node);
   node.querySelector('.ck-subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]'); if(b) show(b.dataset.t);});
   // The theme button of the cockpit does not redraw the areas; follow the attribute directly.

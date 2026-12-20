@@ -2,6 +2,13 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.48.0] – 2026-12-20
+
+### Added
+- **Blueprint Tracker in the workshop.** Next to "Blueprints" and "Wikelo" there is the sub-tab **"Blueprint Tracker"** (Blueprint Planner 1.20.0). It shows which mission can give which blueprint. You keep blueprints and missions on a list and tick them off by hand or from Game.log.
+- **Overview:** once missions are kept, the Workshop panel shows the line "🎯 Blueprint Tracker" with kept missions, owned wanted blueprints and a jump into the tracker.
+- **Backup:** the tracker's list is now included, as a section of its own, "Blueprint Tracker (my list)".
+
 ## [0.47.1] – 2026-12-19
 
 ### Fixed

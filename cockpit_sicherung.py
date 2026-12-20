@@ -42,6 +42,7 @@ window.SCBackup=(function(){
     {id:'fracht',de:'Fracht-Logbuch mit Notizen',en:'Cargo ledger with notes',keys:['scha_ledger_v1','sc_handel_ship']},
     {id:'ruf',de:'Ruf',en:'Reputation',keys:['scha_rep_v1','scha_rep_hide','scha_rep_gclosed','scha_rep_view','scha_rep_sort','scha_rep_texts','sc_cockpit_ruf']},
     {id:'bauplan',de:'Baupläne',en:'Blueprints',keys:['scbp_sel','scbp_stock','scbp_owned','scbp_ownmeta','scbp_onlysel']},
+    {id:'tracker',de:'Blueprint Tracker (Merkliste)',en:'Blueprint Tracker (my list)',keys:['scbt_list_v1','scbt_log_v1','scbt_view','scbt_onlymis']},
     {id:'wikelo',de:'Wikelo',en:'Wikelo',keys:['sc_wikelo_inv_v1','sc_wikelo_acq_v1','sc_wikelo_pref_v1']},
     {id:'kauf',de:'Schiffskauf (Merkliste, Filter)',en:'Ship purchase (wish list, filters)',keys:['scsk_state']}];
   const KEYS=GROUPS.flatMap(g=>g.keys);
@@ -65,6 +66,8 @@ window.SCBackup=(function(){
       ruf:d=>{const o=parse(d.scha_rep_v1), c=o&&o.orgs?Object.values(o.orgs).filter(x=>x&&x.cals&&x.cals.length).length:0; return c?n('Organisation abgeglichen','Organisationen abgeglichen','organisation aligned','organisations aligned')(c):null;},
       bauplan:d=>{const s=parse(d.scbp_sel), c=s?Object.keys(s).length:0, b=parse(d.scbp_stock), cb=b?Object.keys(b).length:0;
         return c||cb?[`${c} gewählt, Bestand zu ${cb} ${cb===1?'Material':'Materialien'}`,`${c} selected, stock of ${cb} ${cb===1?'material':'materials'}`]:null;},
+      tracker:d=>{const o=parse(d.scbt_list_v1), m=o&&o.mis?Object.keys(o.mis).length:0, w=o&&o.want?Object.keys(o.want).length:0;
+        return m||w?[`${m} ${m===1?'Mission':'Missionen'}, ${w} Wunsch-${w===1?'Bauplan':'Baupläne'}`,`${m} ${m===1?'mission':'missions'}, ${w} wanted ${w===1?'blueprint':'blueprints'}`]:null;},
       wikelo:d=>{const o=parse(d.sc_wikelo_inv_v1), c=o?Object.keys(o).length:0, a=parse(d.sc_wikelo_acq_v1), ca=a?(Array.isArray(a)?a.length:Object.keys(a).length):0;
         return c||ca?[`Bestand zu ${c} ${c===1?'Ressource':'Ressourcen'}, ${ca} erworben`,`stock of ${c} ${c===1?'resource':'resources'}, ${ca} acquired`]:null;},
       kauf:d=>d.scsk_state?['vorhanden','present']:null};
