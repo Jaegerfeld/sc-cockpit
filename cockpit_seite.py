@@ -246,7 +246,10 @@ body.ck-norail #ck-railbody{display:none}
 .ck-messst{flex:1 0 100%;text-align:right;color:var(--muted);font-size:12.5px}
 .ck-messst:empty{display:none}
 .ck-messst a{color:var(--accent2)}
-.ck-ms{display:none}
+.ck-messdel{background:none;border:0;padding:0 2px;min-height:24px;color:var(--accent2);font:inherit;text-decoration:underline;cursor:pointer}
+.ck-messdel:hover{color:var(--ink)}
+.ck-messdel:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.ck-mss{display:none}
 .ck-bseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start}
 .ck-bseg button{background:transparent;border:0;color:var(--muted);font:600 13.5px var(--body);padding:4px 12px;min-height:32px;cursor:pointer}
 .ck-bseg button+button{border-left:1px solid var(--line)}
@@ -319,7 +322,7 @@ body.ck-norail #ck-railbody{display:none}
 @media (max-width:700px){.ck-bgrid{grid-template-columns:minmax(0,1fr)} .ck-bleft,.ck-bright{display:contents} .ck-bmid{display:contents}
   .ck-bgrid .ck-panel{order:9} .ck-bgrid .ck-pship{order:1} .ck-bgrid .ck-pkonto{order:2} .ck-bgrid .ck-ptodo{order:3} .ck-bgrid .ck-psess{order:4} .ck-bship{grid-template-columns:minmax(0,1fr)} .ck-bsil{max-height:180px} .ck-btiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Narrow tile: short label on the measurement button, tighter switches, so all stay on one row. */
-@container (max-width:360px){.ck-bseg button{padding:4px 6px}.ck-messbtn{padding:4px 8px}.ck-ml{display:none}.ck-ms{display:inline}}
+@container (max-width:360px){.ck-bseg button{padding:4px 6px}.ck-messbtn{padding:4px 8px}.ck-msl{display:none}.ck-mss{display:inline}}
 @media (pointer:coarse){.ck-bseg button,.ck-messbtn{min-height:44px}}
 /* map */
 .ck-ksys{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px} .ck-ksys .btn{min-height:40px}
