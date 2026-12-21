@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.50.1] – 2026-12-21
+
+### Changed
+- **All 36 bases with a freight elevator on Nyx I are now on the map and under Cargo** without visiting them first. Their names come from the game data (Handels-Planer 1.89.0). New bases after a patch are still learned through Pilot → Sessions; the note on empty planets now says so.
+
 ## [0.50.0] – 2026-12-21
 
 ### Added
