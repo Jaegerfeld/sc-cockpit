@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.50.0] – 2026-12-21
+
+### Added
+- **Bases on Nyx I on the map and under Cargo.** Nyx I builds its bases while you play; no data source knows them in advance. Open a freight elevator there and read the log under **Pilot → Sessions**: the cockpit learns the place (e.g. “Shubin Center FTK-723”) with its planet. It then appears on the **map** under Nyx I and under **Cargo** like any station, marked “from the Game.log”. A note says which place is new. A planet without known places now explains how its bases are added. Comes with Handels-Planer 1.88.0.
+
 ## [0.49.2] – 2026-12-20
 
 ### Changed

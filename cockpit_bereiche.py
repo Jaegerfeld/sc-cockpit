@@ -87,6 +87,9 @@ const exitTo=p=>/gateway/i.test(p.n)?(p.n.match(/^(\S+)\s+Gateway/i)||[])[1]||nu
 const bodyOf=p=>p.pl?(KD.alias[p.sys+'|'+norm(p.pl)]||p.pl):(p.orb&&!/gateway|lagrange/i.test(p.orb)?p.orb:'');
 // What lies where, from the shared browser data (cargo ledger, items, parked ships, reminders, last session).
 function state(){const led=read('scha_ledger_v1')||{}, by={}, add=(loc,k,v)=>{if(!loc) return; const e=by[loc]||(by[loc]={scu:0,it:0,sh:0,mk:0}); e[k]+=v;};
+  // Places the ledger learned from the Game.log (Handels-Planer 1.88.0): bases of Starchitect planets such as Nyx I.
+  for(const p of Array.isArray(led.lp)?led.lp:[]) if(p&&p.n&&p.sys){const id=p.sys+'|'+p.n;
+    if(!KD.places.some(q=>q.id===id)) KD.places.push({id,n:p.n,sys:p.sys,body:p.body||'',...(p.body?{pl:p.body}:{}),lg:1});}
   for(const p of led.stock||[]) if(p&&p.l&&p.n>0) add(p.l,'scu',(+p.z||0)*(+p.n||0));
   for(const x of led.items||[]) if(x&&x.l&&!x.o) add(x.l,'it',1);  // o: crafted part out of the storage (fitted or carried)
   for(const k in led.at||{}) if(led.at[k]&&led.at[k].l) add(led.at[k].l,'sh',1);
@@ -147,7 +150,7 @@ function list(s,B,st){return B.map(b=>{const id=s+'|'+b.n, bs=badges(b.e,b.fl);
   const rows=b.places.slice().sort((x,y)=>(x.mo||'').localeCompare(y.mo||'')||x.n.localeCompare(y.n)).map(p=>{const l='p:'+p.id, e=st.by[l]||Z, pb=badges(e,{home:st.home===l,fav:st.fav.has(l)?1:0,last:st.last===l});
     return `<li class="${has(e)||st.home===l||st.fav.has(l)?'act':''}"><span>${C.jump('loc',l,p.n)}${p.mo?` <small>· ${esc(p.mo)}</small>`:p.orb&&p.orb!==p.pl&&p.orb!==b.n?` <small>· ${esc(p.orb)}</small>`:''}</span>${pb.length?`<small class="bd">${esc(pb.join(' · '))}</small>`:''}</li>`;}).join('');
   return `<details class="ck-body${has(b.e)||b.fl.home||b.fl.fav?' act':''}" data-body="${esc(id)}"${sel===id?' open':''}><summary><b>${esc(label(b.n))}</b>${bs.length?`<small>${esc(bs.join(' · '))}</small>`:`<small>${T('leer','empty')}</small>`}</summary>
-    ${rows?`<ul>${rows}</ul>`:`<p class="ck-pempty">${T('Hier kennt das Logbuch keinen Ort mit Frachtaufzug.','The ledger knows no place with a freight elevator here.')}</p>`}</details>`;}).join('');}
+    ${rows?`<ul>${rows}</ul>`:`<p class="ck-pempty">${T('Hier kennt das Logbuch noch keinen Ort mit Frachtaufzug.','The ledger knows no place with a freight elevator here yet.')}${b.planet?' '+T('Basen auf Planeten wie Nyx I lernt es aus dem Game.log, sobald du dort einen Frachtaufzug öffnest und Pilot → Sitzungen das Log liest.','It learns bases on planets such as Nyx I from the Game.log once you open a freight elevator there and Pilot → Sessions reads the log.'):''}</p>`}</details>`;}).join('');}
 function draw(){if(!KD){node.querySelector('.ck-karte').innerHTML=`<p class="ck-pempty">${T('Die Kartendaten waren beim Bau nicht verfügbar.','The map data was not available at build time.')}</p>`; return;}
   const st=state(), systems=[...new Set(KD.places.map(p=>p.sys))];
   if(!sys) sys=st.home&&KD.places.find(p=>'p:'+p.id===st.home)?.sys||systems[0];
@@ -1035,7 +1038,29 @@ const HEAD=`${Cockpit.head('Pilot',['Dein Ruf je Organisation und deine Spielsit
     <button type="button" role="tab" data-t="sessions"><span class="de">Sitzungen</span><span class="en">Sessions</span></button>
     <button type="button" role="tab" data-t="gamelog">Game.log</button></div>`;
 // Stand-in for the cargo ledger of the trade planner page: its places, and "open this place" as a jump to Cargo.
-const LB={places:/*PLACES*/[], openLoc(loc){Cockpit.intent={loc}; Cockpit.go('fracht');}};
+// learnPlaces (Handels-Planer 1.88.0): bases the sessions tab found in the Game.log (Starchitect planets such as
+// Nyx I) join this list and the ledger's stored state (lp, with a journal line); an open Cargo area takes them
+// over through the event 'sc-lp' and saves them itself, so nothing is written twice.
+const LKEY='scha_ledger_v1', lpId=p=>p.sys+'|'+p.n;
+const lpPlace=p=>({id:lpId(p),n:p.n,sys:p.sys,body:p.body||'',max:0,lg:1,...(p.body?{pl:p.body}:{})});
+const LB={places:/*PLACES*/[], openLoc(loc){Cockpit.intent={loc}; Cockpit.go('fracht');},
+  learnPlaces(list){let led=null; try{led=JSON.parse(localStorage.getItem(LKEY)||'null');}catch(e){}
+    if(!led||typeof led!=='object') led={v:1,ships:[],stock:[],log:[]};
+    const known=new Set((Array.isArray(led.lp)?led.lp:[]).map(lpId)), add=[];
+    for(const p of list){const id=lpId(p); if(!LB.places.some(q=>q.id===id)) LB.places.push(lpPlace(p));
+      if(!known.has(id)&&!KD_IDS.has(id)){known.add(id); add.push(p);}}
+    if(!add.length) return [];
+    const T=Cockpit.T, txt=add.map(p=>`${p.n}${p.body?` (${p.body})`:''}`).join(', ');
+    led.lp=(Array.isArray(led.lp)?led.lp:[]).concat(add); led.log=Array.isArray(led.log)?led.log:[];
+    led.log.unshift({t:new Date().toISOString(),x:T(`${add.length===1?'Neuer Ort':'Neue Orte'} aus dem Game.log: ${txt}`,`${add.length===1?'New place':'New places'} from the Game.log: ${txt}`)});
+    try{localStorage.setItem(LKEY,JSON.stringify(led));}catch(e){}
+    window.dispatchEvent(new CustomEvent('sc-lp',{detail:add}));
+    Cockpit.toast(T(`${add.length===1?'Neuer Ort':`${add.length} neue Orte`} aus dem Game.log: ${txt} – steht jetzt unter Fracht und auf der Karte.`,`${add.length===1?'New place':`${add.length} new places`} from the Game.log: ${txt} – now listed under Cargo and on the map.`));
+    return add;}};
+// Ids of the master data's places: a learned place with the same id is no new place.
+const KD_IDS=new Set(LB.places.map(p=>p.id));
+// Places learned earlier, so that the sessions tab finds them before the next read.
+try{for(const p of (JSON.parse(localStorage.getItem(LKEY)||'null')||{}).lp||[]) if(p&&p.n&&p.sys&&!KD_IDS.has(lpId(p))) LB.places.push(lpPlace(p));}catch(e){}
 function boot(){
 /*SZ_JS*/
 /*GL_JS*/
