@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.50.1] – 2026-12-21
+
+### Geändert
+- **Alle 36 Basen mit Frachtaufzug auf Nyx I stehen jetzt auf der Karte und unter Fracht**, ohne dass du sie erst besuchen musst. Die Namen kommen aus den Spieldaten (Handels-Planer 1.89.0). Neue Basen nach einem Patch lernt das Cockpit weiter über Pilot → Sitzungen; der Hinweis an leeren Planeten sagt das jetzt so.
+
 ## [0.50.0] – 2026-12-21
 
 ### Neu
