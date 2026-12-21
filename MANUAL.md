@@ -152,6 +152,7 @@ The overview is a board like the mobiGlas start page. At the top right, **Projec
 1. **Map** in the sidebar shows per system where your cargo, items, ships and reminders are. The map is schematic, not to scale. Planets and moons come from the game data, their position on the starmap from screenshots.
 2. A click on a planet opens its places on the right; a place leads into the cargo ledger.
 3. At the top you switch between Stanton, Pyro and Nyx.
+4. **Bases on Nyx I** (since 0.50.0) are unknown to every data source in advance. Open a freight elevator there and read the log under **Pilot → Sessions** afterwards. The place then appears on the map under Nyx I and under Cargo, marked “from the Game.log”.
 
 ## Reminders
 

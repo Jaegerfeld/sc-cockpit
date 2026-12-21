@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.50.0] – 2026-12-21
+
+### Neu
+- **Basen auf Nyx I auf der Karte und unter Fracht.** Nyx I baut seine Basen beim Spielen selbst, keine Datenquelle kennt sie vorher. Öffnest du dort einen Frachtaufzug und liest unter **Pilot → Sitzungen** das Log ein, lernt das Cockpit den Ort (z. B. „Shubin Center FTK-723“) mit Planet. Er steht dann auf der **Karte** unter Nyx I und unter **Fracht** wie jede Station, mit dem Zusatz „aus dem Game.log“. Eine Meldung sagt, welcher Ort neu ist. Ein Planet ohne bekannte Orte erklärt jetzt, wie seine Basen dazukommen. Dazu Handels-Planer 1.88.0.
+
 ## [0.49.2] – 2026-12-20
 
 ### Geändert
