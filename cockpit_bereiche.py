@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       16.12.2026
+# Geändert:       28.12.2026 („Alles erlauben“ nimmt den Sicherungsordner mit)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -321,7 +321,9 @@ function srcState(){const s=szs(), dirOk=!!(s&&s.dir&&s.dir.perm);
   const dir=!s||!s.dir?'none':s.dir.perm?'ok':'perm';
   const k=s&&s.k?(s.k.perm?'ok':'perm'):dirOk?'missing':'none';
   const live=LIVE.h?(LIVE.perm?'ok':'perm'):LIVE.fh?'ok':dirOk?'missing':'none';
-  return {s,dir,k,live,n:[dir,k,live].filter(x=>x==='ok').length,perm:[dir,k,live].includes('perm')};}
+  // The backup folder of the automatic backup (cockpit 0.51.0) waiting for permission also asks for "allow all".
+  const bk=!!(window.CKBackup&&CKBackup.needsPerm());
+  return {s,dir,k,live,n:[dir,k,live].filter(x=>x==='ok').length,perm:[dir,k,live].includes('perm')||bk};}
 // Why the recorder gets no data (zustand.json "grund", recorder 3.0.0+): passphrase missing or refused, or the game
 // runs without telemetry turned on (Star Citizen 5.0). Without a reason: game closed or stream lost.
 const liveWhy=()=>{const g=LIVE.d&&LIVE.d.grund;
@@ -454,6 +456,8 @@ async function srcAct(k){const say=t=>{const s=document.getElementById('ck-live-
     else if(k==='allow'){say(T('🔓 Frage den Browser um Erlaubnis … Die Abfrage erscheint oben im Browserfenster.','🔓 Asking the browser for access … The prompt appears at the top of the browser window.'));
       const z=await szGet(); let ok=true; if(z) ok=await z.allow();
       if(LIVE.h&&!LIVE.perm){try{LIVE.perm=(await LIVE.h.requestPermission({mode:'read'}))==='granted';}catch(e){} ok=ok&&LIVE.perm;}
+      // The backup folder (cockpit 0.51.0) belongs to "allow all" as well.
+      if(window.CKBackup){try{ok=(await CKBackup.allow())&&ok;}catch(e){}}
       if(!ok) say(T('⚠ Nicht alles erlaubt (abgelehnt oder Abfrage geschlossen). „🔓 Alles erlauben“ fragt noch einmal.','⚠ Not everything allowed (refused or prompt closed). “🔓 Allow all” asks again.'));}
     else if(k==='kown'){const z=await szGet(); if(z) await z.kOwn();}
     else if(k==='kfolder'){const z=await szGet(); if(z) await z.kFolder();}

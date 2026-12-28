@@ -254,6 +254,16 @@ Die Guides brauchen eine Internetverbindung, auch wenn du das Cockpit aus dem Of
 5. **Diesen Stand übernehmen** ersetzt den Stand in allen Bereichen durch die Datei. Was die Datei nicht enthält, ist danach leer. Schließ vorher andere Tabs mit dem Cockpit oder den Planern.
 6. Nach dem Einlesen findest du im selben Dialog **Stand vor dem Einlesen wiederherstellen**. Das ist ein Rückweg für das letzte Einlesen.
 
+### Sicherungsordner und Automatik je Server (Chrome, Edge)
+
+1. Im Dialog **Sicherung …** wählst du mit **📁 Sicherungsordner wählen …** einen festen Ordner, zum Beispiel in OneDrive. Den Ordner kannst du jederzeit mit **Anderen Ordner wählen …** wechseln.
+2. **💾 In den Ordner sichern** schreibt dann `SC_Cockpit_Sicherung.json` (immer die neueste) und eine Kopie mit Zeitstempel unter `Verlauf` (die letzten 20 bleiben). **⬇ Als Datei herunterladen** geht weiterhin.
+3. Zwei Schalter, beide aus, bis du sie einschaltest. Sie brauchen den Star-Citizen-Ordner unter **📡 Datenquellen**, denn das Cockpit erkennt Beitritt und Trennung im `Game.log`:
+   - **Beim Beitritt zu einem Server die letzte Sicherung laden:** Ist die Sicherung im Ordner neuer und hast du hier seit dem letzten Laden oder Sichern nichts geändert, lädt das Cockpit sie ohne Rückfrage. Hast du hier auch etwas geändert, fragt es: **Diesen Stand übernehmen** (dein Stand hier landet vorher unter `Verlauf` als `SC_Cockpit_Stand_vor_Laden_….json`) oder **Meinen Stand behalten**.
+   - **Am Ende einer Sitzung sichern:** 5 Minuten nach dem Verlassen eines Servers, wenn du nicht wieder beitrittst (ein Serverwechsel sichert also nicht), sofort, wenn das Spiel beendet wird oder abstürzt. Ohne Änderung seit der letzten Sicherung entsteht keine neue Datei. Liegt im Ordner eine neuere Sicherung von anderswo (zweiter Rechner), schreibt das Cockpit nicht darüber: Dein Stand landet unter `Verlauf` als `SC_Cockpit_Stand_hier_….json`, und der Dialog fragt, welchen Stand du willst. Dasselbe gilt für **💾 In den Ordner sichern**. Geht das Sichern nicht (Ordner gesperrt, Datei unlesbar), versucht es das Cockpit weiter und sagt es dir.
+4. Die Automatik läuft, solange das Cockpit offen ist, und erkennt ein Ereignis mit bis zu einer Minute Verzögerung (bei verstecktem Tab später). Was sie verpasst hat, holt sie beim nächsten Öffnen nach.
+5. Nach einem Neustart des Browsers fragt er einmal nach dem Ordner: **🔓 Ordner erlauben** im Dialog oder **🔓 Alles erlauben** unter **📡 Datenquellen**.
+
 Nicht in der Sicherung: eigene Bilder (die liegen in deinem Bilderordner, siehe „Eigene Bilder“), Preisdaten und gelesene Sitzungen (die lädst du neu) sowie Sprache und Hell/Dunkel.
 
 ### Offline nutzen
