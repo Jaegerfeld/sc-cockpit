@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       16.12.2026
+# Geändert:       28.12.2026 („Alles erlauben“ nimmt den Sicherungsordner mit)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -454,6 +454,8 @@ async function srcAct(k){const say=t=>{const s=document.getElementById('ck-live-
     else if(k==='allow'){say(T('🔓 Frage den Browser um Erlaubnis … Die Abfrage erscheint oben im Browserfenster.','🔓 Asking the browser for access … The prompt appears at the top of the browser window.'));
       const z=await szGet(); let ok=true; if(z) ok=await z.allow();
       if(LIVE.h&&!LIVE.perm){try{LIVE.perm=(await LIVE.h.requestPermission({mode:'read'}))==='granted';}catch(e){} ok=ok&&LIVE.perm;}
+      // The backup folder (cockpit 0.51.0) belongs to "allow all" as well.
+      if(window.CKBackup){try{ok=(await CKBackup.allow())&&ok;}catch(e){}}
       if(!ok) say(T('⚠ Nicht alles erlaubt (abgelehnt oder Abfrage geschlossen). „🔓 Alles erlauben“ fragt noch einmal.','⚠ Not everything allowed (refused or prompt closed). “🔓 Allow all” asks again.'));}
     else if(k==='kown'){const z=await szGet(); if(z) await z.kOwn();}
     else if(k==='kfolder'){const z=await szGet(); if(z) await z.kFolder();}

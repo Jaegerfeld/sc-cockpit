@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       26.11.2026
+# Geändert:       28.12.2026 (Sicherungsordner, Verlauf, Prüfsumme für die Automatik je Server)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -24,6 +24,14 @@
 #   Datei; was die Datei nicht enthält, ist leer. Der Stand davor bleibt als
 #   ein Rückweg im Browser liegen (oder wird als Datei gespeichert, wenn der
 #   Speicher dafür nicht reicht).
+#
+#   Sicherungsordner (ab 0.51.0, Chrome/Edge): Der Spieler kann einen Ordner
+#   wählen (gemerkt in IndexedDB). Dort liegt immer die neueste Sicherung als
+#   SC_Cockpit_Sicherung.json, dazu Verlauf\SC_Cockpit_Sicherung_<Zeit>.json
+#   (die letzten VERLAUF_MAX). Die Prüfsumme der gesicherten Schlüssel und der
+#   Zeitpunkt der zuletzt geladenen oder geschriebenen Datei (sync) sagen der
+#   Automatik, ob hier seit dem letzten Abgleich etwas geändert wurde und ob die
+#   Datei neuer ist (Konzept_Sicherung_Ort_und_Automatik v0.1, E1–E6).
 # =============================================================================
 """Backup file of the cockpit: everything the player created, as one JSON file."""
 from __future__ import annotations
@@ -84,6 +92,41 @@ window.SCBackup=(function(){
   function restore(){const p=previous(); if(!p) return false;
     for(const k of KEYS){try{if(typeof p.data[k]==='string') localStorage.setItem(k,p.data[k]); else localStorage.removeItem(k);}catch(e){return false;}}
     try{localStorage.removeItem(PREV);}catch(e){} return true;}
-  return {APP,GROUPS,KEYS,collect,file,check,describe,apply,previous,restore};
+  // ---- backup folder (Chrome/Edge): newest file + history, remembered handle, checksum of the state ----
+  const LATEST='SC_Cockpit_Sicherung.json', HIST='Verlauf', HIST_MAX=20, SYNC='sc_cockpit_bksync';
+  // Checksum of a data set (keys in fixed order), to tell whether the state changed since the last sync. Keys the
+  // cockpit rebuilds by itself (DERIVED: the reputation summary, rewritten with a new time every few seconds) stay
+  // out, or every state would count as changed.
+  const DERIVED=new Set(['sc_cockpit_ruf']);
+  function sum(data){const s=KEYS.filter(k=>!DERIVED.has(k)).map(k=>k+'\u0001'+(typeof data[k]==='string'?data[k]:'')).join('\u0002');
+    let a=5381,b=52711; for(let i=0;i<s.length;i++){const c=s.charCodeAt(i); a=((a<<5)+a)^c; b=((b<<5)+b)^c;}
+    return (a>>>0).toString(36)+(b>>>0).toString(36)+s.length.toString(36);}
+  const sync=()=>{const o=parse(get(SYNC)); return o&&typeof o==='object'?o:null;};
+  function setSync(hash,saved){try{localStorage.setItem(SYNC,JSON.stringify({hash,saved,t:new Date().toISOString()}));}catch(e){}}
+  // Changed here since the last load or save? Without any sync: changed if there is anything to lose.
+  function changedHere(){const s=sync(), d=collect(); return s?s.hash!==sum(d):Object.keys(d).length>0;}
+  const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('sc_cockpit_bk',1); r.onupgradeneeded=()=>r.result.createObjectStore('h');
+    r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error);});
+  async function dirGet(){try{const db=await idb(); return await new Promise(ok=>{const q=db.transaction('h').objectStore('h').get('dir'); q.onsuccess=()=>ok(q.result||null); q.onerror=()=>ok(null);});}catch(e){return null;}}
+  async function dirSet(h){const db=await idb(); await new Promise((ok,no)=>{const tx=db.transaction('h','readwrite'); tx.objectStore('h').put(h,'dir'); tx.oncomplete=ok; tx.onerror=()=>no(tx.error);});}
+  async function dirPerm(h,ask){if(!h) return false; try{let p=await h.queryPermission({mode:'readwrite'}); if(p!=='granted'&&ask) p=await h.requestPermission({mode:'readwrite'}); return p==='granted';}catch(e){return false;}}
+  const canDir=()=>typeof window.showDirectoryPicker==='function';
+  const stamp=d=>d.toISOString().slice(0,19).replace('T','_').replace(/:/g,'');
+  async function put(dir,name,text){const fh=await dir.getFileHandle(name,{create:true}); const w=await fh.createWritable(); await w.write(text); await w.close();}
+  // Write a backup into the folder: newest file (the browser swaps it in when the writer closes) and a copy in the
+  // history; keeps the last HIST_MAX. prefix names the history copy (also for "state before loading").
+  async function writeDir(dir,version,prefix){const f=file(version), text=JSON.stringify(f,null,1);
+    if(!prefix) await put(dir,LATEST,text);
+    const h=await dir.getDirectoryHandle(HIST,{create:true}); await put(h,`${prefix||'SC_Cockpit_Sicherung'}_${stamp(new Date(f.saved))}.json`,text);
+    const names=[]; for await (const [n,e] of h.entries()) if(e.kind==='file'&&/^SC_Cockpit_Sicherung_.*\.json$/.test(n)) names.push(n);
+    names.sort(); for(const n of names.slice(0,Math.max(0,names.length-HIST_MAX))){try{await h.removeEntry(n);}catch(e){}}
+    if(!prefix) setSync(sum(f.data),f.saved);
+    return f;}
+  // The newest backup in the folder: {saved, data} or null (none, unreadable, not a backup).
+  async function readDir(dir){try{const o=JSON.parse(await (await (await dir.getFileHandle(LATEST)).getFile()).text()); return {saved:o.saved||'',data:check(o)};}catch(e){return null;}}
+  // After taking over a file: the state here equals it.
+  function synced(data,saved){setSync(sum(data),saved);}
+  return {APP,GROUPS,KEYS,collect,file,check,describe,apply,previous,restore,
+    LATEST,HIST,HIST_MAX,sum,sync,setSync,changedHere,dirGet,dirSet,dirPerm,canDir,writeDir,readDir,synced};
 })();
 """

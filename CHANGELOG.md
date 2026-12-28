@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.51.0] – 2026-12-28
+
+### Neu
+- **Sicherungsordner wählbar (Chrome, Edge).** Im Dialog **Sicherung …** wählst du einen festen Ordner, zum Beispiel in OneDrive. Dort liegt immer die neueste Sicherung, dazu die letzten 20 unter `Verlauf`. Ohne Ordner bleibt es beim Download.
+- **Automatik je Server (zwei Schalter, beide aus).** Beim Beitritt zu einem Server lädt das Cockpit eine neuere Sicherung aus dem Ordner – ohne Rückfrage nur, wenn du hier seit dem letzten Abgleich nichts geändert hast, sonst fragt es. Am Ende einer Sitzung sichert es: 5 Minuten nach dem Verlassen eines Servers, wenn du nicht wieder beitrittst, sofort beim Beenden oder Absturz des Spiels. Beitritt und Trennung kommen aus dem Game.log (Handels-Planer 1.91.0); der Star-Citizen-Ordner muss unter **📡 Datenquellen** verbunden sein.
+- **🔓 Alles erlauben** fragt nach einem Browser-Neustart auch nach dem Sicherungsordner.
+
 ## [0.50.1] – 2026-12-21
 
 ### Geändert

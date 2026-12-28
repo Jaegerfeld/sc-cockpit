@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       26.11.2026
+# Geändert:       28.12.2026 (Sicherungsordner, Automatik je Server)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -201,6 +201,12 @@ body.ck-norail #ck-railbody{display:none}
 /* Replacing everything is the risky step: set apart, outlined in the warning colour, never the default look. */
 .ck-bkwarn{margin-top:16px;padding:12px 14px;border:1px solid var(--bad);border-radius:10px;background:var(--badbg)}
 .ck-bkwarn p{color:var(--badtx)}
+.ck-bkdir{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.ck-bkdir h3{margin:0 0 6px}
+.ck-bkopt{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;min-height:44px;cursor:pointer}
+.ck-bkopt input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.ck-bkopt.off{opacity:.6;cursor:default}
+.ck-bkhint{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .ck-bkstat{min-height:1.4em;margin-top:10px;font-size:14px;color:var(--ink)}
 /* Reader of the guides area */
 .ck-readbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
@@ -573,21 +579,24 @@ function bkDraw(msg){const here=SCBackup.describe(SCBackup.collect()), prev=SCBa
   if(!bkFile){
     h+=`<h3>${T('Jetzt in diesem Browser','In this browser now')}</h3>
       <table class="ck-bkt"><tbody>${here.map(g=>`<tr><th scope="row">${esc(T(g.de,g.en))}</th>${cell(g.fact)}</tr>`).join('')}</tbody></table>
-      <div class="ck-bkacts"><button type="button" class="btn pri" id="ck-bksave">⬇ ${T('Sicherung speichern','Save backup')}</button>
+      <div class="ck-bkacts"><button type="button" class="btn pri" id="ck-bksave">${BK.dir?'💾 '+T('In den Ordner sichern','Back up to the folder'):'⬇ '+T('Sicherung speichern','Save backup')}</button>
+        ${BK.dir?`<button type="button" class="btn" id="ck-bkdl">⬇ ${T('Als Datei herunterladen','Download as a file')}</button>`:''}
         <button type="button" class="btn" id="ck-bkpick">⬆ ${T('Sicherung einlesen …','Load backup …')}</button></div>
       ${last&&last.f?`<p class="ck-bklast">✓ ${T(`Zuletzt eingelesen: „${esc(last.f)}“ (gesichert ${esc(day(last.saved))}) am ${esc(day(last.t))}`,`Last loaded: “${esc(last.f)}” (saved ${esc(day(last.saved))}) on ${esc(day(last.t))}`)}</p>`:''}
+      ${bkDirHtml()}
       <p style="margin-top:12px">${T('Nicht enthalten: Preisdaten und gelesene Sitzungen (lassen sich neu laden), Sprache und Hell/Dunkel (gehören zum Gerät).','Not included: price data and sessions read (can be loaded again), language and light/dark (belong to the device).')}</p>
       ${prev?`<div class="ck-bkwarn"><p>${T(`Vom letzten Einlesen liegt noch der Stand davor im Browser (${esc(day(prev.saved))}).`,`The state before the last import is still in the browser (${esc(day(prev.saved))}).`)}</p>
         <button type="button" class="btn" id="ck-bkundo">↶ ${T('Stand vor dem Einlesen wiederherstellen','Restore the state before the import')}</button></div>`:''}`;
   } else {
     const there=SCBackup.describe(bkFile.data);
+    if(bkFile.auto) h+=`<div class="ck-bkwarn"><p><b>${T('Beide Stände geändert.','Both states changed.')}</b> ${T(`Du bist einem Server beigetreten, und im Sicherungsordner liegt eine neuere Sicherung (${esc(day(bkFile.saved))}). Hier im Browser wurde seit dem letzten Abgleich aber auch etwas geändert. Lädst du die Sicherung, wird dein Stand hier vorher im Ordner unter Verlauf gesichert.`,`You joined a server, and the backup folder holds a newer backup (${esc(day(bkFile.saved))}). But something was changed in this browser since the last sync as well. If you load the backup, your state here is first saved to the folder under Verlauf.`)}</p></div>`;
     h+=`<h3>${T('Vergleich','Comparison')}</h3>
       <table class="ck-bkt"><thead><tr><th></th><th>${T('Jetzt im Browser','Now in the browser')}</th><th>${T('In der Datei','In the file')} „${esc(bkFile.name)}“ (${esc(day(bkFile.saved))})</th></tr></thead>
       <tbody>${here.map((g,i)=>{const a=g.fact?T(...g.fact):'', b=there[i].fact?T(...there[i].fact):'';
         return `<tr class="${a!==b?'diff':''}"><th scope="row">${esc(T(g.de,g.en))}</th>${cell(g.fact)}${cell(there[i].fact)}</tr>`;}).join('')}</tbody></table>
       <div class="ck-bkwarn"><p>${T(`Übernehmen ersetzt den Stand in diesem Browser durch die Datei „${esc(bkFile.name)}“, in allen Bereichen. Was die Datei nicht enthält, ist danach leer. Der jetzige Stand bleibt für einen Rückweg erhalten. Schließ vorher andere Tabs mit dem Cockpit oder den Planern.`,`Taking over replaces the state in this browser with the file “${esc(bkFile.name)}”, in all areas. What the file does not contain is empty afterwards. The current state is kept for one way back. Close other tabs with the cockpit or the planners first.`)}</p>
         <div class="ck-bkacts" style="margin-top:0"><button type="button" class="btn danger" id="ck-bkapply">${T('Diesen Stand übernehmen','Take over this state')}</button>
-        <button type="button" class="btn" id="ck-bkcancel">${T('Abbrechen','Cancel')}</button></div></div>`;
+        <button type="button" class="btn" id="ck-bkcancel">${bkFile.auto?T('Meinen Stand behalten','Keep my state'):T('Abbrechen','Cancel')}</button></div></div>`;
   }
   $('ck-bkbody').innerHTML=h+`<p class="ck-bkstat" id="ck-bkstat" role="status" aria-live="polite">${msg?esc(msg):''}</p>`;}
 function bkOpen(){bkFile=null; bkDraw(); const d=$('ck-bk'); if(!d.open) d.showModal();}
@@ -595,21 +604,100 @@ $('ck-backup').addEventListener('click',bkOpen);
 $('ck-bkx').addEventListener('click',()=>$('ck-bk').close());
 $('ck-bk').addEventListener('close',()=>{bkFile=null; $('ck-backup').focus();});
 $('ck-bkbody').addEventListener('click',e=>{const id=e.target.closest('button')?.id; if(!id) return;
-  if(id==='ck-bksave'){const name=`SC_Cockpit_Sicherung_${bkStamp()}.json`; bkDownload(name,JSON.stringify(SCBackup.file(VERSION),null,1)); bkDraw(T(`Gespeichert als ${name}.`,`Saved as ${name}.`));}
+  if(id==='ck-bksave'&&BK.dir){bkToDir(['von Hand','by hand'],true).then(ok=>bkDraw(ok?T(`Gesichert im Ordner „${BK.dir.name}“ (${SCBackup.LATEST}, Kopie unter ${SCBackup.HIST}).`,`Saved in the folder “${BK.dir.name}” (${SCBackup.LATEST}, copy under ${SCBackup.HIST}).`):T('Sichern in den Ordner ging nicht. Erlaube den Ordner oder wähl ihn neu.','Saving to the folder failed. Allow the folder or choose it again.')));}
+  else if(id==='ck-bksave'||id==='ck-bkdl'){const name=`SC_Cockpit_Sicherung_${bkStamp()}.json`; bkDownload(name,JSON.stringify(SCBackup.file(VERSION),null,1)); bkDraw(T(`Gespeichert als ${name}.`,`Saved as ${name}.`));}
+  else if(id==='ck-bkdir') bkPickDir();
+  else if(id==='ck-bkperm') BKAPI.allow().then(ok=>bkDraw(ok?T('Ordner erlaubt.','Folder allowed.'):T('Nicht erlaubt. Ein Klick auf „🔓 Ordner erlauben“ fragt noch einmal.','Not allowed. Clicking “🔓 Allow folder” asks again.')));
   else if(id==='ck-bkpick') $('ck-bkfile').click();
-  else if(id==='ck-bkcancel'){bkFile=null; bkDraw(); $('ck-bkpick').focus();}
-  else if(id==='ck-bkapply'){let kept; try{kept=SCBackup.apply(bkFile.data);}catch(x){bkDraw(T('Der Browser-Speicher hat das nicht angenommen. Es wurde nichts oder nur ein Teil übernommen; lies die Datei bitte erneut ein.','The browser storage did not accept this. Nothing or only a part was taken over; please load the file again.')); return;}
+  else if(id==='ck-bkcancel'){if(bkFile.auto) bkAutoSet({skip:bkFile.saved}); bkFile=null; bkDraw(); $('ck-bkpick').focus();}
+  else if(id==='ck-bkapply'){if(bkFile.auto) return bkTakeAuto();
+    let kept; try{kept=SCBackup.apply(bkFile.data);}catch(x){bkDraw(T('Der Browser-Speicher hat das nicht angenommen. Es wurde nichts oder nur ein Teil übernommen; lies die Datei bitte erneut ein.','The browser storage did not accept this. Nothing or only a part was taken over; please load the file again.')); return;}
     // No room in the browser for the way back: hand the previous state out as a file instead.
     try{localStorage.setItem(BKLAST,JSON.stringify({f:bkFile.name,saved:bkFile.saved,t:new Date().toISOString()}));}catch(x){}
+    SCBackup.synced(bkFile.data,bkFile.saved||'');
     if(kept!=='slot') bkDownload(`SC_Cockpit_Stand_vor_Einlesen_${bkStamp()}.json`,JSON.stringify({app:SCBackup.APP,v:1,...JSON.parse(kept)},null,1));
     location.reload();}
   else if(id==='ck-bkundo'){if(SCBackup.restore()) location.reload(); else bkDraw(T('Der Stand davor ließ sich nicht wiederherstellen.','The state before could not be restored.'));}});
+$('ck-bkbody').addEventListener('change',e=>{const c=e.target.closest('input[data-bkauto]'); if(!c) return;
+  const k=c.dataset.bkauto, on=c.checked; bkAutoSet({[k]:on, ...(on&&!bkAuto().seen?{seen:new Date().toISOString()}:{})}); bkDraw(); if(on) bkTick();});
 $('ck-bkfile').addEventListener('change',e=>{const f=e.target.files[0]; e.target.value=''; if(!f) return;
   const r=new FileReader();
   r.onload=()=>{try{const o=JSON.parse(r.result); bkFile={name:f.name,saved:o.saved,data:SCBackup.check(o)}; bkDraw(); $('ck-bkcancel').focus();}
     catch(x){bkFile=null; bkDraw(T(`„${f.name}“ ist keine Sicherungsdatei des Cockpits. Es wurde nichts geändert. Eine Sicherung heißt SC_Cockpit_Sicherung_….json.`,`“${f.name}” is not a backup file of the cockpit. Nothing was changed. A backup is called SC_Cockpit_Sicherung_….json.`));}};
   r.onerror=()=>bkDraw(T(`„${f.name}“ ließ sich nicht lesen.`,`“${f.name}” could not be read.`));
   r.readAsText(f);});
+
+/* ---------- backup folder and automatic backup per server (Konzept_Sicherung_Ort_und_Automatik v0.1) ---------- */
+// BK: the remembered folder handle and whether it may be written now; logs: a Star Citizen folder is remembered.
+// Settings in sc_cockpit_bkauto: load (on join), save (at session end), seen (time of the last log event handled),
+// skip (a backup the player chose not to load), last (what the automatic did last, for the status line).
+const BK={dir:null,perm:false,logs:false}, BKAUTO='sc_cockpit_bkauto', GRACE=5*60*1000, BKNOTE='sc_cockpit_bknote';
+const bkAuto=()=>{try{return JSON.parse(localStorage.getItem(BKAUTO)||'{}')||{};}catch(e){return {};}};
+function bkAutoSet(x){try{localStorage.setItem(BKAUTO,JSON.stringify({...bkAuto(),...x}));}catch(e){}}
+const ms=s=>+new Date(s)||0;
+function bkDirHtml(){
+  if(!SCBackup.canDir()) return `<div class="ck-bkdir"><h3>${T('Sicherungsordner','Backup folder')}</h3><p class="ck-bkhint">${T('Einen festen Ordner und die Automatik je Server gibt es nur in Chrome und Edge. Hier sicherst du als Datei.','A fixed folder and the automatic backup per server work in Chrome and Edge only. Here you save as a file.')}</p></div>`;
+  const a=bkAuto(), ok=!!BK.dir&&BK.logs, why=!BK.dir?T('Zuerst einen Sicherungsordner wählen.','Choose a backup folder first.'):!BK.logs?T('Dafür unter „📡 Datenquellen“ den Star-Citizen-Ordner verbinden: das Cockpit erkennt Beitritt und Trennung im Game.log.','For this, connect the Star Citizen folder under “📡 Data sources”: the cockpit finds joining and leaving in the Game.log.'):'';
+  const opt=(k,de,en)=>`<label class="ck-bkopt${ok?'':' off'}"><input type="checkbox" data-bkauto="${k}"${a[k]?' checked':''}${ok?'':' disabled'}> <span>${T(de,en)}</span></label>`;
+  return `<div class="ck-bkdir"><h3>${T('Sicherungsordner','Backup folder')}</h3>
+    ${BK.dir?`<p>📁 <b>${esc(BK.dir.name)}</b> · ${T(`neueste Sicherung als ${SCBackup.LATEST}, die letzten ${SCBackup.HIST_MAX} unter ${SCBackup.HIST}`,`newest backup as ${SCBackup.LATEST}, the last ${SCBackup.HIST_MAX} under ${SCBackup.HIST}`)}</p>`
+      :`<p class="ck-bkhint">${T('Noch keiner gewählt: „Sichern“ lädt eine Datei herunter. Mit einem Ordner sicherst du immer an dieselbe Stelle, zum Beispiel in OneDrive, dann haben ihn auch dein zweiter Rechner und die Offline-Kopie.','None chosen yet: “Save” downloads a file. With a folder you always back up to the same place, for example in OneDrive, so your second computer and the offline copy have it too.')}</p>`}
+    <div class="ck-bkacts" style="margin-top:8px"><button type="button" class="btn" id="ck-bkdir">📁 ${BK.dir?T('Anderen Ordner wählen …','Choose another folder …'):T('Sicherungsordner wählen …','Choose backup folder …')}</button>
+      ${BK.dir&&!BK.perm?`<button type="button" class="btn pri" id="ck-bkperm">🔓 ${T('Ordner erlauben','Allow folder')}</button>`:''}</div>
+    ${BK.dir&&!BK.perm?`<p class="ck-bkhint">${T('Nach einem Neustart des Browsers fragt er einmal nach. Bis dahin ruht die Automatik.','After a browser restart it asks once. Until then the automatic rests.')}</p>`:''}
+    ${opt('load','Beim Beitritt zu einem Server die letzte Sicherung laden – nur wenn hier seit dem letzten Abgleich nichts geändert wurde, sonst fragt das Cockpit','When joining a server, load the latest backup – only if nothing was changed here since the last sync, otherwise the cockpit asks')}
+    ${opt('save','Am Ende einer Sitzung sichern – 5 Minuten nach dem Verlassen eines Servers, wenn du nicht wieder beitrittst; sofort, wenn das Spiel beendet wird oder abstürzt','Back up when a session ends – 5 minutes after leaving a server unless you join again; at once when the game is closed or crashes')}
+    ${why?`<p class="ck-bkhint">${why}</p>`:''}
+    ${a.last&&(a.load||a.save)?`<p class="ck-bklast">✓ ${esc(day(a.last.t))}: ${esc(T(...a.last.x))}</p>`:''}
+    <p class="ck-bkhint">${T('Die Automatik läuft, solange das Cockpit offen ist; was sie verpasst hat, holt sie beim nächsten Öffnen nach.','The automatic runs while the cockpit is open; what it missed it does the next time you open it.')}</p></div>`;}
+async function bkInit(){if(!SCBackup.canDir()) return; BK.dir=await SCBackup.dirGet(); BK.perm=await SCBackup.dirPerm(BK.dir,false); BK.logs=await remembered();}
+async function bkPickDir(){try{const d=await window.showDirectoryPicker({id:'sc-backup',mode:'readwrite'}); await SCBackup.dirSet(d); BK.dir=d; BK.perm=true;
+    bkDraw(T(`Sicherungsordner: „${d.name}“.`,`Backup folder: “${d.name}”.`));}
+  catch(e){if(e&&e.name!=='AbortError') bkDraw(T('Diesen Ordner gibt der Browser nicht frei (Systemordner?). Nimm einen anderen, zum Beispiel unter Dokumente.','The browser does not allow this folder (system folder?). Choose another one, for example under Documents.'));}}
+// Write a backup into the folder; why: shown in the status line. Returns true when it was written.
+async function bkToDir(why,force){if(!BK.dir||!await SCBackup.dirPerm(BK.dir,false)){BK.perm=false; return false;}
+  if(!force&&!SCBackup.changedHere()) return true;
+  try{const f=await SCBackup.writeDir(BK.dir,VERSION); bkAutoSet({last:{t:f.saved,x:[`gesichert (${why[0]})`,`backed up (${why[1]})`]}}); return true;}catch(e){console.error('SC Cockpit: Sicherung in den Ordner',e); return false;}}
+// Log events of all sessions read, oldest first: join, leave, quit, and "end" for a log that stopped without the
+// game closing it (crash) – every session but the newest has ended.
+function bkEvents(S){const ev=[];
+  S.forEach((s,i)=>{for(const e of s.srv||[]) ev.push(e); if(s.end&&(i>0||s.ended!=='open')) ev.push({t:s.end,k:'end'});});
+  return ev.sort((a,b)=>ms(a.t)-ms(b.t));}
+let BKBUSY=false;
+async function bkTick(){const a=bkAuto(); if(BKBUSY||!(a.load||a.save)||!BK.dir) return; BKBUSY=true;
+  try{BK.perm=await SCBackup.dirPerm(BK.dir,false); if(!BK.perm||!BK.logs) return;
+    const z=await sources(); if(!z||!z.sessions) return;
+    const ev=bkEvents(z.sessions()||[]).filter(e=>ms(e.t)>ms(a.seen)); if(!ev.length) return;
+    let save=false, join=false, upto=a.seen;
+    for(let i=0;i<ev.length;i++){const e=ev[i], rest=ev.slice(i+1);
+      if(e.k==='join'){join=true; upto=e.t; continue;}
+      if(e.k==='leave'){if(rest.some(x=>x.k==='join'&&ms(x.t)-ms(e.t)<=GRACE)){upto=e.t; continue;}   // server switch
+        if(!rest.length&&Date.now()-ms(e.t)<GRACE) break;                                             // wait for a join
+        save=true; join=false; upto=e.t; continue;}
+      save=true; join=false; upto=e.t;}                                                                // quit, end
+    if(save&&a.save) await bkToDir(['Sitzungsende','session end']);
+    bkAutoSet({seen:upto});
+    if(join&&a.load) await bkLoadNewer();}
+  finally{BKBUSY=false; if($('ck-bk').open&&!bkFile) bkDraw();}}
+// On a join: take over a newer backup from the folder if that loses nothing here, else ask.
+async function bkLoadNewer(){const f=await SCBackup.readDir(BK.dir); if(!f) return; const s=SCBackup.sync(), a=bkAuto();
+  if((s&&ms(f.saved)<=ms(s.saved))||a.skip===f.saved) return;
+  if(!SCBackup.changedHere()){try{SCBackup.apply(f.data);}catch(e){toast(T('Die Sicherung ließ sich nicht laden (Browser-Speicher voll?).','The backup could not be loaded (browser storage full?).')); return;}
+    SCBackup.synced(f.data,f.saved); bkAutoSet({last:{t:new Date().toISOString(),x:[`Sicherung von ${day(f.saved)} geladen (Server-Beitritt)`,`backup of ${day(f.saved)} loaded (server join)`]}});
+    try{sessionStorage.setItem(BKNOTE,JSON.stringify([`Sicherung von ${day(f.saved)} aus dem Ordner geladen.`,`Backup of ${day(f.saved)} loaded from the folder.`]));}catch(e){}
+    location.reload(); return;}
+  bkFile={name:SCBackup.LATEST,saved:f.saved,data:f.data,auto:true}; bkDraw(); const d=$('ck-bk'); if(!d.open) d.showModal(); $('ck-bkcancel').focus();}
+// "Load the backup" after asking: save the state here into the history first, then take over.
+async function bkTakeAuto(){const f=bkFile;
+  try{await SCBackup.writeDir(BK.dir,VERSION,'SC_Cockpit_Stand_vor_Laden');}catch(e){bkDraw(T('Dein Stand ließ sich nicht im Ordner sichern; es wurde nichts geladen.','Your state could not be saved to the folder; nothing was loaded.')); return;}
+  try{SCBackup.apply(f.data);}catch(e){bkDraw(T('Der Browser-Speicher hat das nicht angenommen.','The browser storage did not accept this.')); return;}
+  SCBackup.synced(f.data,f.saved); bkAutoSet({last:{t:new Date().toISOString(),x:[`Sicherung von ${day(f.saved)} geladen, dein Stand davor liegt unter Verlauf`,`backup of ${day(f.saved)} loaded, your state before is under Verlauf`]}});
+  location.reload();}
+// For "🔓 Allow all" under data sources: ask for the backup folder as well (from that click).
+const BKAPI={async allow(){if(!BK.dir) return true; BK.perm=await SCBackup.dirPerm(BK.dir,true); if(BK.perm) bkTick(); return BK.perm;}};
+window.CKBackup=BKAPI;
+bkInit().then(()=>{setTimeout(bkTick,4000); setInterval(bkTick,15000);});
+try{const n=JSON.parse(sessionStorage.getItem(BKNOTE)||'null'); if(n){sessionStorage.removeItem(BKNOTE); setTimeout(()=>toast(T(...n)),800);}}catch(e){}
 
 /* ---------- redraw on changes ---------- */
 // Language switch or data change: static placeholder text, current area and rail follow.

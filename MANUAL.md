@@ -254,6 +254,16 @@ The guides need an internet connection, even when you start the cockpit from the
 5. **Take over this state** replaces the state in all areas with the file. What the file does not contain is empty afterwards. Close other tabs with the cockpit or the planners first.
 6. After loading, the same dialog offers **Restore the state before the import**. That is one way back for the last import.
 
+### Backup folder and automatic backup per server (Chrome, Edge)
+
+1. In the **Backup …** dialog, **📁 Choose backup folder …** sets a fixed folder, for example in OneDrive. You can change it at any time with **Choose another folder …**.
+2. **💾 Back up to the folder** then writes `SC_Cockpit_Sicherung.json` (always the newest) and a copy with a time stamp under `Verlauf` (the last 20 are kept). **⬇ Download as a file** still works.
+3. Two switches, both off until you turn them on. They need the Star Citizen folder under **📡 Data sources**, because the cockpit finds joining and leaving in the `Game.log`:
+   - **When joining a server, load the latest backup:** if the backup in the folder is newer and you changed nothing here since the last load or save, the cockpit loads it without asking. If you changed something here as well, it asks: **Take over this state** (your state here is saved first under `Verlauf` as `SC_Cockpit_Stand_vor_Laden_….json`) or **Keep my state**.
+   - **Back up when a session ends:** 5 minutes after leaving a server unless you join again (so a server switch does not back up), at once when the game is closed or crashes. Without a change since the last backup no new file is written.
+4. The automatic runs while the cockpit is open and notices an event within about a minute (later in a hidden tab). What it missed it does the next time you open the cockpit.
+5. After a browser restart the browser asks once for the folder: **🔓 Allow folder** in the dialog or **🔓 Allow all** under **📡 Data sources**.
+
 Not in the backup: your own pictures (they are in your picture folder, see "Your own pictures"), price data and sessions read (you load those again) and language and light/dark.
 
 ### Offline use
