@@ -6,7 +6,7 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 
 ### Added
 - **Backup folder of your choice (Chrome, Edge).** In the **Backup …** dialog you choose a fixed folder, for example in OneDrive. It always holds the newest backup plus the last 20 under `Verlauf`. Without a folder, saving still downloads a file.
-- **Automatic backup per server (two switches, both off).** When you join a server, the cockpit loads a newer backup from the folder – without asking only if you changed nothing here since the last sync, otherwise it asks. When a session ends it backs up: 5 minutes after you leave a server unless you join again, at once when the game is closed or crashes. Joining and leaving come from the Game.log (trade planner 1.91.0); the Star Citizen folder must be connected under **📡 Data sources**.
+- **Automatic backup per server (two switches, both off).** When you join a server, the cockpit loads a newer backup from the folder – without asking only if you changed nothing here since the last sync, otherwise it asks. When a session ends it backs up: 5 minutes after you leave a server unless you join again, at once when the game is closed or crashes. It never writes over a newer backup from another computer without asking. Joining and leaving come from the Game.log (trade planner 1.91.0); the Star Citizen folder must be connected under **📡 Data sources**.
 - **🔓 Allow all** also asks for the backup folder after a browser restart.
 
 ## [0.50.1] – 2026-12-21

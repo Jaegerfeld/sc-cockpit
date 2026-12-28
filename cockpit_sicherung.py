@@ -123,10 +123,14 @@ window.SCBackup=(function(){
     if(!prefix) setSync(sum(f.data),f.saved);
     return f;}
   // The newest backup in the folder: {saved, data} or null (none, unreadable, not a backup).
-  async function readDir(dir){try{const o=JSON.parse(await (await (await dir.getFileHandle(LATEST)).getFile()).text()); return {saved:o.saved||'',data:check(o)};}catch(e){return null;}}
+  async function readDir(dir){const r=await peekDir(dir); return r.state==='ok'?r:null;}
+  // The same with the reason: {state:'none'} (no file yet), {state:'bad'} (unreadable or not a backup – never
+  // write over it), {state:'ok', saved, data}.
+  async function peekDir(dir){let fh; try{fh=await dir.getFileHandle(LATEST);}catch(e){return {state:e&&e.name==='NotFoundError'?'none':'bad'};}
+    try{const o=JSON.parse(await (await fh.getFile()).text()); return {state:'ok',saved:o.saved||'',data:check(o)};}catch(e){return {state:'bad'};}}
   // After taking over a file: the state here equals it.
   function synced(data,saved){setSync(sum(data),saved);}
   return {APP,GROUPS,KEYS,collect,file,check,describe,apply,previous,restore,
-    LATEST,HIST,HIST_MAX,sum,sync,setSync,changedHere,dirGet,dirSet,dirPerm,canDir,writeDir,readDir,synced};
+    LATEST,HIST,HIST_MAX,sum,sync,setSync,changedHere,dirGet,dirSet,dirPerm,canDir,writeDir,readDir,peekDir,synced};
 })();
 """

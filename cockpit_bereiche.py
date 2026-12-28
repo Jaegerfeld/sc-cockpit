@@ -321,7 +321,9 @@ function srcState(){const s=szs(), dirOk=!!(s&&s.dir&&s.dir.perm);
   const dir=!s||!s.dir?'none':s.dir.perm?'ok':'perm';
   const k=s&&s.k?(s.k.perm?'ok':'perm'):dirOk?'missing':'none';
   const live=LIVE.h?(LIVE.perm?'ok':'perm'):LIVE.fh?'ok':dirOk?'missing':'none';
-  return {s,dir,k,live,n:[dir,k,live].filter(x=>x==='ok').length,perm:[dir,k,live].includes('perm')};}
+  // The backup folder of the automatic backup (cockpit 0.51.0) waiting for permission also asks for "allow all".
+  const bk=!!(window.CKBackup&&CKBackup.needsPerm());
+  return {s,dir,k,live,n:[dir,k,live].filter(x=>x==='ok').length,perm:[dir,k,live].includes('perm')||bk};}
 // Why the recorder gets no data (zustand.json "grund", recorder 3.0.0+): passphrase missing or refused, or the game
 // runs without telemetry turned on (Star Citizen 5.0). Without a reason: game closed or stream lost.
 const liveWhy=()=>{const g=LIVE.d&&LIVE.d.grund;

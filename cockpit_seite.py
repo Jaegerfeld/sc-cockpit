@@ -589,7 +589,9 @@ function bkDraw(msg){const here=SCBackup.describe(SCBackup.collect()), prev=SCBa
         <button type="button" class="btn" id="ck-bkundo">↶ ${T('Stand vor dem Einlesen wiederherstellen','Restore the state before the import')}</button></div>`:''}`;
   } else {
     const there=SCBackup.describe(bkFile.data);
-    if(bkFile.auto) h+=`<div class="ck-bkwarn"><p><b>${T('Beide Stände geändert.','Both states changed.')}</b> ${T(`Du bist einem Server beigetreten, und im Sicherungsordner liegt eine neuere Sicherung (${esc(day(bkFile.saved))}). Hier im Browser wurde seit dem letzten Abgleich aber auch etwas geändert. Lädst du die Sicherung, wird dein Stand hier vorher im Ordner unter Verlauf gesichert.`,`You joined a server, and the backup folder holds a newer backup (${esc(day(bkFile.saved))}). But something was changed in this browser since the last sync as well. If you load the backup, your state here is first saved to the folder under Verlauf.`)}</p></div>`;
+    if(bkFile.auto) h+=`<div class="ck-bkwarn"><p><b>${T('Beide Stände geändert.','Both states changed.')}</b> ${bkFile.auto==='save'
+      ?T(`Das Cockpit wollte sichern, aber im Sicherungsordner liegt eine neuere Sicherung (${esc(day(bkFile.saved))}, anderer Rechner?). Darüber schreibt es nicht ohne dich. Dein Stand hier liegt schon unter Verlauf. Behältst du ihn, ersetzt die nächste Sicherung die Datei im Ordner (ihre Kopie unter Verlauf bleibt).`,`The cockpit wanted to back up, but the backup folder holds a newer backup (${esc(day(bkFile.saved))}, other computer?). It does not write over it without you. Your state here is already under Verlauf. If you keep it, the next backup replaces the file in the folder (its copy under Verlauf stays).`)
+      :T(`Du bist einem Server beigetreten, und im Sicherungsordner liegt eine neuere Sicherung (${esc(day(bkFile.saved))}). Hier im Browser wurde seit dem letzten Abgleich aber auch etwas geändert. Lädst du die Sicherung, wird dein Stand hier vorher im Ordner unter Verlauf gesichert.`,`You joined a server, and the backup folder holds a newer backup (${esc(day(bkFile.saved))}). But something was changed in this browser since the last sync as well. If you load the backup, your state here is first saved to the folder under Verlauf.`)}</p></div>`;
     h+=`<h3>${T('Vergleich','Comparison')}</h3>
       <table class="ck-bkt"><thead><tr><th></th><th>${T('Jetzt im Browser','Now in the browser')}</th><th>${T('In der Datei','In the file')} „${esc(bkFile.name)}“ (${esc(day(bkFile.saved))})</th></tr></thead>
       <tbody>${here.map((g,i)=>{const a=g.fact?T(...g.fact):'', b=there[i].fact?T(...there[i].fact):'';
@@ -599,12 +601,14 @@ function bkDraw(msg){const here=SCBackup.describe(SCBackup.collect()), prev=SCBa
         <button type="button" class="btn" id="ck-bkcancel">${bkFile.auto?T('Meinen Stand behalten','Keep my state'):T('Abbrechen','Cancel')}</button></div></div>`;
   }
   $('ck-bkbody').innerHTML=h+`<p class="ck-bkstat" id="ck-bkstat" role="status" aria-live="polite">${msg?esc(msg):''}</p>`;}
-function bkOpen(){bkFile=null; bkDraw(); const d=$('ck-bk'); if(!d.open) d.showModal();}
+function bkOpen(){bkFile=null; bkDraw(); const d=$('ck-bk'); if(!d.open) d.showModal();
+  // The log folder may have been connected since the start: look again, then redraw the switches.
+  bkLogs().then(y=>{if(y!==BK.logs){BK.logs=y; if(d.open&&!bkFile) bkDraw();}});}
 $('ck-backup').addEventListener('click',bkOpen);
 $('ck-bkx').addEventListener('click',()=>$('ck-bk').close());
 $('ck-bk').addEventListener('close',()=>{bkFile=null; $('ck-backup').focus();});
 $('ck-bkbody').addEventListener('click',e=>{const id=e.target.closest('button')?.id; if(!id) return;
-  if(id==='ck-bksave'&&BK.dir){bkToDir(['von Hand','by hand'],true).then(ok=>bkDraw(ok?T(`Gesichert im Ordner „${BK.dir.name}“ (${SCBackup.LATEST}, Kopie unter ${SCBackup.HIST}).`,`Saved in the folder “${BK.dir.name}” (${SCBackup.LATEST}, copy under ${SCBackup.HIST}).`):T('Sichern in den Ordner ging nicht. Erlaube den Ordner oder wähl ihn neu.','Saving to the folder failed. Allow the folder or choose it again.')));}
+  if(id==='ck-bksave'&&BK.dir){bkToDir(['von Hand','by hand'],true).then(ok=>{if(ok==='conflict') return; bkDraw(ok?T(`Gesichert im Ordner „${BK.dir.name}“ (${SCBackup.LATEST}, Kopie unter ${SCBackup.HIST}).`,`Saved in the folder “${BK.dir.name}” (${SCBackup.LATEST}, copy under ${SCBackup.HIST}).`):T('Sichern in den Ordner ging nicht. Erlaube den Ordner oder wähl ihn neu.','Saving to the folder failed. Allow the folder or choose it again.'));});}
   else if(id==='ck-bksave'||id==='ck-bkdl'){const name=`SC_Cockpit_Sicherung_${bkStamp()}.json`; bkDownload(name,JSON.stringify(SCBackup.file(VERSION),null,1)); bkDraw(T(`Gespeichert als ${name}.`,`Saved as ${name}.`));}
   else if(id==='ck-bkdir') bkPickDir();
   else if(id==='ck-bkperm') BKAPI.allow().then(ok=>bkDraw(ok?T('Ordner erlaubt.','Folder allowed.'):T('Nicht erlaubt. Ein Klick auf „🔓 Ordner erlauben“ fragt noch einmal.','Not allowed. Clicking “🔓 Allow folder” asks again.')));
@@ -619,7 +623,9 @@ $('ck-bkbody').addEventListener('click',e=>{const id=e.target.closest('button')?
     location.reload();}
   else if(id==='ck-bkundo'){if(SCBackup.restore()) location.reload(); else bkDraw(T('Der Stand davor ließ sich nicht wiederherstellen.','The state before could not be restored.'));}});
 $('ck-bkbody').addEventListener('change',e=>{const c=e.target.closest('input[data-bkauto]'); if(!c) return;
-  const k=c.dataset.bkauto, on=c.checked; bkAutoSet({[k]:on, ...(on&&!bkAuto().seen?{seen:new Date().toISOString()}:{})}); bkDraw(); if(on) bkTick();});
+  const k=c.dataset.bkauto, on=c.checked, a=bkAuto(), was=a.load||a.save;
+  // From both off: start from now, so old sessions are not replayed.
+  bkAutoSet({[k]:on, ...(on&&!was?{seen:new Date().toISOString(),fail:null}:{})}); bkDraw(); if(on) bkTick();});
 $('ck-bkfile').addEventListener('change',e=>{const f=e.target.files[0]; e.target.value=''; if(!f) return;
   const r=new FileReader();
   r.onload=()=>{try{const o=JSON.parse(r.result); bkFile={name:f.name,saved:o.saved,data:SCBackup.check(o)}; bkDraw(); $('ck-bkcancel').focus();}
@@ -650,22 +656,38 @@ function bkDirHtml(){
     ${why?`<p class="ck-bkhint">${why}</p>`:''}
     ${a.last&&(a.load||a.save)?`<p class="ck-bklast">✓ ${esc(day(a.last.t))}: ${esc(T(...a.last.x))}</p>`:''}
     <p class="ck-bkhint">${T('Die Automatik läuft, solange das Cockpit offen ist; was sie verpasst hat, holt sie beim nächsten Öffnen nach.','The automatic runs while the cockpit is open; what it missed it does the next time you open it.')}</p></div>`;}
-async function bkInit(){if(!SCBackup.canDir()) return; BK.dir=await SCBackup.dirGet(); BK.perm=await SCBackup.dirPerm(BK.dir,false); BK.logs=await remembered();}
+// A Star Citizen log folder is connected (not only a balance file). Starts the pilot area's reader only when
+// something is remembered or it already runs.
+async function bkLogs(){if(!REG.pilot&&!await remembered()) return false; const z=await sources(); const s=z&&z.sources?z.sources():null; return !!(s&&s.dir);}
+async function bkInit(){if(!SCBackup.canDir()) return; BK.dir=await SCBackup.dirGet(); BK.perm=await SCBackup.dirPerm(BK.dir,false); BK.logs=await bkLogs();
+  const a=bkAuto(); if(BK.dir&&!BK.perm&&(a.load||a.save)) setTimeout(()=>toast(T('Automatische Sicherung ruht: Sicherungsordner erlauben (💾 Sicherung … oder 📡 Datenquellen → 🔓 Alles erlauben).','Automatic backup is paused: allow the backup folder (💾 Backup … or 📡 Data sources → 🔓 Allow all).')),2500);}
 async function bkPickDir(){try{const d=await window.showDirectoryPicker({id:'sc-backup',mode:'readwrite'}); await SCBackup.dirSet(d); BK.dir=d; BK.perm=true;
     bkDraw(T(`Sicherungsordner: „${d.name}“.`,`Backup folder: “${d.name}”.`));}
   catch(e){if(e&&e.name!=='AbortError') bkDraw(T('Diesen Ordner gibt der Browser nicht frei (Systemordner?). Nimm einen anderen, zum Beispiel unter Dokumente.','The browser does not allow this folder (system folder?). Choose another one, for example under Documents.'));}}
 // Write a backup into the folder; why: shown in the status line. Returns true when it was written.
+// Never over a newer backup from elsewhere: if the folder's file is newer than the last sync here (or there is
+// no sync) and the player did not choose to keep their state over it (skip), the state here goes into the history
+// only and the comparison opens. Returns true (written or nothing to do), false (failed) or 'conflict'.
 async function bkToDir(why,force){if(!BK.dir||!await SCBackup.dirPerm(BK.dir,false)){BK.perm=false; return false;}
   if(!force&&!SCBackup.changedHere()) return true;
-  try{const f=await SCBackup.writeDir(BK.dir,VERSION); bkAutoSet({last:{t:f.saved,x:[`gesichert (${why[0]})`,`backed up (${why[1]})`]}}); return true;}catch(e){console.error('SC Cockpit: Sicherung in den Ordner',e); return false;}}
+  try{const there=await SCBackup.peekDir(BK.dir), s=SCBackup.sync(), here=SCBackup.collect();
+    if(there.state==='bad') return false;
+    if(there.state==='ok'&&there.saved!==bkAuto().skip&&(!s||ms(there.saved)>ms(s.saved))){
+      if(SCBackup.sum(there.data)===SCBackup.sum(here)){SCBackup.synced(there.data,there.saved); return true;}   // same content
+      await SCBackup.writeDir(BK.dir,VERSION,'SC_Cockpit_Stand_hier');
+      if(!bkFile){bkFile={name:SCBackup.LATEST,saved:there.saved,data:there.data,auto:'save'}; bkDraw(); const d=$('ck-bk'); if(!d.open) d.showModal(); $('ck-bkcancel').focus();}
+      return 'conflict';}
+    const f=await SCBackup.writeDir(BK.dir,VERSION); bkAutoSet({last:{t:f.saved,x:[`gesichert (${why[0]})`,`backed up (${why[1]})`]},fail:null}); return true;}
+  catch(e){console.error('SC Cockpit: Sicherung in den Ordner',e); return false;}}
 // Log events of all sessions read, oldest first: join, leave, quit, and "end" for a log that stopped without the
 // game closing it (crash) – every session but the newest has ended.
 function bkEvents(S){const ev=[];
   S.forEach((s,i)=>{for(const e of s.srv||[]) ev.push(e); if(s.end&&(i>0||s.ended!=='open')) ev.push({t:s.end,k:'end'});});
   return ev.sort((a,b)=>ms(a.t)-ms(b.t));}
 let BKBUSY=false;
-async function bkTick(){const a=bkAuto(); if(BKBUSY||!(a.load||a.save)||!BK.dir) return; BKBUSY=true;
-  try{BK.perm=await SCBackup.dirPerm(BK.dir,false); if(!BK.perm||!BK.logs) return;
+async function bkTick(){const a=bkAuto(); if(BKBUSY||!(a.load||a.save)||!BK.dir) return; BKBUSY=true; const was=JSON.stringify([a,BK.perm,BK.logs]);
+  try{BK.perm=await SCBackup.dirPerm(BK.dir,false); if(!BK.perm) return;
+    if(!BK.logs){BK.logs=await bkLogs(); if(!BK.logs) return;}
     const z=await sources(); if(!z||!z.sessions) return;
     const ev=bkEvents(z.sessions()||[]).filter(e=>ms(e.t)>ms(a.seen)); if(!ev.length) return;
     let save=false, join=false, upto=a.seen;
@@ -675,10 +697,13 @@ async function bkTick(){const a=bkAuto(); if(BKBUSY||!(a.load||a.save)||!BK.dir)
         if(!rest.length&&Date.now()-ms(e.t)<GRACE) break;                                             // wait for a join
         save=true; join=false; upto=e.t; continue;}
       save=true; join=false; upto=e.t;}                                                                // quit, end
-    if(save&&a.save) await bkToDir(['Sitzungsende','session end']);
+    if(save&&a.save){const r=await bkToDir(['Sitzungsende','session end']);
+      // Failed (folder locked, permission gone): keep the event for the next try and say so once.
+      if(r===false){if(a.fail!==upto){bkAutoSet({fail:upto,last:{t:new Date().toISOString(),x:['Sichern am Sitzungsende ging nicht – versuche es weiter (Ordner erlauben oder neu wählen)','backup at session end failed – trying again (allow the folder or choose it again)']}});
+        toast(T('Sichern am Sitzungsende ging nicht. Das Cockpit versucht es weiter.','Backup at session end failed. The cockpit keeps trying.'));} return;}}
     bkAutoSet({seen:upto});
-    if(join&&a.load) await bkLoadNewer();}
-  finally{BKBUSY=false; if($('ck-bk').open&&!bkFile) bkDraw();}}
+    if(join&&a.load&&!bkFile) await bkLoadNewer();}
+  finally{BKBUSY=false; if($('ck-bk').open&&!bkFile&&JSON.stringify([bkAuto(),BK.perm,BK.logs])!==was) bkDraw();}}
 // On a join: take over a newer backup from the folder if that loses nothing here, else ask.
 async function bkLoadNewer(){const f=await SCBackup.readDir(BK.dir); if(!f) return; const s=SCBackup.sync(), a=bkAuto();
   if((s&&ms(f.saved)<=ms(s.saved))||a.skip===f.saved) return;
@@ -694,7 +719,9 @@ async function bkTakeAuto(){const f=bkFile;
   SCBackup.synced(f.data,f.saved); bkAutoSet({last:{t:new Date().toISOString(),x:[`Sicherung von ${day(f.saved)} geladen, dein Stand davor liegt unter Verlauf`,`backup of ${day(f.saved)} loaded, your state before is under Verlauf`]}});
   location.reload();}
 // For "🔓 Allow all" under data sources: ask for the backup folder as well (from that click).
-const BKAPI={async allow(){if(!BK.dir) return true; BK.perm=await SCBackup.dirPerm(BK.dir,true); if(BK.perm) bkTick(); return BK.perm;}};
+const BKAPI={async allow(){if(!BK.dir) return true; BK.perm=await SCBackup.dirPerm(BK.dir,true); if(BK.perm) bkTick(); return BK.perm;},
+  // For the data sources panel: the automatic is on but the folder waits for permission.
+  needsPerm(){const a=bkAuto(); return !!(BK.dir&&!BK.perm&&(a.load||a.save));}};
 window.CKBackup=BKAPI;
 bkInit().then(()=>{setTimeout(bkTick,4000); setInterval(bkTick,15000);});
 try{const n=JSON.parse(sessionStorage.getItem(BKNOTE)||'null'); if(n){sessionStorage.removeItem(BKNOTE); setTimeout(()=>toast(T(...n)),800);}}catch(e){}
