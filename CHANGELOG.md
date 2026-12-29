@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.54.1] – 2026-12-29
+
+### Behoben
+- **Inventar** (aus Handels-Planer 1.93.1): Einträge mit Spiel-Klassennamen, etwa „Carryable 1H SQ Pyro Serverblade 7“, oder mit angehängter Objektnummer aus dem Game.log finden ihren Katalogeintrag (hier „DCHS-07 Engineering Maintenance Comp-Board“).
+
 ## [0.54.0] – 2026-12-29
 
 ### Neu
