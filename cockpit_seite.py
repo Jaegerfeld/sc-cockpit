@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       28.12.2026 (Sicherungsordner, Automatik je Server)
+# Geändert:       29.12.2026 (Karte: Monde, Planetenansicht, Rohstoff-Links)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -341,6 +341,15 @@ body.ck-norail #ck-railbody{display:none}
 .ck-map .body.act .dot{stroke:var(--accent);stroke-width:2.5;fill:color-mix(in srgb,var(--accent) 25%,var(--panel))}
 .ck-map .body{cursor:pointer} .ck-map .body:focus{outline:none} .ck-map .body:focus-visible .hit,.ck-map .body:hover .hit{stroke:var(--accent2);stroke-width:2}
 .ck-map .selring{fill:none;stroke:var(--accent2);stroke-width:2.5}
+.ck-map .morbit{fill:none;stroke:var(--line)} .ck-map .moon.act{stroke:var(--accent);stroke-width:2}
+.ck-map .pdot{fill:var(--panel);stroke:var(--muted);stroke-width:2} .ck-map .pdot.act{stroke:var(--accent);stroke-width:3}
+.ck-map .lbl.big{font-size:16px;font-weight:700;fill:var(--ink)} .ck-map .moonb .lbl{fill:var(--ink);font-weight:600} .ck-map .moonb .lbl.m{fill:var(--muted);font-weight:500}
+.ck-map .kbtn{cursor:pointer} .ck-map .kbtn rect{fill:var(--panel);stroke:var(--line)} .ck-map .kbtn:focus{outline:none}
+.ck-map .kbtn:hover rect,.ck-map .kbtn:focus-visible rect{stroke:var(--accent2);stroke-width:2}
+.ck-rohrow{margin:8px 0 6px} .ck-rohrow>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ck-roh{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:14px}
+.ck-roh.off{color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.ck-klist li.sel{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
 .ck-map .lbl{font:600 13px var(--body);fill:var(--ink)} .ck-map .lbl.m{fill:var(--muted);font-weight:500} .ck-map .lbl.small{font-size:11.5px} .ck-map .lbl.a{fill:var(--accent2)}
 .ck-map .body:not(.act) .lbl{fill:var(--muted);font-weight:500}
 .ck-klist{display:flex;flex-direction:column;gap:6px;max-height:640px;overflow:auto}

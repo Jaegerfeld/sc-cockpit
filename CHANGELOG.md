@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.52.0] – 2026-12-29
+
+### Neu
+- **Monde auf der Karte.** Jeder Planet zeigt alle seine Monde als Kreise auf einer dünnen Bahn, darunter steht „3 Monde“. Monde, auf denen etwas von dir liegt, haben einen blauen Rand.
+- **Planetenansicht.** Ein Klick auf einen Planeten zoomt hinein: der Planet groß in der Mitte, seine Monde mit Namen im Kreis (Winkel schematisch). Ein Klick auf einen Mond markiert ihn und zeigt in der Liste seine Orte. **← System** oder Esc führt zurück.
+- **Link zu den Rohstoffen.** In der Planetenansicht und im aufgeklappten Listeneintrag führt **⛏** je Planet und Mond direkt zu seinen Rohstoffen: Nyx I zur Rohstoffkarte, 25 Orte in Stanton und Pyro zur Rohstofftabelle (Guide „Rohstoffe je Ort“), geöffnet am richtigen Ort in einem neuen Tab. Wo es keine Daten gibt (Crusader, ArcCorp, Pyro V, Nyx II, Nyx III, Delamar), steht „keine Daten“.
+
+### Geändert
+- Monde stehen in der Reihenfolge der Spieldaten statt alphabetisch; bei Pyro V fehlte bisher einer der sieben Monde auf der Karte.
+
 ## [0.51.0] – 2026-12-28
 
 ### Neu

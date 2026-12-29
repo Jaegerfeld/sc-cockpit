@@ -150,9 +150,10 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas. Oben rechts
 ## Karte
 
 1. **Karte** in der Seitenleiste zeigt je System, wo deine Fracht, Gegenstände, Schiffe und Merker liegen. Die Karte ist schematisch, nicht maßstabsgetreu. Planeten und Monde stammen aus den Spieldaten, die Lage auf der Sternenkarte aus Screenshots.
-2. Ein Klick auf einen Planeten öffnet rechts seine Orte; ein Ort führt ins Fracht-Logbuch.
-3. Oben wechselst du zwischen Stanton, Pyro und Nyx.
-4. **Basen auf Nyx I:** Die 36 Basen mit Frachtaufzug stehen ab 0.50.1 aus den Spieldaten auf der Karte unter Nyx I und unter Fracht. Bringt ein Patch neue Basen, öffne dort einen Frachtaufzug und lies danach unter **Pilot → Sitzungen** das Log ein. Dann kommt der Ort dazu, mit dem Zusatz „aus dem Game.log“.
+2. Ein Klick auf einen Planeten öffnet die **Planetenansicht** mit seinen Monden und rechts seine Orte; ein Ort führt ins Fracht-Logbuch. Ein Klick auf einen Mond zeigt dessen Orte. **← System** oder Esc führt zurück zum Überblick.
+3. **⛏ Rohstoffe:** In der Planetenansicht und im Listeneintrag öffnet ⛏ die Rohstoffe des Planeten oder Mondes in einem neuen Tab: für Nyx I die Rohstoffkarte, für 25 Orte in Stanton und Pyro die Rohstofftabelle. „keine Daten“ heißt: dafür gibt es noch keine. Die Seiten liegen online; ohne Internet öffnen sie sich nicht.
+4. Oben wechselst du zwischen Stanton, Pyro und Nyx.
+5. **Basen auf Nyx I:** Die 36 Basen mit Frachtaufzug stehen ab 0.50.1 aus den Spieldaten auf der Karte unter Nyx I und unter Fracht. Bringt ein Patch neue Basen, öffne dort einen Frachtaufzug und lies danach unter **Pilot → Sitzungen** das Log ein. Dann kommt der Ort dazu, mit dem Zusatz „aus dem Game.log“.
 
 ## Merker
 

@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       07.12.2026
+# Geändert:       29.12.2026 (Rohstoff-Links der Karte, Monde in Spieldaten-Reihenfolge)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -408,6 +408,13 @@ def overview_data(use_cache: bool) -> dict:
 #: (StarMapObject in Game2.dcb); written per patch by werkzeuge/spieldaten/karte_bauen.py.
 KARTE_SPIEL = HERE / "karte_spiel.json"
 
+#: Places with resource data for the map's resource links: the 25 places of the guide "Rohstoffe je Ort"
+#: (record name ``kenn`` as in the game data, used as ``?ort=``). Copied per patch from
+#: ``Hilfe + Tipps/Rohstoffkarten_weitere_Orte/rohstoffe_je_ort.json`` (only kenn, name, system).
+ROHSTOFFE_ORTE = HERE / "rohstoffe_orte.json"
+#: Bodies with a real resource map (new planet technique); their link opens the map instead of the table.
+ROHSTOFF_KARTEN = {"Nyx|Nyx I": "SC_Nyx_I_Rohstoffkarte_Guide.html"}
+
 
 def _norm(name: str) -> str:
     """Name reduced to lower-case letters and digits, for matching UEX and game names."""
@@ -488,7 +495,7 @@ def karte_data(use_cache: bool) -> dict | None:
                 name = by_norm.get(_norm(p["n"]), p["n"])
                 seq.append(name)
                 alias[f"{s}|{_norm(p['n'])}"] = name
-                moons[f"{s}|{name}"] = sorted(p["monde"])
+                moons[f"{s}|{name}"] = list(p["monde"])  # order of the game data (Stanton1a, 1b …)
                 for m in p["monde"]:
                     if _norm(m) in by_norm:
                         moon_of[f"{s}|{by_norm[_norm(m)]}"] = name
@@ -499,7 +506,21 @@ def karte_data(use_cache: bool) -> dict | None:
         for n in uex[s]:
             alias.setdefault(f"{s}|{_norm(n)}", n)
     lage = _karte_lage(places, order, moons, moon_of)
-    return {"places": places, "order": order, "moons": moons, "alias": alias, "lage": lage}
+    return {"places": places, "order": order, "moons": moons, "alias": alias, "lage": lage, "roh": karte_roh()}
+
+
+def karte_roh() -> dict:
+    """Resource links of the map: ``{"system|normalised name": ["tabelle", kenn] or ["karte", file]}``.
+
+    Bodies missing here show "no data" on the map. Without the file the map has no resource links.
+    """
+    roh = {f"{s}|{_norm(n)}": ["karte", f] for k, f in ROHSTOFF_KARTEN.items() for s, n in [k.split("|", 1)]}
+    try:
+        for o in json.loads(ROHSTOFFE_ORTE.read_text(encoding="utf-8"))["orte"]:
+            roh.setdefault(f"{o['system']}|{_norm(o['name'])}", ["tabelle", o["kenn"]])
+    except (OSError, ValueError, KeyError) as e:
+        print(f"  WARNUNG: Karte ohne Rohstoff-Links der Tabelle ({e}).", file=sys.stderr)
+    return roh
 
 
 def _karte_lage(places: list[dict], order: dict, moons: dict, moon_of: dict) -> dict:
@@ -514,7 +535,8 @@ def _karte_lage(places: list[dict], order: dict, moons: dict, moon_of: dict) -> 
         if m in order.get(s, []):
             order[s].remove(m)
         moons.pop(key, None)
-        moons[f"{s}|{parent}"] = sorted(set(moons.get(f"{s}|{parent}", [])) | {m})
+        have = moons.get(f"{s}|{parent}", [])
+        moons[f"{s}|{parent}"] = have if m in have else have + [m]
         for p in places:
             if p["sys"] == s and p.get("pl") == m:
                 p["pl"] = parent

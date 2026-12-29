@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       28.12.2026 („Alles erlauben“ nimmt den Sicherungsordner mit)
+# Geändert:       29.12.2026 (Karte: Monde, Planetenansicht, Rohstoff-Links)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -79,7 +79,12 @@ const C=Cockpit, T=C.T, esc=C.esc, nf=C.nf;
 const KD=/*KARTE*/null;
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-let node=null, sys=null, sel=null;
+let node=null, sys=null, sel=null, zoom=null, mon=null;  // zoom: planet shown in the planet view; mon: moon picked there
+// Resource links (guide "Rohstoffe je Ort" opened at the place, or a real resource map such as Nyx I), online in a new tab.
+const GB='https://jaegerfeld.github.io/sc-guides/', lg=()=>document.documentElement.lang==='en'?'en':'de';
+const roh=(s,n)=>(KD&&KD.roh||{})[s+'|'+norm(n)]||null;
+const rohUrl=r=>r[0]==='karte'?`${GB}${r[1]}?lang=${lg()}`:`${GB}SC_Rohstoffe_je_Ort_Guide.html?ort=${encodeURIComponent(r[1])}&lang=${lg()}`;
+const rohLbl=r=>r[0]==='karte'?T('Rohstoffkarte','Resource map'):T('Rohstofftabelle','Resource table');
 
 // Which system a gateway leads to: "Pyro Gateway (Stanton)" in Stanton leads to Pyro.
 const exitTo=p=>/gateway/i.test(p.n)?(p.n.match(/^(\S+)\s+Gateway/i)||[])[1]||null:null;
@@ -115,7 +120,8 @@ function bodies(s,st){const P=KD.places.filter(p=>p.sys===s&&!exitTo(p)), order=
   if(names.includes('')) order.push('');
   for(const n of order){const ps=P.filter(p=>bodyOf(p)===n); let e=Z, fl={home:false,fav:0,last:false};
     for(const p of ps){const l='p:'+p.id; e=sum(e,st.by[l]||Z); if(st.home===l) fl.home=true; if(st.fav.has(l)) fl.fav++; if(st.last===l) fl.last=true;}
-    out.push({n,planet:(KD.order[s]||[]).includes(n),moons:[...new Set([...(KD.moons[s+'|'+n]||[]),...ps.map(p=>p.mo).filter(Boolean)])].sort(),places:ps,e,fl});}
+    const me={}; for(const p of ps) if(p.mo) me[p.mo]=sum(me[p.mo]||Z,st.by['p:'+p.id]||Z);  // what lies on each moon
+    out.push({n,planet:(KD.order[s]||[]).includes(n),moons:[...new Set([...(KD.moons[s+'|'+n]||[]),...ps.map(p=>p.mo).filter(Boolean)])],me,places:ps,e,fl});}
   return out;}
 const label=n=>n||T('Im All','In space');
 // Schematic map: star in the middle, planets on rings in their order, other bodies on the outer ring, gateways at the edge.
@@ -127,16 +133,20 @@ function svg(s,B,exits){const W=640, c=320, pl=B.filter(b=>b.planet), other=B.fi
   pl.forEach((b,i)=>h+=`<circle cx="${c}" cy="${c}" r="${R(i)}" class="ring${L.belt===b.n?' belt':''}"/>`);
   if(other.length) h+=`<circle cx="${c}" cy="${c}" r="292" class="ring"/>`;
   const node=(b,x,y)=>{x=Math.round(+x); y=Math.round(+y); const act=has(b.e)||b.fl.home||b.fl.fav||b.fl.last, bs=badges(b.e,b.fl), id=s+'|'+b.n;
-    let g=`<g class="body${act?' act':''}${sel===id?' sel':''}" data-body="${esc(id)}" role="button" tabindex="0" aria-label="${esc(label(b.n)+(bs.length?': '+bs.join(', '):': '+T('leer','empty')))}">`;
-    g+=`<circle cx="${x}" cy="${y}" r="30" class="hit"/><circle cx="${x}" cy="${y}" r="${b.planet?11:7}" class="dot"/>`;
-    b.moons.slice(0,6).forEach((m,k)=>{const a=k*Math.PI*2/Math.max(4,b.moons.length); g+=`<circle cx="${(x+18*Math.cos(a)).toFixed(1)}" cy="${(y+18*Math.sin(a)).toFixed(1)}" r="3.5" class="moon"/>`;});
-    if(sel===id) g+=`<circle cx="${x}" cy="${y}" r="19" class="selring"/>`;
-    const ty=y>c+180?y-30:y+34, short=bs.filter(t=>!/^⏱/.test(t)).map(t=>t.split(' ')[0]+(/\d/.test(t)?' '+t.split(' ')[1]:'')).join(' · ');
+    const nm0=b.moons.length, mt=nm0?T(nm0===1?'1 Mond':`${nm0} Monde`,nm0===1?'1 moon':`${nm0} moons`):'';
+    let g=`<g class="body${act?' act':''}${sel===id?' sel':''}" data-body="${esc(id)}"${b.planet?' data-planet="1"':''} role="button" tabindex="0" aria-label="${esc(label(b.n)+(mt?' ('+mt+')':'')+(bs.length?': '+bs.join(', '):': '+T('leer','empty'))+(b.planet?' – '+T('öffnet die Planetenansicht','opens the planet view'):''))}">`;
+    g+=`<circle cx="${x}" cy="${y}" r="30" class="hit"/>`;
+    // Moons: all of them on a thin orbit around the planet, in the order of the game data; clickable in the planet view.
+    if(nm0) g+=`<circle cx="${x}" cy="${y}" r="24" class="morbit"/>`;
+    b.moons.forEach((m,k)=>{const a=-Math.PI/2+k*Math.PI*2/nm0; g+=`<circle cx="${(x+24*Math.cos(a)).toFixed(1)}" cy="${(y+24*Math.sin(a)).toFixed(1)}" r="5.5" class="moon${has(b.me[m]||Z)?' act':''}"/>`;});
+    g+=`<circle cx="${x}" cy="${y}" r="${b.planet?11:7}" class="dot"/>`;
+    if(sel===id) g+=`<circle cx="${x}" cy="${y}" r="${nm0?34:19}" class="selring"/>`;
+    const ty=y>c+180?y-(nm0?40:30):y+(nm0?46:34), short=bs.filter(t=>!/^⏱/.test(t)).map(t=>t.split(' ')[0]+(/\d/.test(t)?' '+t.split(' ')[1]:'')).join(' · ')||mt;
     // Long names shortened on the map only ("People's Service Station Delta" -> "PSS Delta"); near the edge the label grows inwards.
     const nm=label(b.n), w=nm.split(' '), ln=nm.length>18&&w.length>2?w.slice(0,-1).map(v=>v[0].toUpperCase()).join('')+' '+w[w.length-1]:nm;
     const tx=x>W-110?x+12:x<110?x-12:x, ta=x>W-110?'end':x<110?'start':'middle';
     g+=`<text x="${tx}" y="${ty}" class="lbl" text-anchor="${ta}">${esc(ln)}${b.fl.last?' ⏱':''}</text>`;
-    if(short) g+=`<text x="${tx}" y="${ty+15}" class="lbl small a" text-anchor="${ta}">${esc(short)}</text>`;
+    if(short) g+=`<text x="${tx}" y="${ty+15}" class="lbl small${short===mt?' m':' a'}" text-anchor="${ta}">${esc(short)}</text>`;
     return g+'</g>';};
   pl.forEach((b,i)=>{const a=ang(b.n)??(-Math.PI/2+i*(Math.PI*2/Math.max(N,1))+0.35); h+=node(b,(c+R(i)*Math.cos(a)).toFixed(1),(c+R(i)*Math.sin(a)).toFixed(1));});
   other.forEach((b,i)=>{const a=ang(b.n)??(Math.PI/2-0.6+i*(1.2/Math.max(other.length-1,1))*(other.length>1?1:0)); h+=node(b,(c+292*Math.cos(a)).toFixed(1),(c+292*Math.sin(a)).toFixed(1));});
@@ -145,28 +155,56 @@ function svg(s,B,exits){const W=640, c=320, pl=B.filter(b=>b.planet), other=B.fi
     const a=-d*Math.PI/180, cx=Math.cos(a), x=Math.min(W-12,Math.max(12,c+306*cx)), y=Math.min(W-10,Math.max(22,c+306*Math.sin(a)+4));
     h+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" class="lbl m" text-anchor="${cx>0.3?'end':cx<-0.3?'start':'middle'}">→ ${esc(to)}</text>`;});
   return h+'</svg>';}
+// Planet view: the picked planet large in the middle, its moons named and clickable on a ring, angles schematic.
+function psvg(s,b){const W=640, c=320, RO=200, n=b.moons.length, r=roh(s,b.n), bs=badges(b.e,b.fl), bw=Math.max(130,48+s.length*10);
+  let h=`<svg viewBox="0 0 ${W} ${W}" class="ck-map" role="group" aria-label="${esc(T(`Planetenansicht ${b.n}: Monde im Kreis, Winkel schematisch`,`Planet view ${b.n}: moons in a circle, angles schematic`))}">`;
+  h+=`<g class="kbtn" data-back role="button" tabindex="0" aria-label="${esc(T('Zurück zum System ','Back to the system ')+s)}"><rect x="12" y="12" width="${bw}" height="44" rx="8"/><text x="${12+bw/2}" y="40" class="lbl a" text-anchor="middle">← ${esc(s)}</text></g>`;
+  if(n) h+=`<circle cx="${c}" cy="${c}" r="${RO}" class="ring"/>`;
+  h+=`<circle cx="${c}" cy="${c}" r="44" class="pdot${has(b.e)?' act':''}"/><text x="${c}" y="${c+6}" class="lbl big" text-anchor="middle">${esc(b.n)}</text>`;
+  h+=r?`<a href="${esc(rohUrl(r))}" target="_blank" rel="noopener" class="kbtn"><rect x="${c-100}" y="${c+54}" width="200" height="44" rx="8"/><text x="${c}" y="${c+81}" class="lbl a" text-anchor="middle">⛏ ${esc(rohLbl(r))} ↗</text></a>`
+      :`<text x="${c}" y="${c+78}" class="lbl m small" text-anchor="middle">${T('keine eigenen Rohstoffdaten','no resource data of its own')}</text>`;
+  if(bs.length) h+=`<text x="${c}" y="${c+120}" class="lbl small a" text-anchor="middle">${esc(bs.join(' · '))}</text>`;
+  if(!n) h+=`<text x="${c}" y="${c-70}" class="lbl m small" text-anchor="middle">${T('keine Monde','no moons')}</text>`;
+  b.moons.forEach((m,k)=>{const a=-Math.PI/2+k*Math.PI*2/n, x=Math.round(c+RO*Math.cos(a)), y=Math.round(c+RO*Math.sin(a)), e=b.me[m]||Z, rm=roh(s,m), ty=y>=c-10?y+42:y-28, mine=has(e);
+    h+=`<g class="body moonb${mine?' act':''}${mon===m?' sel':''}" data-moon="${esc(m)}" role="button" tabindex="0" aria-label="${esc(m+(mine?': '+badges(e,{}).join(', '):'')+(rm?'':' – '+T('keine Rohstoffdaten','no resource data')))}">`
+      +`<circle cx="${x}" cy="${y}" r="26" class="hit"/><circle cx="${x}" cy="${y}" r="14" class="dot"/>${mon===m?`<circle cx="${x}" cy="${y}" r="21" class="selring"/>`:''}`
+      +`<text x="${x}" y="${ty}" class="lbl" text-anchor="middle">${esc(m)}${mine?' 📦':''}</text>${rm?'':`<text x="${x}" y="${ty+15}" class="lbl m small" text-anchor="middle">${T('keine Daten','no data')}</text>`}</g>`;});
+  return h+'</svg>';}
+// Resource links of a planet and its moons: a button per body with data, an honest "no data" otherwise.
+function rohRow(s,b){if(!b.planet) return '';
+  const it=[b.n,...b.moons].map(n=>{const r=roh(s,n); return r?`<a class="btn ck-roh" href="${esc(rohUrl(r))}" target="_blank" rel="noopener" title="${esc(rohLbl(r))}">⛏ ${esc(n)} ↗</a>`:`<span class="ck-roh off">${esc(n)} · ${T('keine Daten','no data')}</span>`;}).join('');
+  return `<div class="ck-rohrow"><small>${T('Rohstoffe – öffnet die Rohstofftabelle bzw. -karte in einem neuen Tab:','Resources – opens the resource table or map in a new tab:')}</small><div>${it}</div></div>`;}
 // Place list: one entry per body, the selected one open; each place with its badges and a jump into the ledger.
 function list(s,B,st){return B.map(b=>{const id=s+'|'+b.n, bs=badges(b.e,b.fl);
   const rows=b.places.slice().sort((x,y)=>(x.mo||'').localeCompare(y.mo||'')||x.n.localeCompare(y.n)).map(p=>{const l='p:'+p.id, e=st.by[l]||Z, pb=badges(e,{home:st.home===l,fav:st.fav.has(l)?1:0,last:st.last===l});
-    return `<li class="${has(e)||st.home===l||st.fav.has(l)?'act':''}"><span>${C.jump('loc',l,p.n)}${p.mo?` <small>· ${esc(p.mo)}</small>`:p.orb&&p.orb!==p.pl&&p.orb!==b.n?` <small>· ${esc(p.orb)}</small>`:''}</span>${pb.length?`<small class="bd">${esc(pb.join(' · '))}</small>`:''}</li>`;}).join('');
+    return `<li class="${has(e)||st.home===l||st.fav.has(l)?'act':''}${mon&&p.mo===mon?' sel':''}" data-mo="${esc(p.mo||'')}"><span>${C.jump('loc',l,p.n)}${p.mo?` <small>· ${esc(p.mo)}</small>`:p.orb&&p.orb!==p.pl&&p.orb!==b.n?` <small>· ${esc(p.orb)}</small>`:''}</span>${pb.length?`<small class="bd">${esc(pb.join(' · '))}</small>`:''}</li>`;}).join('');
   return `<details class="ck-body${has(b.e)||b.fl.home||b.fl.fav?' act':''}" data-body="${esc(id)}"${sel===id?' open':''}><summary><b>${esc(label(b.n))}</b>${bs.length?`<small>${esc(bs.join(' · '))}</small>`:`<small>${T('leer','empty')}</small>`}</summary>
-    ${rows?`<ul>${rows}</ul>`:`<p class="ck-pempty">${T('Hier kennt das Logbuch noch keinen Ort mit Frachtaufzug.','The ledger knows no place with a freight elevator here yet.')}${b.planet?' '+T('Neue Basen, die die Spieldaten noch nicht kennen, lernt es aus dem Game.log, sobald du dort einen Frachtaufzug öffnest und Pilot → Sitzungen das Log liest.','It learns new bases the game data does not know yet from the Game.log once you open a freight elevator there and Pilot → Sessions reads the log.'):''}</p>`}</details>`;}).join('');}
+    ${rohRow(s,b)}${rows?`<ul>${rows}</ul>`:`<p class="ck-pempty">${T('Hier kennt das Logbuch noch keinen Ort mit Frachtaufzug.','The ledger knows no place with a freight elevator here yet.')}${b.planet?' '+T('Neue Basen, die die Spieldaten noch nicht kennen, lernt es aus dem Game.log, sobald du dort einen Frachtaufzug öffnest und Pilot → Sitzungen das Log liest.','It learns new bases the game data does not know yet from the Game.log once you open a freight elevator there and Pilot → Sessions reads the log.'):''}</p>`}</details>`;}).join('');}
 function draw(){if(!KD){node.querySelector('.ck-karte').innerHTML=`<p class="ck-pempty">${T('Die Kartendaten waren beim Bau nicht verfügbar.','The map data was not available at build time.')}</p>`; return;}
   const st=state(), systems=[...new Set(KD.places.map(p=>p.sys))];
   if(!sys) sys=st.home&&KD.places.find(p=>'p:'+p.id===st.home)?.sys||systems[0];
   const B=bodies(sys,st), exits=[...new Set(KD.places.filter(p=>p.sys===sys).map(exitTo).filter(Boolean))], any=B.some(b=>has(b.e));
   node.querySelector('.ck-ksys').innerHTML=systems.map(s=>`<button type="button" class="btn" data-sys="${esc(s)}" aria-pressed="${s===sys}">${esc(s)}</button>`).join('');
-  node.querySelector('.ck-karte').innerHTML=`<div class="ck-kmap">${svg(sys,B,exits)}${any?'':`<p class="ck-pempty">${T(`In ${sys} liegt noch nichts von dir. Fracht, Gegenstände und Schiffe trägst du im Logbuch unter „Fracht“ ein.`,`Nothing of yours is in ${sys} yet. You enter cargo, items and ships in the ledger under “Cargo”.`)}</p>`}</div>
+  const zb=zoom?B.find(b=>b.n===zoom&&b.planet):null; if(!zb){zoom=null; mon=null;}
+  node.querySelector('.ck-karte').innerHTML=`<div class="ck-kmap">${zb?psvg(sys,zb):svg(sys,B,exits)}${any?'':`<p class="ck-pempty">${T(`In ${sys} liegt noch nichts von dir. Fracht, Gegenstände und Schiffe trägst du im Logbuch unter „Fracht“ ein.`,`Nothing of yours is in ${sys} yet. You enter cargo, items and ships in the ledger under “Cargo”.`)}</p>`}</div>
     <div class="ck-klist" aria-label="${esc(T('Orte','Places'))}">${list(sys,B,st)}${st.loose?`<p class="ck-pmore">${T(`${st.loose} Merker mit Händler ließen sich keinem Ort zuordnen.`,`${st.loose} reminders with a shop could not be matched to a place.`)}</p>`:''}</div>`;}
+// Planet click: open the planet view and the planet's list entry. Moon click: mark it and show its places in the list.
+function openList(id){const d=node.querySelector(`.ck-klist details[data-body="${CSS.escape(id)}"]`); if(d){d.open=true; d.scrollIntoView({block:'nearest',behavior:'smooth'});} return d;}
+function planet(id){sel=id; zoom=id.split('|').slice(1).join('|'); mon=null; draw(); openList(id); const f=node.querySelector('svg [data-back]'); if(f) f.focus({preventScroll:true});}
+function moon(m){mon=mon===m?null:m; draw(); const d=openList(sel); const li=d&&mon&&d.querySelector(`li[data-mo="${CSS.escape(mon)}"]`); if(li) li.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const g=node.querySelector(`svg [data-moon="${CSS.escape(m)}"]`); if(g) g.focus({preventScroll:true});}
+function back(){const id=sel; zoom=null; mon=null; draw(); const g=id&&node.querySelector(`svg [data-body="${CSS.escape(id)}"]`); if(g) g.focus({preventScroll:true});}
 function pick(id){sel=sel===id?null:id; draw(); const d=node.querySelector(`.ck-klist details[data-body="${CSS.escape(id)}"]`); if(d&&sel){d.open=true; d.scrollIntoView({block:'nearest',behavior:'smooth'}); d.querySelector('summary').focus({preventScroll:true});}}
 function start(el){node=document.createElement('div'); node.className='ck-kwrap';
   node.innerHTML=`${Cockpit.head(['Karte','Map'],['Wo liegt was: je System die Planeten und Orte, mit deiner Fracht laut Logbuch.','What is where: planets and places per system, with your cargo from the ledger.'],['Karte','Map'])}
     <div class="ck-ksys" role="group" aria-label="${esc(T('System','System'))}"></div><div class="ck-karte"></div>`;
   el.replaceChildren(node);
-  node.addEventListener('click',e=>{const s=e.target.closest('[data-sys]'); if(s){sys=s.dataset.sys; sel=null; draw(); return;}
-    const g=e.target.closest('svg [data-body]'); if(g) pick(g.dataset.body);});
-  node.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('svg [data-body]'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); pick(g.dataset.body);}});
-  node.addEventListener('toggle',e=>{const d=e.target; if(d.matches&&d.matches('details[data-body]')&&d.open&&sel!==d.dataset.body){sel=d.dataset.body; node.querySelectorAll('svg [data-body]').forEach(x=>x.classList.toggle('sel',x.dataset.body===sel));}},true);
+  const act=g=>{if(g.dataset.back!==undefined) back(); else if(g.dataset.moon) moon(g.dataset.moon); else if(g.dataset.planet) planet(g.dataset.body); else pick(g.dataset.body);};
+  node.addEventListener('click',e=>{const s=e.target.closest('[data-sys]'); if(s){sys=s.dataset.sys; sel=null; zoom=null; mon=null; draw(); return;}
+    const g=e.target.closest('svg [data-body],svg [data-moon],svg [data-back]'); if(g) act(g);});
+  node.addEventListener('keydown',e=>{if(e.key==='Escape'&&zoom){e.preventDefault(); back(); return;}
+    const g=e.target.closest&&e.target.closest('svg [data-body],svg [data-moon],svg [data-back]'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); act(g);}});
+  node.addEventListener('toggle',e=>{const d=e.target; if(d.matches&&d.matches('details[data-body]')&&d.open&&sel!==d.dataset.body){sel=d.dataset.body; if(zoom){zoom=null; mon=null; draw();} else node.querySelectorAll('svg [data-body]').forEach(x=>x.classList.toggle('sel',x.dataset.body===sel));}},true);
   new ResizeObserver(()=>{const w=node.clientWidth; if(w) node.classList.toggle('narrow',w<760);}).observe(node);}
 Cockpit.register('karte',{render(el){if(!node) start(el); else if(node.parentNode!==el) el.replaceChildren(node); node.querySelector('h1').textContent=T('Karte','Map'); draw();}});
 })();
