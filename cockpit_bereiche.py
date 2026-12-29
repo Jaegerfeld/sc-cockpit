@@ -88,6 +88,8 @@ const rohLbl=r=>r[0]==='karte'?T('Rohstoffkarte','Resource map'):T('Rohstofftabe
 // Belts, transit points, Lagrange points, moon rings of a system (game data); description in the page language.
 const XD=s=>(KD&&KD.extra||{})[s]||{guertel:[],transit:[],lagrange:[],qv_breaker:0,ringe:{}};
 const dsc=d=>d?(T(d.de||d.en||'',d.en||'')):'';
+// Transit points: the game has no German text for them, so the German page uses an own sentence (not marked as game text).
+const tpDsc=d=>T('Transitpunkt zum Umfliegen des Rings.',d&&d.en||'');
 // Where a Lagrange point lies relative to its planet, in one sentence.
 const LPOS={1:['zwischen Stern und Planet, nahe am Planeten','between the star and the planet, close to the planet'],2:['außen hinter dem Planeten, nahe am Planeten','outside beyond the planet, close to the planet'],
   3:['auf der Bahn gegenüber, auf der anderen Seite des Sterns','on the orbit opposite, on the other side of the star'],4:['auf der Bahn 60° vor dem Planeten','on the orbit 60° ahead of the planet'],5:['auf der Bahn 60° hinter dem Planeten','on the orbit 60° behind the planet']};
@@ -179,19 +181,19 @@ function svg(s,B,exits,st){const W=640, c=320, pl=B.filter(b=>b.planet), other=B
   X.lagrange.forEach(lp=>{const i=pl.findIndex(b=>b.n===lp.pl), b=pl[i]; if(!b||!L.a||L.a[lp.pl]==null) return; const a0=L.a[lp.pl];
     const up=Math.cos(a0*Math.PI/180)>=0?12:-12;  // L1/L2 beside the planet, shifted upwards: the planet's name is below it
     const [r,d]=lp.l===1?[R(i)-S*0.5,a0+up]:lp.l===2?[R(i)+S*0.5,a0+up]:lp.l===3?[R(i),a0+180]:lp.l===4?[R(i),a0+60]:[R(i),a0-60];
-    const [x,y]=P(r,d), id=s+'|L:'+lp.n, q=agg(KD.places.filter(p=>p.sys===s&&p.lp===lp.n),st), act=has(q.e)||q.fl.home||q.fl.fav, bs=badges(q.e,q.fl);
+    const [x,y]=P(r,d), id=s+'|L:'+lp.n, q=agg(KD.places.filter(p=>p.sys===s&&p.lp===lp.n),st), act=has(q.e)||q.fl.home||q.fl.fav||q.fl.last, bs=badges(q.e,q.fl);
     const sib=sel&&sel.startsWith(s+'|L:')&&X.lagrange.some(o=>o.pl===lp.pl&&sel===s+'|L:'+o.n);  // a point of the same planet is picked
     const show=act||sib||sel===s+'|'+lp.pl||sel===s+'|LG:'+lp.pl;
     h+=`<g class="lp${act?' act':''}${sel===id?' sel':''}" data-body="${esc(id)}" role="button" tabindex="0" aria-label="${esc(lp.n+' – '+T('Lagrange-Punkt von ','Lagrange point of ')+lp.pl+(bs.length?': '+bs.join(', '):''))}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" class="hit"/>`
       +`<rect x="${(x-4.5).toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="9" height="9" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})" class="lpd"/>${sel===id?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" class="selring"/>`:''}`
-      +(show?`<text x="${x.toFixed(0)}" y="${(y-11).toFixed(0)}" class="lbl small${act?' a':' m'}" text-anchor="middle">${esc(lp.n)}</text>`:'')+'</g>';});
+      +(show?`<text x="${x.toFixed(0)}" y="${(y-11).toFixed(0)}" class="lbl small${act?' a':' m'}" text-anchor="middle">${esc(lp.n)}${q.fl.last?' ⏱':''}</text>`:'')+'</g>';});
   // Gateways: hexagons at their starmap angle on the edge, clickable like places (their stations); unknown angle: listed top right.
   let k=0; exits.forEach(to=>{const d=L.x&&L.x[to], id=s+'|gw:'+to; if(d==null){h+=`<text x="${W-14}" y="${40+k++*26}" class="lbl m" text-anchor="end">→ ${esc(to)}</text>`; return;}
-    const a=-d*Math.PI/180, cx=Math.cos(a), x=c+296*cx, y=c+296*Math.sin(a), q=agg(KD.places.filter(p=>p.sys===s&&exitTo(p)===to),st), act=has(q.e)||q.fl.home||q.fl.fav, bs=badges(q.e,q.fl);
+    const a=-d*Math.PI/180, cx=Math.cos(a), x=c+296*cx, y=c+296*Math.sin(a), q=agg(KD.places.filter(p=>p.sys===s&&exitTo(p)===to),st), act=has(q.e)||q.fl.home||q.fl.fav||q.fl.last, bs=badges(q.e,q.fl);
     const pts=[0,1,2,3,4,5].map(j=>`${(x+11*Math.cos(Math.PI/6+j*Math.PI/3)).toFixed(1)},${(y+11*Math.sin(Math.PI/6+j*Math.PI/3)).toFixed(1)}`).join(' ');
     const lx=c+262*cx, ly=c+262*Math.sin(a)+4;
     h+=`<g class="gw${act?' act':''}${sel===id?' sel':''}" data-body="${esc(id)}" role="button" tabindex="0" aria-label="${esc(to+' Gateway – '+T('Ausgang nach ','exit to ')+to+(bs.length?': '+bs.join(', '):''))}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="30" class="hit"/>`
-      +`<polygon points="${pts}" class="gwd"/>${sel===id?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" class="selring"/>`:''}<text x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" class="lbl small a" text-anchor="${cx>0.5?'end':cx<-0.5?'start':'middle'}">→ ${esc(to)}${act?' 📦':''}</text></g>`;});
+      +`<polygon points="${pts}" class="gwd"/>${sel===id?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" class="selring"/>`:''}<text x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" class="lbl small a" text-anchor="${cx>0.5?'end':cx<-0.5?'start':'middle'}">→ ${esc(to)}${has(q.e)?' 📦':''}${q.fl.last?' ⏱':''}</text></g>`;});
   return h+'</svg>';}
 // Planet view: the picked planet large in the middle, its moons named and clickable on a ring, angles schematic.
 function psvg(s,b){const W=640, c=320, RO=200, n=b.moons.length, r=roh(s,b.n), bs=badges(b.e,b.fl), bw=Math.max(130,48+s.length*10);
@@ -229,7 +231,7 @@ function listExtra(s,B,exits,st,systems){const X=XD(s), L=(KD.lage||{})[s]||{}, 
   for(const g of X.guertel){const d=BL[g.n]; if(!d) continue; const id=s+'|belt:'+g.n, inB=d.on?B.filter(b=>b.n===d.on):d.outer?B.filter(b=>!b.planet&&b.n):[], ps=inB.flatMap(b=>b.places);
     const tps=X.transit.filter(t=>t.n.includes(g.n.split(' ')[0])), r=roh(s,g.n);
     let h=dsc(g.d)?`<p class="ck-kdesc">${esc(dsc(g.d))} <small>(${T('Spieltext','game text')})</small></p>`:'';
-    if(tps.length) h+=`<p class="ck-kdesc"><b>${T('Transitpunkte','Transit points')}:</b> ${esc(tps.map(t=>t.n.split(' ').pop()).join(' · '))} <small>– ${esc(dsc(tps[0].d))}</small></p>`;
+    if(tps.length) h+=`<p class="ck-kdesc"><b>${T('Transitpunkte','Transit points')}:</b> ${esc(tps.map(t=>t.n.split(' ').pop()).join(' · '))} <small>– ${esc(tpDsc(tps[0].d))}</small></p>`;
     if(d.qv&&X.qv_breaker) h+=`<p class="ck-kdesc">${T(`${X.qv_breaker} QV Breaker Stations laut Spieldaten – einzeln nicht auf der Karte.`,`${X.qv_breaker} QV Breaker Stations according to the game data – not drawn one by one.`)}</p>`;
     h+=`<div class="ck-rohrow"><div>${r?`<a class="btn ck-roh" href="${esc(rohUrl(r))}" target="_blank" rel="noopener">⛏ ${esc(g.n)} ↗</a>`:`<span class="ck-roh off">${T('Rohstoffe','Resources')} · ${T('noch keine Daten','no data yet')}</span>`}</div></div>`;
     if(ps.length) h+=`<ul>${ps.map(p=>prow(p,st)).join('')}</ul>`;
@@ -249,7 +251,7 @@ function listExtra(s,B,exits,st,systems){const X=XD(s), L=(KD.lage||{})[s]||{}, 
 function draw(){if(!KD){node.querySelector('.ck-karte').innerHTML=`<p class="ck-pempty">${T('Die Kartendaten waren beim Bau nicht verfügbar.','The map data was not available at build time.')}</p>`; return;}
   const st=state(), systems=[...new Set(KD.places.map(p=>p.sys))];
   if(!sys) sys=st.home&&KD.places.find(p=>'p:'+p.id===st.home)?.sys||systems[0];
-  const B=bodies(sys,st), exits=[...new Set(KD.places.filter(p=>p.sys===sys).map(exitTo).filter(Boolean))], any=B.some(b=>has(b.e));
+  const B=bodies(sys,st), exits=[...new Set(KD.places.filter(p=>p.sys===sys).map(exitTo).filter(Boolean))], any=KD.places.some(p=>p.sys===sys&&has(st.by['p:'+p.id]||Z));
   node.querySelector('.ck-ksys').innerHTML=systems.map(s=>`<button type="button" class="btn" data-sys="${esc(s)}" aria-pressed="${s===sys}">${esc(s)}</button>`).join('');
   const zb=zoom?B.find(b=>b.n===zoom&&b.planet):null; if(!zb){zoom=null; mon=null;}
   node.querySelector('.ck-karte').innerHTML=`<div class="ck-kmap">${zb?psvg(sys,zb):svg(sys,B,exits,st)}${any?'':`<p class="ck-pempty">${T(`In ${sys} liegt noch nichts von dir. Fracht, Gegenstände und Schiffe trägst du im Logbuch unter „Fracht“ ein.`,`Nothing of yours is in ${sys} yet. You enter cargo, items and ships in the ledger under “Cargo”.`)}</p>`}</div>
@@ -262,13 +264,13 @@ function moon(m){mon=mon===m?null:m; draw(); const d=openList(sel); const li=d&&
 function back(){const id=sel; zoom=null; mon=null; draw(); const g=id&&node.querySelector(`svg [data-body="${CSS.escape(id)}"]`); if(g) g.focus({preventScroll:true});}
 // List entry of a map item: a Lagrange point opens the entry of its planet's Lagrange points.
 function target(id){const m=id.match(/^(.*?)\|L:(.*)$/); if(!m) return id; const lp=XD(m[1]).lagrange.find(l=>l.n===m[2]); return lp?m[1]+'|LG:'+lp.pl:id;}
-function pick(id){sel=sel===id?null:id; draw(); const d=node.querySelector(`.ck-klist details[data-body="${CSS.escape(target(id))}"]`); if(d&&sel){d.open=true;
+function pick(id,keep){sel=keep||sel!==id?id:null; draw(); const d=node.querySelector(`.ck-klist details[data-body="${CSS.escape(target(id))}"]`); if(d&&sel){d.open=true;
   const li=id!==target(id)&&d.querySelector('li.ck-lp.sel'); (li||d).scrollIntoView({block:'nearest',behavior:'smooth'}); d.querySelector('summary').focus({preventScroll:true});}}
 function start(el){node=document.createElement('div'); node.className='ck-kwrap';
   node.innerHTML=`${Cockpit.head(['Karte','Map'],['Wo liegt was: je System die Planeten und Orte, mit deiner Fracht laut Logbuch.','What is where: planets and places per system, with your cargo from the ledger.'],['Karte','Map'])}
     <div class="ck-ksys" role="group" aria-label="${esc(T('System','System'))}"></div><div class="ck-karte"></div>`;
   el.replaceChildren(node);
-  const act=g=>{if(g.dataset.back!==undefined) back(); else if(g.dataset.moon) moon(g.dataset.moon); else if(g.dataset.planet) planet(g.dataset.body); else pick(g.dataset.body);};
+  const act=g=>{if(g.dataset.back!==undefined) back(); else if(g.dataset.moon) moon(g.dataset.moon); else if(g.dataset.planet) planet(g.dataset.body); else pick(g.dataset.body,g.classList.contains('tp'));};  // a transit point always opens its belt
   node.addEventListener('click',e=>{const s=e.target.closest('[data-sys]'); if(s){sys=s.dataset.sys; sel=null; zoom=null; mon=null; draw(); return;}
     const g=e.target.closest('svg [data-body],svg [data-moon],svg [data-back]'); if(g) act(g);});
   node.addEventListener('keydown',e=>{if(e.key==='Escape'&&zoom){e.preventDefault(); back(); return;}
