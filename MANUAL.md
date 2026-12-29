@@ -154,6 +154,7 @@ The overview is a board like the mobiGlas start page. At the top right, **Projec
 3. **⛏ Resources:** in the planet view and in the list entry, ⛏ opens the planet's or moon's resources in a new tab: the resource map for Nyx I, the resource table for 25 places in Stanton and Pyro. “no data” means there is none yet. The pages are online; without internet they do not open.
 4. At the top you switch between Stanton, Pyro and Nyx.
 5. **Bases on Nyx I:** since 0.50.1 the 36 bases with a freight elevator are on the map under Nyx I and under Cargo, from the game data. If a patch brings new bases, open a freight elevator there and read the log under **Pilot → Sessions** afterwards. The place is then added, marked “from the Game.log”.
+6. **Belts, transit points, Lagrange points, gateways:** dotted rings are asteroid belts; a click on the name shows the description, transit points and places in it. Diamonds in the accent colour are transit points, small grey diamonds Lagrange points (L3 opposite, L4 60° ahead, L5 60° behind the planet). Their stations are listed under “Lagrange points of …”. Hexagons at the edge are gateways: their entry shows the station and **Open map of … →**.
 
 ## Reminders
 

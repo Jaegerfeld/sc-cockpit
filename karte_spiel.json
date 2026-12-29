@@ -1,6 +1,6 @@
 {
  "patch": "5.0.0",
- "stand": "2026-12-19",
+ "stand": "2026-12-29",
  "quelle": "Spieldaten von Star Citizen (StarMapObject in Game2.dcb, Namen aus global.ini)",
  "systeme": {
   "Nyx": {
@@ -20,7 +20,47 @@
    ],
    "stern": [
     "Delamar"
-   ]
+   ],
+   "guertel": [
+    {
+     "n": "Glaciem Ring",
+     "d": {
+      "de": "Ein dichter Asteroidengürtel ohne Ressourcen, aber voller Verstecke. Delamar, ein besonders großer Asteroid, beherbergt sowohl Kriminelle als auch eine große Anti-UEE-Population.",
+      "en": "A dense asteroid belt that lacks resources but is full of places to hide. Delamar, a particularly large asteroid, houses both criminals and a large anti-UEE population."
+     }
+    },
+    {
+     "n": "Keeger Belt",
+     "d": {
+      "de": "Ein karger Gürtel am Rand des Systems, dessen Ressourcen erschöpft sind",
+      "en": "A sparse belt located on the edge of the system depleted of resources."
+     }
+    }
+   ],
+   "transit": [
+    {
+     "n": "Transit Point Glaciem Alpha",
+     "d": {
+      "de": "",
+      "en": "Transit point for circumnavigating around the Glaciem Ring."
+     }
+    },
+    {
+     "n": "Transit Point Glaciem Bravo",
+     "d": {
+      "de": "",
+      "en": "Transit point for circumnavigating around the Glaciem Ring."
+     }
+    },
+    {
+     "n": "Transit Point Glaciem Charlie",
+     "d": {
+      "de": "",
+      "en": "Transit point for circumnavigating around the Glaciem Ring."
+     }
+    }
+   ],
+   "qv_breaker": 60
   },
   "Pyro": {
    "planeten": [
@@ -53,7 +93,134 @@
      "monde": []
     }
    ],
-   "stern": []
+   "stern": [],
+   "lagrange": [
+    {
+     "n": "PYR1 L1",
+     "pl": "Pyro I",
+     "l": 1
+    },
+    {
+     "n": "PYR1 L2",
+     "pl": "Pyro I",
+     "l": 2
+    },
+    {
+     "n": "PYR1 L3",
+     "pl": "Pyro I",
+     "l": 3
+    },
+    {
+     "n": "PYR1 L4",
+     "pl": "Pyro I",
+     "l": 4
+    },
+    {
+     "n": "PYR1 L5",
+     "pl": "Pyro I",
+     "l": 5
+    },
+    {
+     "n": "PYR2 L1",
+     "pl": "Monox",
+     "l": 1
+    },
+    {
+     "n": "PYR2 L2",
+     "pl": "Monox",
+     "l": 2
+    },
+    {
+     "n": "PYR2 L3",
+     "pl": "Monox",
+     "l": 3
+    },
+    {
+     "n": "PYR2 L4",
+     "pl": "Monox",
+     "l": 4
+    },
+    {
+     "n": "PYR2 L5",
+     "pl": "Monox",
+     "l": 5
+    },
+    {
+     "n": "PYR3 L1",
+     "pl": "Bloom",
+     "l": 1
+    },
+    {
+     "n": "PYR3 L2",
+     "pl": "Bloom",
+     "l": 2
+    },
+    {
+     "n": "PYR3 L3",
+     "pl": "Bloom",
+     "l": 3
+    },
+    {
+     "n": "PYR3 L4",
+     "pl": "Bloom",
+     "l": 4
+    },
+    {
+     "n": "PYR3 L5",
+     "pl": "Bloom",
+     "l": 5
+    },
+    {
+     "n": "PYR5 L1",
+     "pl": "Pyro V",
+     "l": 1
+    },
+    {
+     "n": "PYR5 L2",
+     "pl": "Pyro V",
+     "l": 2
+    },
+    {
+     "n": "PYR5 L3",
+     "pl": "Pyro V",
+     "l": 3
+    },
+    {
+     "n": "PYR5 L4",
+     "pl": "Pyro V",
+     "l": 4
+    },
+    {
+     "n": "PYR5 L5",
+     "pl": "Pyro V",
+     "l": 5
+    },
+    {
+     "n": "PYR6 L1",
+     "pl": "Terminus",
+     "l": 1
+    },
+    {
+     "n": "PYR6 L2",
+     "pl": "Terminus",
+     "l": 2
+    },
+    {
+     "n": "PYR6 L3",
+     "pl": "Terminus",
+     "l": 3
+    },
+    {
+     "n": "PYR6 L4",
+     "pl": "Terminus",
+     "l": 4
+    },
+    {
+     "n": "PYR6 L5",
+     "pl": "Terminus",
+     "l": 5
+    }
+   ]
   },
   "Stanton": {
    "planeten": [
@@ -90,7 +257,121 @@
      ]
     }
    ],
-   "stern": []
+   "stern": [],
+   "guertel": [
+    {
+     "n": "Aaron Halo",
+     "d": {
+      "de": "",
+      "en": ""
+     }
+    }
+   ],
+   "lagrange": [
+    {
+     "n": "HUR L1",
+     "pl": "Hurston",
+     "l": 1
+    },
+    {
+     "n": "HUR L2",
+     "pl": "Hurston",
+     "l": 2
+    },
+    {
+     "n": "HUR L3",
+     "pl": "Hurston",
+     "l": 3
+    },
+    {
+     "n": "HUR L4",
+     "pl": "Hurston",
+     "l": 4
+    },
+    {
+     "n": "HUR L5",
+     "pl": "Hurston",
+     "l": 5
+    },
+    {
+     "n": "CRU L1",
+     "pl": "Crusader",
+     "l": 1
+    },
+    {
+     "n": "CRU L2",
+     "pl": "Crusader",
+     "l": 2
+    },
+    {
+     "n": "CRU L3",
+     "pl": "Crusader",
+     "l": 3
+    },
+    {
+     "n": "CRU L4",
+     "pl": "Crusader",
+     "l": 4
+    },
+    {
+     "n": "CRU L5",
+     "pl": "Crusader",
+     "l": 5
+    },
+    {
+     "n": "ARC L1",
+     "pl": "ArcCorp",
+     "l": 1
+    },
+    {
+     "n": "ARC L2",
+     "pl": "ArcCorp",
+     "l": 2
+    },
+    {
+     "n": "ARC L3",
+     "pl": "ArcCorp",
+     "l": 3
+    },
+    {
+     "n": "ARC L4",
+     "pl": "ArcCorp",
+     "l": 4
+    },
+    {
+     "n": "ARC L5",
+     "pl": "ArcCorp",
+     "l": 5
+    },
+    {
+     "n": "MIC L1",
+     "pl": "microTech",
+     "l": 1
+    },
+    {
+     "n": "MIC L2",
+     "pl": "microTech",
+     "l": 2
+    },
+    {
+     "n": "MIC L3",
+     "pl": "microTech",
+     "l": 3
+    },
+    {
+     "n": "MIC L4",
+     "pl": "microTech",
+     "l": 4
+    },
+    {
+     "n": "MIC L5",
+     "pl": "microTech",
+     "l": 5
+    }
+   ],
+   "ringe": {
+    "Yela": "Yela Ring"
+   }
   }
  }
 }

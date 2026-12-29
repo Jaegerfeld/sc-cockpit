@@ -2,6 +2,18 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.53.0] – 2026-12-29
+
+### Added
+- **Asteroid belts on the map.** Aaron Halo (Stanton, between Crusader and ArcCorp), Glaciem Ring and Keeger Belt (Nyx) as dotted rings with their names. A click on the name opens the list entry with the game's text, the places in the belt (Levski, the People's Service Stations) and, for the Keeger Belt, the number of QV Breaker Stations (60 according to the game data).
+- **Transit points** Glaciem Alpha, Bravo and Charlie as diamonds on the Glaciem Ring, where the starmap shows them.
+- **Lagrange points** in Stanton and Pyro as small diamonds on their planet's orbit: L3 opposite, L4 60° ahead, L5 60° behind the planet, L1 inside, L2 outside. Their stations now appear in the list under “Lagrange points of …” instead of with the planet, with cargo like any place. Names show for the picked planet or point and where something of yours lies.
+- **Gateways clickable.** Hexagons at the edge; their list entry shows the gateway station with cargo and **Open map of … →**, which switches to the target system.
+- **Yela Ring** around Yela in Crusader's planet view.
+
+### Changed
+- Endgame belongs to Terminus (Pyro VI L3), as in the game data; it used to be listed under Pyro V.
+
 ## [0.52.0] – 2026-12-29
 
 ### Added

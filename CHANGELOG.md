@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.53.0] – 2026-12-29
+
+### Neu
+- **Asteroidengürtel auf der Karte.** Aaron Halo (Stanton, zwischen Crusader und ArcCorp), Glaciem Ring und Keeger Belt (Nyx) als gepunktete Ringe mit Namen. Ein Klick auf den Namen öffnet den Listeneintrag mit dem Text aus dem Spiel, den Orten im Gürtel (Levski, die People's Service Stations) und beim Keeger Belt der Zahl der QV Breaker Stations (60 laut Spieldaten).
+- **Transitpunkte** Glaciem Alpha, Bravo und Charlie als Rauten auf dem Glaciem Ring, an ihrer Stelle auf der Sternenkarte.
+- **Lagrange-Punkte** in Stanton und Pyro als kleine Rauten auf der Bahn ihres Planeten: L3 gegenüber, L4 60° vor, L5 60° hinter dem Planeten, L1 innen, L2 außen. Ihre Stationen stehen in der Liste jetzt unter „Lagrange-Punkte von …“ statt beim Planeten, mit Fracht wie jeder Ort. Namen erscheinen beim gewählten Planeten oder Punkt und wo etwas von dir liegt.
+- **Gateways anklickbar.** Sechsecke am Rand; ihr Listeneintrag zeigt die Gateway-Station mit Fracht und **Karte … öffnen →**, das zum Zielsystem wechselt.
+- **Yela Ring** um Yela in der Planetenansicht von Crusader.
+
+### Geändert
+- Endgame gehört zu Terminus (Pyro VI L3), wie in den Spieldaten; bisher stand es bei Pyro V.
+
 ## [0.52.0] – 2026-12-29
 
 ### Neu

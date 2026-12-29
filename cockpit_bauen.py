@@ -442,21 +442,58 @@ def karte_spiel() -> dict:
 
 
 #: Where the bodies stand on the in-game starmap (top view, not rotated), read from screenshots on
-#: 27.11.2026 (patch 4.10.3): angle in degrees, 0 = right, counter-clockwise. Planets in order from the
-#: star; ``belt`` is a ring that is an asteroid belt; ``bodies`` are other places on the outer ring;
-#: ``exits`` are the gateways by target system. Planets do not move in the game; update by hand when a
-#: patch adds or moves bodies. Nyx I–III are on the starmap already but not reachable (Nyx I with 5.0,
-#: II and III in later patches); new systems (2027/2028) may move gateways.
+#: 27.11.2026 (patch 4.10.3) and 29.12.2026 (5.0): angle in degrees, 0 = right, counter-clockwise. Planets in
+#: order from the star; ``bodies`` are other places on the outer ring; ``exits`` are the gateways by target
+#: system. ``belts`` place the asteroid belts of the game data: ``on`` the ring of a body, ``between`` two
+#: planet rings or on the ``outer`` ring; ``lbl`` is the angle of their name on the map. ``transit`` are the
+#: transit points (on the belt their name contains). Lagrange points are not listed: the map computes them
+#: from their planet (L3 +180°, L4 +60°, L5 −60° on its orbit, L1 inside, L2 outside; checked at Hurston on
+#: 29.12.2026). Planets do not move in the game; update by hand when a patch adds or moves bodies. Nyx I–III
+#: are on the starmap already but not reachable (Nyx I with 5.0, II and III in later patches); new systems
+#: (2027/2028) may move gateways.
 KARTE_LAGE: dict = {
     "Stanton": {"planets": [("Hurston", 1), ("Crusader", 187), ("ArcCorp", 312), ("MicroTech", 61)],
-                "exits": {"Pyro": 279, "Terra": 356, "Nyx": 160}},
+                "exits": {"Pyro": 279, "Terra": 356, "Nyx": 160},
+                "belts": {"Aaron Halo": {"between": ["Crusader", "ArcCorp"], "lbl": 100}}},
     "Pyro": {"planets": [("Pyro I", 189), ("Monox", 300), ("Bloom", 153), ("Pyro V", 264), ("Terminus", 133)],
              "exits": {"Stanton": 49, "Nyx": 225}},
-    "Nyx": {"planets": [("Nyx I", 329), ("Nyx II", 108), ("Delamar", 230), ("Nyx III", 220)], "belt": "Delamar",
+    "Nyx": {"planets": [("Nyx I", 329), ("Nyx II", 108), ("Delamar", 230), ("Nyx III", 220)],
             "bodies": {"People's Service Station Alpha": 197, "People's Service Station Delta": 262,
                        "People's Service Station Lambda": 25, "People's Service Station Theta": 326},
-            "exits": {"Pyro": 119, "Stanton": 240}},
+            "exits": {"Pyro": 119, "Stanton": 240},
+            "belts": {"Glaciem Ring": {"on": "Delamar", "lbl": 80}, "Keeger Belt": {"outer": True, "lbl": 70, "qv": True}},
+            "transit": {"Transit Point Glaciem Alpha": 155, "Transit Point Glaciem Bravo": 310,
+                        "Transit Point Glaciem Charlie": 51}},
 }
+
+_ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8}
+
+
+def karte_extra(spiel: dict, alias: dict) -> dict:
+    """Belts, transit points, Lagrange points (planet as named on the map), QV Breaker count, moon rings per system."""
+    out = {}
+    for s, e in spiel.items():
+        lp = [{**l, "pl": alias.get(f"{s}|{_norm(l['pl'])}", l["pl"])} for l in e.get("lagrange", [])]
+        out[s] = {"guertel": e.get("guertel", []), "transit": e.get("transit", []), "lagrange": lp,
+                  "qv_breaker": e.get("qv_breaker", 0), "ringe": e.get("ringe", {})}
+    return out
+
+
+def _lagrange_of(place: dict, lagrange: list[dict]) -> str | None:
+    """Lagrange point a ledger place lies at, from its orbit ("Hurston Lagrange Point 1", "Pyro VI Lagrange Point 3")."""
+    m = re.fullmatch(r"(.+?) Lagrange Point (\d)", place.get("orb") or "")
+    if not m:
+        return None
+    body, k = m.group(1), int(m.group(2))
+    rm = re.fullmatch(r"\S+ ([IVX]+)", body)
+    for l in lagrange:
+        if l["l"] != k:
+            continue
+        if _norm(l["pl"]) == _norm(body):
+            return l["n"]
+        if rm and _ROMAN.get(rm.group(1)) and re.fullmatch(rf"[A-Z]+{_ROMAN[rm.group(1)]} L{k}", l["n"]):
+            return l["n"]
+    return None
 
 
 def karte_data(use_cache: bool) -> dict | None:
@@ -471,7 +508,9 @@ def karte_data(use_cache: bool) -> dict | None:
         use_cache: Read the local caches instead of the network.
 
     Returns:
-        ``{"places", "order", "moons", "alias", "lage"}``, or None without ledger places.
+        ``{"places", "order", "moons", "alias", "lage", "roh", "extra"}``, or None without ledger places.
+        ``extra`` holds belts, transit points and Lagrange points per system; a place at a Lagrange point
+        gets ``lp`` (the point's name, e.g. "HUR L1").
     """
     try:
         places = [{k: p[k] for k in ("id", "n", "sys", "pl", "mo", "orb") if p.get(k)} for p in logbuch_data(use_cache)["places"]]
@@ -484,6 +523,7 @@ def karte_data(use_cache: bool) -> dict | None:
     moons: dict = {}
     alias: dict = {}
     moon_of: dict = {}
+    spiel: dict = {}
     try:
         spiel = karte_spiel()
         for s in systems:
@@ -506,7 +546,13 @@ def karte_data(use_cache: bool) -> dict | None:
         for n in uex[s]:
             alias.setdefault(f"{s}|{_norm(n)}", n)
     lage = _karte_lage(places, order, moons, moon_of)
-    return {"places": places, "order": order, "moons": moons, "alias": alias, "lage": lage, "roh": karte_roh()}
+    extra = karte_extra(spiel, alias)
+    for p in places:
+        lp = _lagrange_of(p, extra.get(p["sys"], {}).get("lagrange", []))
+        if lp:
+            p["lp"] = lp
+    return {"places": places, "order": order, "moons": moons, "alias": alias, "lage": lage, "roh": karte_roh(),
+            "extra": extra}
 
 
 def karte_roh() -> dict:
@@ -547,7 +593,8 @@ def _karte_lage(places: list[dict], order: dict, moons: dict, moon_of: dict) -> 
             continue
         names = [n for n, _ in d["planets"]]
         order[s] = names + [p for p in order[s] if p not in names]
-        lage[s] = {"a": {**dict(d["planets"]), **d.get("bodies", {})}, "x": d["exits"], "belt": d.get("belt")}
+        lage[s] = {"a": {**dict(d["planets"]), **d.get("bodies", {})}, "x": d["exits"], "belts": d.get("belts", {}),
+                   "tp": d.get("transit", {})}
     return lage
 
 
