@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.54.0] – 2026-12-29
+
+### New
+- **The inventory shows what a part is** (from Handels-Planer 1.93.0): ship components and weapons show type, size, class and grade, for example “Bolide – Power Plant · S2 · Military · grade B” or “GVSR Repeater – Laser Repeater · S2”. Details from the game data; what the game does not give is left out.
+
 ## [0.53.2] – 2026-12-29
 
 ### Fixed
