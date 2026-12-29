@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.54.1] – 2026-12-29
+
+### Fixed
+- **Inventory** (from Handels-Planer 1.93.1): entries with game class names, such as “Carryable 1H SQ Pyro Serverblade 7”, or with an appended entity number from the Game.log find their catalogue entry (here “DCHS-07 Engineering Maintenance Comp-Board”).
+
 ## [0.54.0] – 2026-12-29
 
 ### New
