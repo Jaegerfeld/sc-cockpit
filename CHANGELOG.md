@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.53.1] – 2026-12-29
+
+### Geändert
+- **Rohstoffe der Gürtel.** Im Listeneintrag von Aaron Halo, Glaciem Ring und Keeger Belt führt **⛏** jetzt zur Rohstofftabelle (Guide „Rohstoffe je Ort“, dort neu mit vier Gürteln samt Yela Ring) statt „noch keine Daten“.
+
 ## [0.53.0] – 2026-12-29
 
 ### Neu

@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.53.1] – 2026-12-29
+
+### Changed
+- **Resources of the belts.** In the list entry of Aaron Halo, Glaciem Ring and Keeger Belt, **⛏** now opens the resource table (guide “Resources by location”, now with four belts including the Yela Ring) instead of “no data yet”.
+
 ## [0.53.0] – 2026-12-29
 
 ### Added

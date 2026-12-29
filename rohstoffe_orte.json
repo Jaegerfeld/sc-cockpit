@@ -126,6 +126,26 @@
    "kenn": "Pyro6",
    "name": "Terminus",
    "system": "Pyro"
+  },
+  {
+   "kenn": "AaronHalo",
+   "name": "Aaron Halo",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "YelaRing",
+   "name": "Yela Ring",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "GlaciemRing",
+   "name": "Glaciem Ring",
+   "system": "Nyx"
+  },
+  {
+   "kenn": "KeegerBelt",
+   "name": "Keeger Belt",
+   "system": "Nyx"
   }
  ]
 }
