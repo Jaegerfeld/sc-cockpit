@@ -154,6 +154,7 @@ Die Übersicht ist eine Bordanzeige wie die Startseite des mobiGlas. Oben rechts
 3. **⛏ Rohstoffe:** In der Planetenansicht und im Listeneintrag öffnet ⛏ die Rohstoffe des Planeten oder Mondes in einem neuen Tab: für Nyx I die Rohstoffkarte, für 25 Orte in Stanton und Pyro die Rohstofftabelle. „keine Daten“ heißt: dafür gibt es noch keine. Die Seiten liegen online; ohne Internet öffnen sie sich nicht.
 4. Oben wechselst du zwischen Stanton, Pyro und Nyx.
 5. **Basen auf Nyx I:** Die 36 Basen mit Frachtaufzug stehen ab 0.50.1 aus den Spieldaten auf der Karte unter Nyx I und unter Fracht. Bringt ein Patch neue Basen, öffne dort einen Frachtaufzug und lies danach unter **Pilot → Sitzungen** das Log ein. Dann kommt der Ort dazu, mit dem Zusatz „aus dem Game.log“.
+6. **Gürtel, Transitpunkte, Lagrange-Punkte, Gateways:** Gepunktete Ringe sind Asteroidengürtel; ein Klick auf den Namen zeigt Beschreibung, Transitpunkte und Orte darin. Rauten in Akzentfarbe sind Transitpunkte, kleine graue Rauten Lagrange-Punkte (L3 gegenüber, L4 60° vor, L5 60° hinter dem Planeten). Ihre Stationen stehen in der Liste unter „Lagrange-Punkte von …“. Sechsecke am Rand sind Gateways: ihr Eintrag zeigt die Station und **Karte … öffnen →**.
 
 ## Merker
 

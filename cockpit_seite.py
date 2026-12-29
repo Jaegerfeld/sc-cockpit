@@ -336,7 +336,7 @@ body.ck-norail #ck-railbody{display:none}
 .ck-karte{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:16px;align-items:start}
 .ck-kwrap.narrow .ck-karte{grid-template-columns:minmax(0,1fr)} .ck-kwrap.narrow .ck-kmap svg{display:none}
 .ck-map{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
-.ck-map .sun{fill:var(--accent2)} .ck-map .ring{fill:none;stroke:var(--line);stroke-dasharray:3 5} .ck-map .ring.belt{stroke-width:4;stroke-dasharray:1 6;stroke-linecap:round}
+.ck-map .sun{fill:var(--accent2)} .ck-map .ring{fill:none;stroke:var(--line);stroke-dasharray:3 5}
 .ck-map .hit{fill:transparent} .ck-map .dot{fill:var(--panel);stroke:var(--muted);stroke-width:1.5} .ck-map .moon{fill:var(--panel);stroke:var(--muted)}
 .ck-map .body.act .dot{stroke:var(--accent);stroke-width:2.5;fill:color-mix(in srgb,var(--accent) 25%,var(--panel))}
 .ck-map .body{cursor:pointer} .ck-map .body:focus{outline:none} .ck-map .body:focus-visible .hit,.ck-map .body:hover .hit{stroke:var(--accent2);stroke-width:2}
@@ -349,6 +349,13 @@ body.ck-norail #ck-railbody{display:none}
 .ck-rohrow{margin:8px 0 6px} .ck-rohrow>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .ck-roh{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:14px}
 .ck-roh.off{color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.ck-map .ring.belt{stroke:var(--muted);stroke-width:6;stroke-dasharray:1 7;opacity:.5} .ck-map .ring.mring{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:2 3} .ck-map .beltsel{fill:none;stroke:var(--accent2);stroke-width:2;stroke-dasharray:6 4}
+.ck-map .beltl,.ck-map .tp,.ck-map .lp,.ck-map .gw{cursor:pointer} .ck-map .beltl:focus,.ck-map .tp:focus,.ck-map .lp:focus,.ck-map .gw:focus{outline:none}
+.ck-map .beltl:hover .hit,.ck-map .beltl:focus-visible .hit,.ck-map .tp:hover .hit,.ck-map .tp:focus-visible .hit,.ck-map .lp:hover .hit,.ck-map .lp:focus-visible .hit,.ck-map .gw:hover .hit,.ck-map .gw:focus-visible .hit{stroke:var(--accent2);stroke-width:2}
+.ck-map .tpd{fill:var(--panel);stroke:var(--accent2);stroke-width:1.8} .ck-map .lpd{fill:var(--panel);stroke:var(--muted);stroke-width:1.5}
+.ck-map .lp.act .lpd{stroke:var(--accent);stroke-width:2.5} .ck-map .gwd{fill:var(--panel);stroke:var(--accent);stroke-width:2} .ck-map .gw.act .gwd{fill:color-mix(in srgb,var(--accent) 25%,var(--panel))}
+.ck-kgrp{margin:14px 0 6px;font-size:14px;color:var(--muted);font-weight:600} .ck-kdesc{margin:6px 0;font-size:14px} .ck-body>.ck-kdesc,.ck-body>p,.ck-body>.ck-rohrow{padding:0 10px}
+.ck-klist li.ck-lp{border-top:1px solid var(--line);padding-top:6px} .ck-klist li.ck-lp.sel b{color:var(--accent2)} .ck-klist li.ck-lp0{color:var(--muted)}
 .ck-klist li.sel{outline:2px solid var(--accent2);outline-offset:2px;border-radius:6px}
 .ck-map .lbl{font:600 13px var(--body);fill:var(--ink)} .ck-map .lbl.m{fill:var(--muted);font-weight:500} .ck-map .lbl.small{font-size:11.5px} .ck-map .lbl.a{fill:var(--accent2)}
 .ck-map .body:not(.act) .lbl{fill:var(--muted);font-weight:500}
