@@ -458,8 +458,11 @@ KARTE_LAGE: dict = {
     "Pyro": {"planets": [("Pyro I", 189), ("Monox", 300), ("Bloom", 153), ("Pyro V", 264), ("Terminus", 133)],
              "exits": {"Stanton": 49, "Nyx": 225}},
     "Nyx": {"planets": [("Nyx I", 329), ("Nyx II", 108), ("Delamar", 230), ("Nyx III", 220)],
-            "bodies": {"People's Service Station Alpha": 197, "People's Service Station Delta": 262,
+            "bodies": {"People's Service Station Alpha": 197,
                        "People's Service Station Lambda": 25, "People's Service Station Theta": 326},
+            # Since 5.0 PSS Delta stands right beside Nyx I (Robert's starmap screenshot, 29.12.2026):
+            # drawn at the planet, offset in map pixels (dx, dy), not on the outer ring.
+            "near": {"People's Service Station Delta": ["Nyx I", -30, 22]},
             "exits": {"Pyro": 119, "Stanton": 240},
             "belts": {"Glaciem Ring": {"on": "Delamar", "lbl": 80}, "Keeger Belt": {"outer": True, "lbl": 70, "qv": True}},
             "transit": {"Transit Point Glaciem Alpha": 155, "Transit Point Glaciem Bravo": 310,
@@ -594,7 +597,7 @@ def _karte_lage(places: list[dict], order: dict, moons: dict, moon_of: dict) -> 
         names = [n for n, _ in d["planets"]]
         order[s] = names + [p for p in order[s] if p not in names]
         lage[s] = {"a": {**dict(d["planets"]), **d.get("bodies", {})}, "x": d["exits"], "belts": d.get("belts", {}),
-                   "tp": d.get("transit", {})}
+                   "tp": d.get("transit", {}), "near": d.get("near", {})}
     return lage
 
 

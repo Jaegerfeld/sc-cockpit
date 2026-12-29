@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.53.2] – 2026-12-29
+
+### Behoben
+- **People's Service Station Delta** steht auf der Nyx-Karte jetzt direkt neben Nyx I, wie seit 5.0 auf der Sternkarte im Spiel, statt auf dem äußeren Ring.
+
 ## [0.53.1] – 2026-12-29
 
 ### Geändert

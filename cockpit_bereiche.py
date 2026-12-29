@@ -166,7 +166,11 @@ function svg(s,B,exits,st){const W=640, c=320, pl=B.filter(b=>b.planet), other=B
     if(short) g+=`<text x="${tx}" y="${ty+15}" class="lbl small${short===mt?' m':' a'}" text-anchor="${ta}">${esc(short)}</text>`;
     return g+'</g>';};
   pl.forEach((b,i)=>{const a=ang(b.n)??(-Math.PI/2+i*(Math.PI*2/Math.max(N,1))+0.35); h+=node(b,(c+R(i)*Math.cos(a)).toFixed(1),(c+R(i)*Math.sin(a)).toFixed(1));});
-  other.forEach((b,i)=>{const a=ang(b.n)??(Math.PI/2-0.6+i*(1.2/Math.max(other.length-1,1))*(other.length>1?1:0)); h+=node(b,(c+292*Math.cos(a)).toFixed(1),(c+292*Math.sin(a)).toFixed(1));});
+  const NR=L.near||{};  // bodies drawn beside a planet (offset in px), e.g. PSS Delta at Nyx I since 5.0
+  other.filter(b=>NR[b.n]).forEach(b=>{const [pn,dx,dy]=NR[b.n], i=pl.findIndex(p=>p.n===pn); if(i<0) return;
+    const a=ang(pn)??(-Math.PI/2+i*(Math.PI*2/Math.max(N,1))+0.35); h+=node(b,(c+R(i)*Math.cos(a)+dx).toFixed(1),(c+R(i)*Math.sin(a)+dy).toFixed(1));});
+  const ring=other.filter(b=>!NR[b.n]||pl.findIndex(p=>p.n===NR[b.n][0])<0);
+  ring.forEach((b,i)=>{const a=ang(b.n)??(Math.PI/2-0.6+i*(1.2/Math.max(ring.length-1,1))*(ring.length>1?1:0)); h+=node(b,(c+292*Math.cos(a)).toFixed(1),(c+292*Math.sin(a)).toFixed(1));});
   const P=(r,deg)=>{const a=-deg*Math.PI/180; return [c+r*Math.cos(a),c+r*Math.sin(a)];};
   belts.forEach(g=>{const d=BL[g.n], id=s+'|belt:'+g.n, [x,y]=P(RB(g.n)-14,d.lbl||90), w=g.n.length*7+20;  // name just inside the ring, readable
     h+=`<g class="beltl${sel===id?' sel':''}" data-body="${esc(id)}" role="button" tabindex="0" aria-label="${esc(g.n+' – '+T('Asteroidengürtel','asteroid belt'))}"><rect x="${(x-w/2).toFixed(0)}" y="${(y-22).toFixed(0)}" width="${w}" height="44" rx="8" class="hit"/><text x="${x.toFixed(0)}" y="${(y+4).toFixed(0)}" class="lbl small${sel===id?' a':' m'}" text-anchor="middle">${esc(g.n)}</text></g>`;});

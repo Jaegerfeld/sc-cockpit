@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.53.2] – 2026-12-29
+
+### Fixed
+- **People's Service Station Delta** is now drawn right beside Nyx I on the Nyx map, as on the in-game starmap since 5.0, instead of on the outer ring.
+
 ## [0.53.1] – 2026-12-29
 
 ### Changed
