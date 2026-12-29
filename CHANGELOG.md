@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.54.0] – 2026-12-29
+
+### Neu
+- **Inventar zeigt, was ein Teil ist** (aus Handels-Planer 1.93.0): Unter Schiffskomponenten und Waffen stehen Art, Größe, Klasse und Güte, zum Beispiel „Bolide – Kraftwerk · S2 · Military · Güte B“ oder „GVSR Repeater – Laser-Repetierer · S2“. Angaben aus den Spieldaten; was das Spiel nicht nennt, entfällt.
+
 ## [0.53.2] – 2026-12-29
 
 ### Behoben
