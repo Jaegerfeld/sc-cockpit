@@ -1,0 +1,131 @@
+{
+ "patch": "5.0.0",
+ "quelle": "Rohstoffe je Ort (sc-guides), gekürzt aus Hilfe + Tipps/Rohstoffkarten_weitere_Orte/rohstoffe_je_ort.json",
+ "orte": [
+  {
+   "kenn": "Stanton1",
+   "name": "Hurston",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton1a",
+   "name": "Arial",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton1b",
+   "name": "Aberdeen",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton1c",
+   "name": "Magda",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton1d",
+   "name": "Ita",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton2a",
+   "name": "Cellin",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton2b",
+   "name": "Daymar",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton2c",
+   "name": "Yela",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton3a",
+   "name": "Lyria",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton3b",
+   "name": "Wala",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton4",
+   "name": "microTech",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton4a",
+   "name": "Calliope",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton4b",
+   "name": "Clio",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Stanton4c",
+   "name": "Euterpe",
+   "system": "Stanton"
+  },
+  {
+   "kenn": "Pyro1",
+   "name": "Pyro I",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro2",
+   "name": "Monox",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro3",
+   "name": "Bloom",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro4",
+   "name": "Pyro IV",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro5a",
+   "name": "Ignis",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro5b",
+   "name": "Vatra",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro5c",
+   "name": "Adir",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro5d",
+   "name": "Fairo",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro5e",
+   "name": "Fuego",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro5f",
+   "name": "Vuur",
+   "system": "Pyro"
+  },
+  {
+   "kenn": "Pyro6",
+   "name": "Terminus",
+   "system": "Pyro"
+  }
+ ]
+}

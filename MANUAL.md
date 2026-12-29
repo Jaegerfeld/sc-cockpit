@@ -150,9 +150,10 @@ The overview is a board like the mobiGlas start page. At the top right, **Projec
 ## Map
 
 1. **Map** in the sidebar shows per system where your cargo, items, ships and reminders are. The map is schematic, not to scale. Planets and moons come from the game data, their position on the starmap from screenshots.
-2. A click on a planet opens its places on the right; a place leads into the cargo ledger.
-3. At the top you switch between Stanton, Pyro and Nyx.
-4. **Bases on Nyx I:** since 0.50.1 the 36 bases with a freight elevator are on the map under Nyx I and under Cargo, from the game data. If a patch brings new bases, open a freight elevator there and read the log under **Pilot → Sessions** afterwards. The place is then added, marked “from the Game.log”.
+2. A click on a planet opens the **planet view** with its moons and its places on the right; a place leads into the cargo ledger. A click on a moon shows its places. **← system** or Esc goes back to the overview.
+3. **⛏ Resources:** in the planet view and in the list entry, ⛏ opens the planet's or moon's resources in a new tab: the resource map for Nyx I, the resource table for 25 places in Stanton and Pyro. “no data” means there is none yet. The pages are online; without internet they do not open.
+4. At the top you switch between Stanton, Pyro and Nyx.
+5. **Bases on Nyx I:** since 0.50.1 the 36 bases with a freight elevator are on the map under Nyx I and under Cargo, from the game data. If a patch brings new bases, open a freight elevator there and read the log under **Pilot → Sessions** afterwards. The place is then added, marked “from the Game.log”.
 
 ## Reminders
 

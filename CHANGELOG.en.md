@@ -2,6 +2,16 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.52.0] – 2026-12-29
+
+### Added
+- **Moons on the map.** Every planet shows all its moons as circles on a thin orbit, with “3 moons” below. Moons holding something of yours have a blue rim.
+- **Planet view.** A click on a planet zooms in: the planet large in the middle, its moons named in a circle (angles schematic). A click on a moon marks it and shows its places in the list. **← system** or Esc goes back.
+- **Link to the resources.** In the planet view and in the opened list entry, **⛏** leads from each planet and moon straight to its resources: Nyx I to the resource map, 25 places in Stanton and Pyro to the resource table (guide “Rohstoffe je Ort”), opened at the right place in a new tab. Where there is no data (Crusader, ArcCorp, Pyro V, Nyx II, Nyx III, Delamar), it says “no data”.
+
+### Changed
+- Moons follow the order of the game data instead of the alphabet; one of Pyro V's seven moons was missing on the map so far.
+
 ## [0.51.0] – 2026-12-28
 
 ### Added
