@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.54.3] – 2026-12-30
+
+### Behoben
+- **Flotte bleibt, wenn das Star Citizen Wiki ausfällt.** Am 30.12. war die Wiki-API nicht erreichbar; der Bau ließ den Komponenten-Planer weg, die Flotte zeigte nur einen Wegweiser. Jetzt nimmt der Bau in dem Fall den zuletzt veröffentlichten Stand des Schiffskauf-Planers (ab 1.36.1). Die Zeile „Stand“ zeigt dessen Datum.
+
 ## [0.54.2] – 2026-12-30
 
 ### Behoben

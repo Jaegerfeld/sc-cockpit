@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.54.3] – 2026-12-30
+
+### Fixed
+- **Fleet stays when the Star Citizen Wiki is down.** On 30 Dec the Wiki API was unreachable; the build left out the component planner and Fleet showed only a signpost. Now the build takes the last published data of the Schiffskauf-Planer (from 1.36.1) in that case. The “As of” line shows its date.
+
 ## [0.54.2] – 2026-12-30
 
 ### Fixed

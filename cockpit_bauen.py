@@ -82,6 +82,8 @@ REPO = "https://github.com/Jaegerfeld/sc-cockpit"
 ONLINE = "https://jaegerfeld.github.io/sc-cockpit/"
 #: UEX vehicle list; gives the fleet its model ids (same source as the Schiffskauf-Planer).
 UEX_VEHICLES = "https://api.uexcorp.space/2.0/vehicles"
+#: Component planner data of the Schiffskauf-Planer's last good build (fallback when the Wiki API is down, 30.12.2026).
+KP_PUBLISHED = "https://jaegerfeld.github.io/StarCitizen-Schiffskauf-Planer/komponenten.json"
 
 
 def nav_html() -> str:
@@ -976,7 +978,22 @@ def flotte_js(use_cache: bool) -> str:
         sys.path.append(str(src))
     kp = importlib.import_module("komponenten")
     seite = importlib.import_module("komponenten_seite")
-    data = kp.build(use_cache=use_cache)
+    try:
+        data = kp.build(use_cache=use_cache)
+    except Exception as e:  # noqa: BLE001 - keep the last published data instead of a signpost
+        req = urllib.request.Request(f"{KP_PUBLISHED}?t={int(datetime.now(timezone.utc).timestamp())}",
+                                     headers={"User-Agent": "Mozilla/5.0 sc-cockpit"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read().decode("utf-8"))
+        except (OSError, ValueError):
+            raise e from None
+        if not isinstance(data, dict) or not data.get("ships"):
+            raise e
+        print(f"  Hinweis: Komponenten-Daten (Wiki-API) nicht erreichbar ({e}); nehme den veröffentlichten Stand "
+              f"des Schiffskauf-Planers vom {data.get('built') or '?'}.")
+        return cb.flotte_script(seite.KP_HTML, seite.KP_CSS, seite.KP_JS.replace(
+            "/*__KP__*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
     if use_cache:
         vehicles = json.loads((src / "uex_cache.json").read_text(encoding="utf-8"))["vehicles"]
     else:
