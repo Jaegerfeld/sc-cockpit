@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.54.2] – 2026-12-30
+
+### Behoben
+- **Ruf: Screenshot-Abgleich mit übersetzten Fraktionsnamen** (aus Handels-Planer 1.93.2): Mit deutscher Übersetzung heißt United Resource Workers im mobiGlas „Vereinten Ressourcenarbeiter“; solche Bilder werden jetzt erkannt. Der Name kommt aus deiner Sprachdatei (unter „Missionstexte anzeigen“ gewählt oder im verbundenen Spielordner). Eine früher gewählte Sprachdatei einmal neu wählen.
+
 ## [0.54.1] – 2026-12-29
 
 ### Behoben
