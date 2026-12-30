@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.54.2] – 2026-12-30
+
+### Fixed
+- **Reputation: screenshot alignment with translated faction names** (from Handels-Planer 1.93.2): with a German translation United Resource Workers is called “Vereinten Ressourcenarbeiter” in the mobiGlas; such images are recognised now. The name comes from your language file (picked under “Show mission texts” or in the connected game folder). Pick a previously chosen language file once more.
+
 ## [0.54.1] – 2026-12-29
 
 ### Fixed
