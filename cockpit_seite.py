@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       29.12.2026 (Karte: Monde, Planetenansicht, Rohstoff-Links)
+# Geändert:       31.12.2026 (Vorgabebilder der Schiffe)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -859,6 +859,8 @@ setTimeout(invFresh,2500);
 // tool/TOOLS: whole tools as sub-tabs of an area (see above).
 // asset: address of another file in bereiche/ with its cache key (the inventory's catalogue).
 const asset=k=>`bereiche/${k}.js?v=${vq(k)}`;
+// Default ship pictures (bereiche/schiffsbilder.js, if built): loaded once after the start; a missing file is no error.
+setTimeout(()=>{if(!STAMP.schiffsbilder) return; const s=document.createElement('script'); s.src=asset('schiffsbilder'); s.onerror=()=>s.remove(); document.head.appendChild(s);},0);
 return {VERSION,T,esc,nf,lang,register,go,jump,open,placeholder,head,fact,toast,tool,toolNames,TOOLS,sources,install,asset,intent:null};
 })();
 """
