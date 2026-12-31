@@ -190,7 +190,8 @@ Merker gibt es nur für Schiffe deiner Flotte. Ein Schiff in der Vorschau fügst
 - Ein Bild gilt für das eine Schiff. Weitere Schiffe desselben Modells ohne eigenes Bild übernehmen es.
 - **Eigenes Bild entfernen** löscht nur die Kopie des Cockpits, auch im Bilderordner. Deine Originaldatei bleibt. Das Cockpit verkleinert Bilder auf höchstens 1280 Pixel.
 - Den Ordner gibt es in Chrome und Edge. In anderen Browsern bleiben die Bilder nur im Browser. Versendet wird nichts.
-- **Weitergeben:** **⬇ Alle eigenen Bilder herunterladen** im Dialog legt alle Bilder in eine ZIP-Datei (`SC_Cockpit_Bilder_<Datum>.zip`), mit einer kurzen Anleitung. Der Empfänger entpackt sie in seinen Bilderordner; seine Schiffe desselben Modells ohne eigenes Bild zeigen sie dann. Das geht auch ohne Bilderordner und in jedem Browser.
+- **Weitergeben:** **⬇ Alle eigenen Bilder herunterladen** im Dialog legt alle Bilder in eine ZIP-Datei (`SC_Cockpit_Bilder_<Datum>.zip`), mit einer kurzen Anleitung. Das geht auch ohne Bilderordner und in jedem Browser.
+- **Übernehmen:** Der Empfänger klickt im Dialog auf **⬆ Bilder aus ZIP übernehmen …** und wählt die Datei oder zieht sie in den Dialog, in jedem Browser. Mit Bilderordner (Chrome, Edge) kann er sie stattdessen dort hinein entpacken. Seine Schiffe desselben Modells ohne eigenes Bild zeigen die Bilder dann. Ein eigenes Bild, das neuer ist, bleibt.
 
 ## Fracht und Merker am Ort
 
