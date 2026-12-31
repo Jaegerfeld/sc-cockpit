@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.55.0] – 2026-12-31
+
+### Neu
+- **Eigene Bilder weitergeben.** Im Bilder-Dialog lädt **⬇ Alle eigenen Bilder herunterladen** alle Bilder als eine ZIP-Datei herunter, mit einer kurzen Anleitung. Die Dateien heißen wie im Bilderordner. Entpackt ein Mitspieler sie in seinen Bilderordner, zeigen seine Schiffe desselben Modells ohne eigenes Bild sie. Die Datei entsteht im Browser; versendet wird nichts.
+
 ## [0.54.3] – 2026-12-30
 
 ### Behoben
