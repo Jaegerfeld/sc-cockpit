@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       15.12.2026
-# Geändert:       31.12.2026 (alle Bilder als ZIP herunterladen)
+# Geändert:       31.12.2026 (alle Bilder als ZIP herunterladen und daraus übernehmen)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -36,7 +36,7 @@ BILDER_CSS = r"""
 .scp-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} .scp-acts .btn,.scp-store .btn{min-height:44px}
 .scp-say{min-height:1.4em}
 .ck-bkbody .scp-say.bad{color:var(--bad)}
-.scp-store{border-top:1px solid var(--line);margin-top:4px}
+.scp-store{border-top:1px solid var(--line);margin-top:4px} .scp-row{display:flex;flex-wrap:wrap;gap:8px}
 .scp-btn{position:relative;display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center}
 .scp-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
 .scp-tag{position:absolute;right:8px;bottom:8px;padding:4px 9px;border-radius:7px;background:rgba(5,9,14,.82);color:#fff;font-size:12.5px;line-height:1.3;border:1px solid rgba(255,255,255,.25)}
@@ -125,14 +125,36 @@ window.SCBilder=(function(){
     e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
     return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});}
   const mineAll=()=>[...REC.values()].filter(r=>r.blob&&!r.del);
-  const README=()=>T(`Eigene Bilder aus dem SC Spieler-Cockpit\r\n\r\nSo übernimmst du sie:\r\n1. Entpack die Datei in deinen Bilderordner des Cockpits (Chrome oder Edge).\r\n   Noch keinen? Klick im Cockpit auf ein Schiffsbild, dann auf „Bilderordner wählen …“ und nimm den entpackten Ordner.\r\n2. Öffne den Dialog eines Schiffsbilds einmal oder lad das Cockpit neu.\r\n\r\nDer Dateiname nennt das Schiffsmodell. Deine Schiffe desselben Modells ohne eigenes Bild zeigen es dann. Ein eigenes Bild, das du schon hast, wird nur ersetzt, wenn die Datei neuer ist.\r\n`,
-    `Own pictures from the SC Player Cockpit\r\n\r\nHow to take them over:\r\n1. Unpack the file into your cockpit picture folder (Chrome or Edge).\r\n   None yet? Click a ship picture in the cockpit, then “Choose picture folder …”, and pick the unpacked folder.\r\n2. Open a ship picture's dialog once or reload the cockpit.\r\n\r\nThe file name names the ship model. Your ships of the same model without a picture of their own then show it. A picture you already have is replaced only if the file is newer.\r\n`);
+  const README=()=>T(`Eigene Bilder aus dem SC Spieler-Cockpit\r\n\r\nSo übernimmst du sie:\r\nKlick im Cockpit auf ein Schiffsbild, dann auf „Bilder aus ZIP übernehmen …“, und wähl diese Datei, oder zieh sie in den Dialog. Das geht in jedem Browser.\r\nOder: Entpack die Datei in deinen Bilderordner des Cockpits (Chrome oder Edge) und lad das Cockpit neu.\r\n\r\nDer Dateiname nennt das Schiffsmodell. Deine Schiffe desselben Modells ohne eigenes Bild zeigen es dann. Ein eigenes Bild, das du schon hast, wird nur ersetzt, wenn die Datei neuer ist.\r\n`,
+    `Own pictures from the SC Player Cockpit\r\n\r\nHow to take them over:\r\nClick a ship picture in the cockpit, then “Take over pictures from ZIP …”, and choose this file, or drop it into the dialog. This works in any browser.\r\nOr: unpack the file into your cockpit picture folder (Chrome or Edge) and reload the cockpit.\r\n\r\nThe file name names the ship model. Your ships of the same model without a picture of their own then show it. A picture you already have is replaced only if the file is newer.\r\n`);
   async function saveAll(){const recs=mineAll(); if(!recs.length) return 0;
     const files=[]; for(const r of recs){const data=new Uint8Array(await r.blob.arrayBuffer()); files.push({name:fileOf(r),data,crc:crc(data),t:r.t});}
     const rd=new TextEncoder().encode(README()); files.push({name:T('LIESMICH.txt','README.txt'),data:rd,crc:crc(rd),t:Date.now()});
     const d=new Date(), p=n=>String(n).padStart(2,'0'), a=document.createElement('a');
     a.href=URL.createObjectURL(zip(files)); a.download=`SC_Cockpit_Bilder_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.zip`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); return recs.length;}
+  // Reads a ZIP file (our own, or one packed again by Windows: stored or deflated) from its central directory.
+  async function unzip(file){const buf=new Uint8Array(await file.arrayBuffer()), v=new DataView(buf.buffer), dec=new TextDecoder();
+    let e=-1; for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--) if(v.getUint32(i,true)===0x06054b50){e=i; break;}
+    if(e<0) throw new Error('nozip');
+    const n=v.getUint16(e+10,true), out=[]; let c=v.getUint32(e+16,true);
+    for(let k=0;k<n;k++){if(v.getUint32(c,true)!==0x02014b50) throw new Error('nozip');
+      const meth=v.getUint16(c+10,true), tm=v.getUint16(c+12,true), dt=v.getUint16(c+14,true), size=v.getUint32(c+20,true);
+      const nl=v.getUint16(c+28,true), xl=v.getUint16(c+30,true), cl=v.getUint16(c+32,true), lo=v.getUint32(c+42,true);
+      const name=dec.decode(buf.subarray(c+46,c+46+nl)); c+=46+nl+xl+cl;
+      const at=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true), raw=buf.subarray(at,at+size);
+      const t=new Date(((dt>>9)&127)+1980,((dt>>5)&15)-1,dt&31,(tm>>11)&31,(tm>>5)&63,(tm&31)*2).getTime();
+      out.push({name:name.split('/').pop(),meth,raw,t});}
+    return out;}
+  async function inflate(raw){return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());}
+  // Pictures from a ZIP file: named as in the picture folder; one of your own that is newer stays.
+  async function loadZip(file){let took=0, kept=0;
+    for(const f of await unzip(file)){const ref=refOf(f.name); if(!ref||(f.meth!==0&&f.meth!==8)) continue;
+      const key=keyOf(ref), rec=REC.get(key); if(rec&&!rec.del&&rec.t>=f.t){kept++; continue;}
+      const data=f.meth===8?await inflate(f.raw):f.raw;
+      await put({...ref,key,blob:new Blob([data],{type:/\.png$/i.test(f.name)?'image/png':/\.webp$/i.test(f.name)?'image/webp':'image/jpeg'}),t:f.t,dirty:true}); took++;}
+    if(took){tell(); if(DIR&&PERM) await sync();}
+    return {took,kept};}
 
   /* ---------- dialog ---------- */
   const $=s=>dlg.querySelector(s);
@@ -151,8 +173,14 @@ window.SCBilder=(function(){
     $('.scp-acts').innerHTML=`<button type="button" class="btn pri" data-a="pick">🖼 ${mine?T('Anderes Bild wählen …','Choose another picture …'):T('Bild wählen …','Choose picture …')}</button>${mine?`<button type="button" class="btn" data-a="clear">${T('Eigenes Bild entfernen','Remove own picture')}</button>`:''}`;
     const s=$('.scp-say'); s.className='scp-say'+(bad?' bad':''); s.textContent=msg||(u&&!mine?T('Übernommen von einem anderen Schiff desselben Modells.','Taken from another ship of the same model.'):u?T('Auch Hineinziehen oder Strg+V ersetzt das Bild.','Dropping or Ctrl+V replaces the picture too.'):'');
     const all=mineAll().length;
-    $('.scp-store').innerHTML=`<h3>${T('Ablage auf deinem Rechner','Storage on your computer')}</h3>${storeTxt()}${all?`<h3>${T('Weitergeben','Pass on')}</h3><p>${T('Alle eigenen Bilder in einer ZIP-Datei, zum Beispiel für einen Mitspieler. Eine Anleitung zum Übernehmen liegt bei.','All your own pictures in one ZIP file, for example for another player. Instructions for taking them over are included.')}</p><p><button type="button" class="btn" data-a="zip">⬇ ${T(`Alle eigenen Bilder herunterladen (${all})`,`Download all own pictures (${all})`)}</button></p>`:''}`;}
-  async function take(file){if(!cur||!file) return; const ref=cur;
+    $('.scp-store').innerHTML=`<h3>${T('Ablage auf deinem Rechner','Storage on your computer')}</h3>${storeTxt()}<h3>${T('Weitergeben und übernehmen','Pass on and take over')}</h3><p>${T('Alle eigenen Bilder in einer ZIP-Datei, zum Beispiel für einen Mitspieler. Bilder aus so einer Datei übernimmst du mit „Bilder aus ZIP übernehmen“ oder ziehst die Datei hierher.','All your own pictures in one ZIP file, for example for another player. You take over pictures from such a file with “Take over pictures from ZIP”, or drop the file here.')}</p><p class="scp-row">${all?`<button type="button" class="btn" data-a="zip">⬇ ${T(`Alle eigenen Bilder herunterladen (${all})`,`Download all own pictures (${all})`)}</button>`:''}<button type="button" class="btn" data-a="unzip">⬆ ${T('Bilder aus ZIP übernehmen …','Take over pictures from ZIP …')}</button></p>`;}
+  async function takeZip(file){draw(T('ZIP-Datei wird gelesen …','Reading the ZIP file …'));
+    try{const {took,kept}=await loadZip(file);
+      if(!took&&!kept) return draw(T('In der Datei sind keine Bilder aus dem Cockpit. Sie heißen zum Beispiel „Schiff_Argo MOLE__mole.jpg“.','The file holds no cockpit pictures. They are named like “Schiff_Argo MOLE__mole.jpg”.'),true);
+      draw('✓ '+T(`${took} ${took===1?'Bild':'Bilder'} übernommen.`,`${took} ${took===1?'picture':'pictures'} taken over.`)+(kept?' '+T(`${kept} behalten, weil dein eigenes Bild neuer ist.`,`${kept} kept because your own picture is newer.`):''));}
+    catch(e){console.error('SCBilder',e); draw(T('Die Datei ließ sich nicht als ZIP-Datei lesen.','The file could not be read as a ZIP file.'),true);}}
+  const isZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
+  async function take(file){if(!cur||!file) return; const ref=cur; if(isZip(file)) return takeZip(file);
     if(!/^image\//.test(file.type||'')) return draw(T('Das ist keine Bilddatei. Geeignet sind JPG, PNG und WebP.','That is not a picture file. JPG, PNG and WebP work.'),true);
     draw(T('Bild wird übernommen …','Taking over the picture …'));
     try{await assign(ref,file); draw('✓ '+T('Bild zugeordnet.','Picture assigned.'));}
@@ -161,16 +189,18 @@ window.SCBilder=(function(){
       if(a==='pick') return $('input').click();
       if(a==='clear'){await clear(cur); return draw(T('Entfernt. Deine Originaldatei bleibt, wo sie ist.','Removed. Your original file stays where it is.'));}
       if(a==='dir'){await pickDir(); return draw();}
+      if(a==='unzip') return $('input.scp-zipin').click();
       if(a==='zip'){const n=await saveAll(); return draw('✓ '+T(`${n} ${n===1?'Bild':'Bilder'} als ZIP-Datei heruntergeladen.`,`${n} ${n===1?'picture':'pictures'} downloaded as a ZIP file.`));}
       if(a==='allow'){await allow(); return draw(PERM?'':T('Nicht erlaubt. „Ordner erlauben“ fragt noch einmal.','Not allowed. “Allow folder” asks again.'),!PERM);}
     }catch(e){if(e&&e.name!=='AbortError'){console.error('SCBilder',e); draw(T('Das hat nicht geklappt. Wähl einen normalen Ordner, zum Beispiel unter Bilder oder Dokumente.','That did not work. Choose an ordinary folder, for example under Pictures or Documents.'),true);}}}
   function open(ref){cur=ref;
     if(!dlg){dlg=document.createElement('dialog'); dlg.className='ck-bk'; dlg.setAttribute('aria-labelledby','scp-h');
       dlg.innerHTML=`<div class="ck-bkhead"><h2 id="scp-h"></h2><button type="button" class="ck-bkx" data-a="x" aria-label="Schließen / Close">✕</button></div>
-        <div class="ck-bkbody"><div class="scp-prev"></div><div class="scp-acts"></div><p class="scp-say" role="status"></p><div class="scp-store"></div></div><input type="file" accept="image/*" hidden>`;
+        <div class="ck-bkbody"><div class="scp-prev"></div><div class="scp-acts"></div><p class="scp-say" role="status"></p><div class="scp-store"></div></div><input type="file" accept="image/*" hidden><input type="file" class="scp-zipin" accept=".zip,application/zip" hidden>`;
       document.body.appendChild(dlg);
       dlg.addEventListener('click',e=>{const b=e.target.closest('[data-a]'); if(b) b.dataset.a==='x'?dlg.close():act(b.dataset.a);});
       $('input').addEventListener('change',e=>{const f=e.target.files[0]; e.target.value=''; take(f);});
+      $('input.scp-zipin').addEventListener('change',e=>{const f=e.target.files[0]; e.target.value=''; if(f) takeZip(f);});
       dlg.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(x=>/^image\//.test(x.type)); e.preventDefault(); if(f) take(f); else draw(T('In der Zwischenablage liegt kein Bild.','There is no picture in the clipboard.'),true);});
       dlg.addEventListener('dragover',e=>{e.preventDefault(); $('.scp-prev').classList.add('over');});
       dlg.addEventListener('dragleave',()=>$('.scp-prev').classList.remove('over'));
@@ -187,6 +217,6 @@ window.SCBilder=(function(){
       const d=DIRS?await tx('h','readonly',s=>s.get('dir')):null;
       if(d){DIR=d; try{PERM=(await d.queryPermission({mode:'readwrite'}))==='granted';}catch(e){} if(PERM) await sync();}
     }catch(e){console.warn('SCBilder: Speicher nicht verfügbar',e);}})();
-  return {url,own,attr,open,assign,clear,ready,refOf,fileOf,saveAll,zip};
+  return {url,own,attr,open,assign,clear,ready,refOf,fileOf,saveAll,zip,unzip,loadZip};
 })();
 """

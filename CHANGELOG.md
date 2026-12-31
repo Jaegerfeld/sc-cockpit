@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.56.0] – 2026-12-31
+
+### Neu
+- **Bilder aus einer ZIP-Datei übernehmen.** Im Bilder-Dialog übernimmt **⬆ Bilder aus ZIP übernehmen …** die Bilder aus einer ZIP-Datei, die ein Mitspieler mit „Alle eigenen Bilder herunterladen“ erstellt hat. Man kann die Datei auch in den Dialog ziehen. Das geht in jedem Browser, auch wenn die Datei unter Windows neu gepackt wurde. Ein eigenes Bild, das neuer ist, bleibt; der Dialog sagt, wie viele Bilder übernommen und wie viele behalten wurden.
+
 ## [0.55.0] – 2026-12-31
 
 ### Neu

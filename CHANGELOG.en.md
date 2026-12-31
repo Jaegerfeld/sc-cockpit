@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.56.0] – 2026-12-31
+
+### Added
+- **Take over pictures from a ZIP file.** In the picture dialog, **⬆ Take over pictures from ZIP …** takes over the pictures from a ZIP file another player made with “Download all own pictures”. You can also drop the file into the dialog. This works in any browser, also if the file was packed again in Windows. A picture of your own that is newer stays; the dialog says how many pictures were taken over and how many were kept.
+
 ## [0.55.0] – 2026-12-31
 
 ### Added
