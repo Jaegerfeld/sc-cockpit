@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.55.0] – 2026-12-31
+
+### Added
+- **Pass on your own pictures.** In the picture dialog, **⬇ Download all own pictures** downloads all pictures as one ZIP file, with short instructions. The files are named as in the picture folder. If another player unpacks them into their picture folder, their ships of the same model without a picture of their own show them. The file is made in the browser; nothing is sent.
+
 ## [0.54.3] – 2026-12-30
 
 ### Fixed

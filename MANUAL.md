@@ -190,6 +190,7 @@ Reminders are kept for ships of your fleet only. Add a ship in preview with **+ 
 - A picture belongs to that one ship. Other ships of the same model without their own picture use it too.
 - **Remove own picture** deletes only the cockpit's copy, also in the picture folder. Your original file stays. The cockpit scales pictures down to 1280 pixels at most.
 - The folder works in Chrome and Edge. In other browsers the pictures stay in the browser. Nothing is sent anywhere.
+- **Passing them on:** **⬇ Download all own pictures** in the dialog puts all pictures in one ZIP file (`SC_Cockpit_Bilder_<date>.zip`), with short instructions. The recipient unpacks it into their picture folder; their ships of the same model without a picture of their own then show them. This works without a picture folder and in any browser too.
 
 ## Cargo and reminders at their place
 
