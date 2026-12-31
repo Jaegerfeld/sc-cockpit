@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       15.12.2026
-# Geändert:       31.12.2026 (alle Bilder als ZIP herunterladen und daraus übernehmen)
+# Geändert:       31.12.2026 (ZIP herunterladen/übernehmen, Vorgabebilder der Schiffe)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -58,7 +58,7 @@ window.SCBilder=(function(){
   const fileOf=r=>`${r.kind}_${String(r.model||'').replace(/[\\/:*?"<>|]+/g,' ').trim()}${r.id?'__'+encodeURIComponent(r.id).replace(/\*/g,'%2A'):''}.jpg`;
   const refOf=name=>{const m=NAME.exec(name); if(!m) return null; let id=m[3]||''; try{id=decodeURIComponent(id);}catch(e){}
     return {kind:m[1][0].toUpperCase()+m[1].slice(1).toLowerCase(),id,model:m[2]};};
-  const REC=new Map(), URLS=new Map();
+  const REC=new Map(), URLS=new Map(), VOR={};
   let DIR=null, PERM=false, DIRERR='', dlg=null, cur=null, busy=null, dbp=null;
 
   /* ---------- browser store ---------- */
@@ -104,10 +104,13 @@ window.SCBilder=(function(){
   async function assign(ref,file){const blob=await shrink(file); await put({kind:ref.kind,id:ref.id||'',model:ref.model,key:keyOf(ref),blob,t:Date.now(),dirty:true}); tell(); if(DIR&&PERM) await sync();}
   async function clear(ref){const key=keyOf(ref); await put({kind:ref.kind,id:ref.id||'',model:ref.model,key,del:true,t:Date.now()}); tell(); if(DIR&&PERM) await sync();}
   const own=ref=>URLS.get(keyOf(ref))||null;
-  // Own picture of this ship, else the newest one of another ship of the same model.
+  // Own picture of this ship, else the newest one of another ship of the same model, else the cockpit's default.
   function url(ref){const u=own(ref); if(u||!ref.model) return u; const n=norm(ref.model); let best=null;
     for(const r of REC.values()) if(r.blob&&r.kind===ref.kind&&norm(r.model)===n&&(!best||r.t>best.t)) best=r;
-    return best?URLS.get(best.key):null;}
+    return best?URLS.get(best.key):ref.kind==='Schiff'&&VOR[n]||null;}
+  const isDefault=ref=>{const u=url(ref); return !!u&&u===(ref.kind==='Schiff'&&VOR[norm(ref.model)]);};
+  // Default pictures {model key: data URI} from bereiche/schiffsbilder.js; they are never written or downloaded.
+  function vorgabe(m){Object.assign(VOR,m||{}); tell(false);}
   const attr=ref=>`data-scp="${esc(JSON.stringify([ref.kind,ref.id||'',ref.model||'',ref.name||'']))}"`;
 
   /* ---------- all pictures as one ZIP file (to pass them on) ---------- */
@@ -171,7 +174,7 @@ window.SCBilder=(function(){
     $('.scp-prev').classList.toggle('has',!!u);
     $('.scp-prev').innerHTML=u?`<img src="${u}" alt="${esc(T('Zugeordnetes Bild','Assigned picture'))}">`:`<span>${T('Noch kein eigenes Bild.<br>Bild hierher ziehen oder mit Strg+V einfügen.','No picture of your own yet.<br>Drop one here or paste it with Ctrl+V.')}</span>`;
     $('.scp-acts').innerHTML=`<button type="button" class="btn pri" data-a="pick">🖼 ${mine?T('Anderes Bild wählen …','Choose another picture …'):T('Bild wählen …','Choose picture …')}</button>${mine?`<button type="button" class="btn" data-a="clear">${T('Eigenes Bild entfernen','Remove own picture')}</button>`:''}`;
-    const s=$('.scp-say'); s.className='scp-say'+(bad?' bad':''); s.textContent=msg||(u&&!mine?T('Übernommen von einem anderen Schiff desselben Modells.','Taken from another ship of the same model.'):u?T('Auch Hineinziehen oder Strg+V ersetzt das Bild.','Dropping or Ctrl+V replaces the picture too.'):'');
+    const s=$('.scp-say'); s.className='scp-say'+(bad?' bad':''); s.textContent=msg||(u&&!mine&&isDefault(cur)?T('Vorgabebild des Cockpits. Ein eigenes Bild ersetzt es.','Default picture of the cockpit. A picture of your own replaces it.'):u&&!mine?T('Übernommen von einem anderen Schiff desselben Modells.','Taken from another ship of the same model.'):u?T('Auch Hineinziehen oder Strg+V ersetzt das Bild.','Dropping or Ctrl+V replaces the picture too.'):'');
     const all=mineAll().length;
     $('.scp-store').innerHTML=`<h3>${T('Ablage auf deinem Rechner','Storage on your computer')}</h3>${storeTxt()}<h3>${T('Weitergeben und übernehmen','Pass on and take over')}</h3><p>${T('Alle eigenen Bilder in einer ZIP-Datei, zum Beispiel für einen Mitspieler. Bilder aus so einer Datei übernimmst du mit „Bilder aus ZIP übernehmen“ oder ziehst die Datei hierher.','All your own pictures in one ZIP file, for example for another player. You take over pictures from such a file with “Take over pictures from ZIP”, or drop the file here.')}</p><p class="scp-row">${all?`<button type="button" class="btn" data-a="zip">⬇ ${T(`Alle eigenen Bilder herunterladen (${all})`,`Download all own pictures (${all})`)}</button>`:''}<button type="button" class="btn" data-a="unzip">⬆ ${T('Bilder aus ZIP übernehmen …','Take over pictures from ZIP …')}</button></p>`;}
   async function takeZip(file){draw(T('ZIP-Datei wird gelesen …','Reading the ZIP file …'));
@@ -217,6 +220,6 @@ window.SCBilder=(function(){
       const d=DIRS?await tx('h','readonly',s=>s.get('dir')):null;
       if(d){DIR=d; try{PERM=(await d.queryPermission({mode:'readwrite'}))==='granted';}catch(e){} if(PERM) await sync();}
     }catch(e){console.warn('SCBilder: Speicher nicht verfügbar',e);}})();
-  return {url,own,attr,open,assign,clear,ready,refOf,fileOf,saveAll,zip,unzip,loadZip};
+  return {url,own,attr,open,assign,clear,ready,refOf,fileOf,saveAll,zip,unzip,loadZip,vorgabe,isDefault};
 })();
 """

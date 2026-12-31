@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.57.0] – 2026-12-31
+
+### Neu
+- **Vorgabebilder für sieben Schiffe:** Aegis Vanguard Warden, Anvil Arrow, Anvil Asgard, Argo MOLE Teach's Special, Drake Clipper, Drake Cutlass Red und MISC Hull B zeigen in Übersicht und Flotte ein Bild aus dem Spiel statt der Draufsicht, solange du kein eigenes hast. Ein eigenes Bild ersetzt es wie bisher. Die Bilder liegen in einer eigenen Datei und werden nach dem Start nachgeladen.
+
 ## [0.56.0] – 2026-12-31
 
 ### Neu

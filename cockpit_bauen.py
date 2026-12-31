@@ -3,7 +3,7 @@
 # Repository:     https://github.com/Jaegerfeld/sc-cockpit
 # KI-Unterstützung: Erstellt mit Unterstützung von Claude (Anthropic)
 # Erstellt:       26.11.2026
-# Geändert:       29.12.2026 (Rohstoff-Links der Karte, Monde in Spieldaten-Reihenfolge)
+# Geändert:       31.12.2026 (Vorgabebilder der Schiffe)
 # Lizenz:         BSD-3-Clause (siehe LICENSE)
 #
 # Fachliche Funktion:
@@ -1069,6 +1069,21 @@ def icon_png(size: int) -> bytes:
             + chunk(b"IDAT", raw) + chunk(b"IEND", b""))
 
 
+def schiffsbilder_script() -> str | None:
+    """Default ship pictures as a script (``SCBilder.vorgabe``), from ``bilder/schiffe/<model>.jpg``.
+
+    Own screenshots of Robert's ships (game content © CIG). The cockpit shows one where a ship has no picture
+    of its own and no other ship of the same model has one. The key is the model name as the cockpit
+    compares it (lower case, letters and digits only). None if the folder is empty.
+    """
+    pics = {re.sub(r"[^a-z0-9]+", "", p.stem.lower()): "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+            for p in sorted((HERE / "bilder" / "schiffe").glob("*.jpg"))}
+    if not pics:
+        return None
+    return "/* SC Cockpit: Vorgabebilder der Schiffe (bilder/schiffe/, eigene Aufnahmen, Spielinhalt © CIG) */\n" \
+           f"window.SCBilder&&SCBilder.vorgabe({json.dumps(pics, separators=(',', ':'))});\n"
+
+
 def katalog_script(use_cache: bool = False) -> str | None:
     """Item catalogue of the inventory as a script (window.SC_KATALOG), from the Handels-Planer's
     gegenstaende_katalog.json, with the shop prices for the stock value (Handels-Planer 1.53.0,
@@ -1131,9 +1146,9 @@ def build(make_zip: bool = False, use_cache: bool = False) -> list[Path]:
             scripts[f"tool_{key}"] = cb.tool_script(key, make(use_cache))
         except (OSError, ValueError, KeyError, ImportError, AttributeError) as e:
             print(f"  WARNUNG: {what} nicht gebaut ({e}); der Unterreiter verweist auf das bisherige Tool.", file=sys.stderr)
-    kat = katalog_script(use_cache)
-    if kat:
-        scripts["katalog"] = kat
+    # Extra files without an area of their own: left out when their source is missing.
+    extra = {"katalog": katalog_script(use_cache), "schiffsbilder": schiffsbilder_script()}
+    scripts.update({key: js for key, js in extra.items() if js})
     (OUT / "bereiche").mkdir(parents=True, exist_ok=True)
     for old in (OUT / "bereiche").glob("*.js"):
         if old.stem not in scripts:

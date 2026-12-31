@@ -188,6 +188,7 @@ Reminders are kept for ships of your fleet only. Add a ship in preview with **+ 
 - The pictures appear by themselves every time you open the cockpit. If the browser asks for the folder again after a restart, click **🔓 Allow folder** in the dialog; that is only needed to write and compare.
 - In the offline copy, another browser or on a second computer choose the same folder (or a copy of it) and the pictures are there.
 - A picture belongs to that one ship. Other ships of the same model without their own picture use it too.
+- For some ships the cockpit brings a **default picture** (Vanguard Warden, Arrow, Asgard, MOLE Teach's Special, Clipper, Cutlass Red, Hull B). It shows as long as you have no picture of your own for that model; a picture of your own replaces it. Default pictures are not in the picture folder and do not go into the ZIP file.
 - **Remove own picture** deletes only the cockpit's copy, also in the picture folder. Your original file stays. The cockpit scales pictures down to 1280 pixels at most.
 - The folder works in Chrome and Edge. In other browsers the pictures stay in the browser. Nothing is sent anywhere.
 - **Passing them on:** **⬇ Download all own pictures** in the dialog puts all pictures in one ZIP file (`SC_Cockpit_Bilder_<date>.zip`), with short instructions. This works without a picture folder and in any browser too.

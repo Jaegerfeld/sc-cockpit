@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.57.0] – 2026-12-31
+
+### Added
+- **Default pictures for seven ships:** Aegis Vanguard Warden, Anvil Arrow, Anvil Asgard, Argo MOLE Teach's Special, Drake Clipper, Drake Cutlass Red and MISC Hull B show a picture from the game in Overview and Fleet instead of the top view, as long as you have none of your own. A picture of your own replaces it as before. The pictures are in a file of their own and load after the start.
+
 ## [0.56.0] – 2026-12-31
 
 ### Added

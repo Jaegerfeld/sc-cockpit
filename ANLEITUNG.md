@@ -188,6 +188,7 @@ Merker gibt es nur für Schiffe deiner Flotte. Ein Schiff in der Vorschau fügst
 - Die Bilder erscheinen bei jedem Öffnen von selbst. Fragt der Browser nach einem Neustart neu nach dem Ordner, klick im Dialog auf **🔓 Ordner erlauben**; nötig ist das nur zum Ablegen und Abgleichen.
 - In der Offline-Kopie, einem anderen Browser oder auf einem zweiten Rechner wählst du denselben Ordner (oder eine Kopie davon), dann sind die Bilder da.
 - Ein Bild gilt für das eine Schiff. Weitere Schiffe desselben Modells ohne eigenes Bild übernehmen es.
+- Für einige Schiffe bringt das Cockpit ein **Vorgabebild** mit (Vanguard Warden, Arrow, Asgard, MOLE Teach's Special, Clipper, Cutlass Red, Hull B). Es erscheint, solange du kein eigenes Bild für dieses Modell hast; ein eigenes Bild ersetzt es. Vorgabebilder liegen nicht im Bilderordner und kommen nicht in die ZIP-Datei.
 - **Eigenes Bild entfernen** löscht nur die Kopie des Cockpits, auch im Bilderordner. Deine Originaldatei bleibt. Das Cockpit verkleinert Bilder auf höchstens 1280 Pixel.
 - Den Ordner gibt es in Chrome und Edge. In anderen Browsern bleiben die Bilder nur im Browser. Versendet wird nichts.
 - **Weitergeben:** **⬇ Alle eigenen Bilder herunterladen** im Dialog legt alle Bilder in eine ZIP-Datei (`SC_Cockpit_Bilder_<Datum>.zip`), mit einer kurzen Anleitung. Das geht auch ohne Bilderordner und in jedem Browser.
