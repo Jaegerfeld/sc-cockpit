@@ -2,6 +2,11 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.59.0] – 2027-01-02
+
+### Changed
+- **Book cargo in** (from Handels-Planer 1.96.0): the count starts at 0 instead of 1, so **+5** gives exactly 5. While you hold **Alt**, the buttons read **−1**, **−5**, **−10** and **−50** and subtract, never below 0.
+
 ## [0.58.0] – 2027-01-02
 
 ### Added
