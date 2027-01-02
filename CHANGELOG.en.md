@@ -2,6 +2,12 @@
 
 All notable changes to this project. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), versioning by [SemVer](https://semver.org/). German version: [CHANGELOG.md](CHANGELOG.md).
 
+## [0.58.0] – 2027-01-02
+
+### Added
+- **Cargo → Ledger: empty a ship or a place with one button** (from Handels-Planer 1.95.0). On the selected ship, **🗑 Empty the hold …**, on the selected place **🗑 Empty the storage …** books out all cargo there; a dialog first names amount, posts and commodities. The bin **🗑** on the right of a commodity books out only that commodity, without asking. You can undo while the page stays open. Meant for quick tidying when the log missed a sale or a change of ship.
+- **Book cargo in: raise the count by click** (from Handels-Planer 1.95.0). Beside the **Count** field there are the buttons **+1**, **+5**, **+10** and **+50**; each click raises the number in the field by that step.
+
 ## [0.57.0] – 2026-12-31
 
 ### Added
