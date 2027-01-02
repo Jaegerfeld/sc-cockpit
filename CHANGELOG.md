@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.59.0] – 2027-01-02
+
+### Geändert
+- **Fracht einbuchen** (aus Handels-Planer 1.96.0): Die Anzahl startet bei 0 statt 1, so ergibt **+5** genau 5. Solange du **Alt** gedrückt hältst, heißen die Knöpfe **−1**, **−5**, **−10** und **−50** und ziehen ab, nie unter 0.
+
 ## [0.58.0] – 2027-01-02
 
 ### Neu
