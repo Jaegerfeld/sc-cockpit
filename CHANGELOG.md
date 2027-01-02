@@ -6,6 +6,7 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog]
 
 ### Neu
 - **Fracht → Logbuch: ein Schiff oder einen Ort per Knopf leeren** (aus Handels-Planer 1.95.0). Am gewählten Schiff bucht **🗑 Laderaum leeren …**, am gewählten Ort **🗑 Lager leeren …** alle Fracht dort aus; ein Dialog nennt vorher Menge, Posten und Sorten. Der Papierkorb **🗑** rechts an einer Ware bucht nur diese Sorte aus, ohne Rückfrage. Rückgängig geht, solange die Seite offen bleibt. Gedacht zum schnellen Aufräumen, wenn das Log einen Verkauf oder Schiffswechsel nicht erkannt hat.
+- **Fracht einbuchen: Anzahl per Klick hochzählen** (aus Handels-Planer 1.95.0). Neben dem Feld **Anzahl** stehen die Knöpfe **+1**, **+5**, **+10** und **+50**; jeder Klick zählt die Zahl im Feld um diesen Schritt hoch.
 
 ## [0.57.0] – 2026-12-31
 
