@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.58.0] – 2027-01-02
+
+### Neu
+- **Fracht → Logbuch: ein Schiff oder einen Ort per Knopf leeren** (aus Handels-Planer 1.95.0). Am gewählten Schiff bucht **🗑 Laderaum leeren …**, am gewählten Ort **🗑 Lager leeren …** alle Fracht dort aus; ein Dialog nennt vorher Menge, Posten und Sorten. Der Papierkorb **🗑** rechts an einer Ware bucht nur diese Sorte aus, ohne Rückfrage. Rückgängig geht, solange die Seite offen bleibt. Gedacht zum schnellen Aufräumen, wenn das Log einen Verkauf oder Schiffswechsel nicht erkannt hat.
+
 ## [0.57.0] – 2026-12-31
 
 ### Neu
